@@ -6,9 +6,21 @@ import {
 } from "@/api/tenant-service";
 import { Badge } from "@/components/ui/badge";
 
-export function TenantStatusBadge({ status }: { status: TenantStatus }) {
+function BadgePrefix({ prefix }: { prefix?: string }) {
+  if (!prefix) return null;
+  return <span className="mr-1 opacity-75">{prefix}:</span>;
+}
+
+export function TenantStatusBadge({
+  status,
+  prefix,
+}: {
+  status: TenantStatus;
+  prefix?: string;
+}) {
   return (
     <Badge color={status === "active" ? "success" : "destructive"} variant="soft">
+      <BadgePrefix prefix={prefix} />
       {status === "active" ? "Active" : "Suspended"}
     </Badge>
   );
@@ -27,8 +39,10 @@ const BILLING_STATUS_STYLE: Record<
 
 export function TenantBillingStatusBadge({
   status,
+  prefix,
 }: {
   status: TenantBillingStatus;
+  prefix?: string;
 }) {
   const cfg = BILLING_STATUS_STYLE[status] ?? {
     color: "secondary",
@@ -36,6 +50,7 @@ export function TenantBillingStatusBadge({
   };
   return (
     <Badge color={cfg.color} variant="outline">
+      <BadgePrefix prefix={prefix} />
       {cfg.label}
     </Badge>
   );
@@ -76,9 +91,16 @@ const TIER_COLORS: Record<string, string> = {
   tier_enterprise: "tertiary",
 };
 
-export function TenantTierBadge({ tierId }: { tierId: string }) {
+export function TenantTierBadge({
+  tierId,
+  prefix,
+}: {
+  tierId: string;
+  prefix?: string;
+}) {
   return (
     <Badge color={TIER_COLORS[tierId] ?? "secondary"} variant="soft">
+      <BadgePrefix prefix={prefix} />
       {getTierLabel(tierId)}
     </Badge>
   );

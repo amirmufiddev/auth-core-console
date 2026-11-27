@@ -1,5 +1,7 @@
 import { type PaginatedResult } from "@/api/auth-service";
 import { apiRequest, isExternalBackendConfigured } from "@/api/client";
+import type { TenantFeatureConfigView } from "@/api/feature-tier-service";
+import type { TenantShellMode } from "@/lib/console-shell";
 
 export type TenantStatus = "active" | "suspended";
 
@@ -117,6 +119,128 @@ export interface PortalBillingSummary {
   total: number;
   page: number;
   pageSize: number;
+}
+
+export interface TenantOverviewData {
+  tenant: TenantRecord;
+  quotas: {
+    maxOAuthClients: number | null;
+    apiKeyAllowed: boolean;
+    apiKeyEnabled: boolean;
+  };
+  users: {
+    total: number;
+    verified: number;
+    twoFactorEnabled: number;
+    banned: number;
+    authMethodDistribution: Array<{ method: string; count: number }>;
+    recent: Array<{
+      id: string;
+      name: string;
+      email: string;
+      emailVerified: boolean;
+      twoFactorEnabled: boolean;
+      banned: boolean;
+      lastLoginMethod: string | null;
+      createdAt: string;
+    }>;
+  };
+  sessions: {
+    active: number;
+    activeOAuthTokens: number;
+    authEvents24h: number;
+    activityTrend: Array<{
+      date: string;
+      signIns: number;
+      tokensIssued: number;
+    }>;
+  };
+  security: {
+    passkeyCount: number;
+    ssoProviderCount: number;
+    verifiedSsoDomainCount: number;
+  };
+  organizations: {
+    total: number;
+    totalMembers: number;
+    pendingInvitations: number;
+    recent: Array<{
+      id: string;
+      name: string;
+      slug: string | null;
+      memberCount: number;
+      createdAt: string;
+    }>;
+  };
+  oauthClients: {
+    total: number;
+    active: number;
+    pkceCount: number;
+    recent: Array<{
+      id: string;
+      clientId: string;
+      name: string;
+      type: PortalOAuthClientType;
+      active: boolean;
+      pkceRequired: boolean;
+      redirectUriCount: number;
+      createdAt: string;
+    }>;
+  };
+  apiKeys: {
+    total: number;
+    active: number;
+    totalRequests: number;
+    recent: Array<{
+      id: string;
+      name: string;
+      prefix: string | null;
+      enabled: boolean;
+      requestCount: number;
+      lastRequest: string | null;
+      expiresAt: string | null;
+      createdAt: string;
+    }>;
+  };
+  features: {
+    total: number;
+    allowedInTier: number;
+    enabled: number;
+    missingSecretsCount: number;
+    categories: Array<{
+      category: string;
+      total: number;
+      allowedInTier: number;
+      enabled: number;
+      missingSecrets: number;
+    }>;
+    attentionFeatures: Array<{
+      featureCode: string;
+      name: string;
+      missingSecretKeys: string[];
+    }>;
+  };
+  rbac: {
+    roleTemplateCount: number;
+    permissionCount: number;
+    resourceCount: number;
+  };
+  billing: {
+    totalRecords: number;
+    recentRecords: BillingRecord[];
+  };
+  auditLogs: {
+    recent: Array<{
+      id: string;
+      action: string;
+      category: string;
+      severity: string;
+      actorEmail: string | null;
+      target: string | null;
+      ipAddress: string | null;
+      createdAt: string;
+    }>;
+  };
 }
 
 export interface TenantTierOption {
@@ -531,6 +655,296 @@ export async function getMyTenant(tenantId: string): Promise<TenantRecord> {
   const found = db.tenants.find((t) => t.id === tenantId);
   if (!found) throw new Error("Tenant tidak ditemukan.");
   return found;
+}
+
+const OVERVIEW_DAY_MS = 86_400_000;
+const OVERVIEW_ACTIVITY_DAYS = 14;
+
+/**
+ * Summarizes tenant IAM feature configurations using the exact same missing-secret
+ * rule as the backend: only active (`enabled === true`) features with unconfigured
+ * required secrets (`type === 'secret' && required !== false`) are flagged.
+ */
+export function summarizeTenantFeatures(
+  featureConfigs: TenantFeatureConfigView[],
+): TenantOverviewData["features"] {
+  const categoryMap = new Map<
+    string,
+    TenantOverviewData["features"]["categories"][number]
+  >();
+  const attentionFeatures: TenantOverviewData["features"]["attentionFeatures"] =
+    [];
+  let allowedInTier = 0;
+  let enabled = 0;
+
+  for (const feature of featureConfigs) {
+    let categoryEntry = categoryMap.get(feature.category);
+    if (!categoryEntry) {
+      categoryEntry = {
+        category: feature.category,
+        total: 0,
+        allowedInTier: 0,
+        enabled: 0,
+        missingSecrets: 0,
+      };
+      categoryMap.set(feature.category, categoryEntry);
+    }
+
+    categoryEntry.total += 1;
+    if (feature.allowedInTier) {
+      allowedInTier += 1;
+      categoryEntry.allowedInTier += 1;
+    }
+    if (feature.enabled) {
+      enabled += 1;
+      categoryEntry.enabled += 1;
+    }
+
+    if (!feature.enabled) {
+      continue;
+    }
+
+    const missingSecretKeys = (feature.availableSetting ?? [])
+      .filter(
+        (setting) =>
+          setting.type === "secret" &&
+          setting.required !== false &&
+          !feature.secretsConfigured?.[setting.key],
+      )
+      .map((setting) => setting.key);
+
+    if (missingSecretKeys.length > 0) {
+      categoryEntry.missingSecrets += 1;
+      attentionFeatures.push({
+        featureCode: feature.featureCode,
+        name: feature.name,
+        missingSecretKeys,
+      });
+    }
+  }
+
+  return {
+    total: featureConfigs.length,
+    allowedInTier,
+    enabled,
+    missingSecretsCount: attentionFeatures.length,
+    categories: Array.from(categoryMap.values()),
+    attentionFeatures,
+  };
+}
+
+function buildMockActivityTrend(
+  nowMs: number,
+  userCount: number,
+  oauthClientCount: number,
+): TenantOverviewData["sessions"]["activityTrend"] {
+  return Array.from({ length: OVERVIEW_ACTIVITY_DAYS }, (_, idx) => {
+    const dayStart = new Date(
+      nowMs - (OVERVIEW_ACTIVITY_DAYS - 1 - idx) * OVERVIEW_DAY_MS,
+    );
+    dayStart.setUTCHours(0, 0, 0, 0);
+    const wave = (idx % 4) + (idx >= 10 ? 1 : 0);
+    return {
+      date: dayStart.toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        timeZone: "UTC",
+      }),
+      signIns: userCount > 0 ? userCount * wave : 0,
+      tokensIssued: oauthClientCount > 0 ? oauthClientCount * (idx % 3) : 0,
+    };
+  });
+}
+
+function sortByCreatedAtDesc<T extends { createdAt: string }>(items: T[]): T[] {
+  return [...items].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+/**
+ * Fetches aggregated overview metrics, quotas, feature readiness, and snapshots
+ * for a tenant in either owner portal mode or operator support mode.
+ */
+export async function getTenantOverview(
+  tenantId: string,
+  mode: TenantShellMode,
+): Promise<TenantOverviewData> {
+  if (isExternalBackendConfigured()) {
+    const path =
+      mode === "support"
+        ? `/api/admin/tenants/${encodeURIComponent(tenantId)}/overview`
+        : `/api/portal/tenants/${encodeURIComponent(tenantId)}/overview`;
+    return apiRequest<TenantOverviewData>(path);
+  }
+
+  const db = readMockTenantDb();
+  const initialDb = createInitialMockDb();
+  const tenant = db.tenants.find((t) => t.id === tenantId);
+  if (!tenant) throw new Error("Tenant tidak ditemukan.");
+
+  const { getPortalTenantFeatures } = await import(
+    "@/api/feature-tier-service"
+  );
+  const featureConfigs = await getPortalTenantFeatures(tenantId);
+  const apiKeyFeature = featureConfigs.find((f) => f.featureCode === "apiKey");
+
+  const tenantUsers = sortByCreatedAtDesc(
+    (db.tenantUsers ?? initialDb.tenantUsers ?? []).filter(
+      (u) => u.tenantId === tenantId,
+    ),
+  );
+  const tenantOrgs = sortByCreatedAtDesc(
+    (db.tenantOrgs ?? initialDb.tenantOrgs ?? []).filter(
+      (o) => o.tenantId === tenantId,
+    ),
+  );
+  const oauthClients = sortByCreatedAtDesc(
+    db.oauthClients.filter((c) => c.tenantId === tenantId),
+  );
+  const apiKeys = sortByCreatedAtDesc(
+    (db.tenantApiKeys ?? []).filter((k) => k.tenantId === tenantId),
+  );
+  const billingRecords = sortByCreatedAtDesc(
+    db.billingRecords.filter((r) => r.tenantId === tenantId),
+  );
+
+  const methodCounts = new Map<string, number>();
+  for (const user of tenantUsers) {
+    const method = (user.lastLoginMethod ?? "email").toUpperCase();
+    methodCounts.set(method, (methodCounts.get(method) ?? 0) + 1);
+  }
+  const authMethodDistribution = Array.from(methodCounts.entries())
+    .map(([method, count]) => ({ method, count }))
+    .sort((a, b) => b.count - a.count);
+
+  const verifiedUsers = tenantUsers.filter((u) => u.emailVerified).length;
+  const activeOAuthClients = oauthClients.filter((c) => c.active).length;
+  const nowMs = Date.now();
+
+  const auditEvents: TenantOverviewData["auditLogs"]["recent"] = [];
+  if (oauthClients[0]) {
+    auditEvents.push({
+      id: `aud_${tenant.id}_oauth`,
+      action: "oauth.client.created",
+      category: "oauth",
+      severity: "info",
+      actorEmail: tenantUsers[0]?.email ?? null,
+      target: oauthClients[0].name,
+      ipAddress: "127.0.0.1",
+      createdAt: oauthClients[0].createdAt,
+    });
+  }
+  if (tenantUsers[0]) {
+    auditEvents.push({
+      id: `aud_${tenant.id}_user`,
+      action: "user.signed_in",
+      category: "auth",
+      severity: "info",
+      actorEmail: tenantUsers[0].email,
+      target: tenantUsers[0].email,
+      ipAddress: "127.0.0.1",
+      createdAt: tenantUsers[0].updatedAt,
+    });
+  }
+
+  return {
+    tenant,
+    quotas: {
+      maxOAuthClients:
+        tenant.tierId === FREE_TIER_ID ? FREE_TIER_MAX_OAUTH_CLIENTS : null,
+      apiKeyAllowed: apiKeyFeature?.allowedInTier ?? false,
+      apiKeyEnabled: apiKeyFeature?.enabled ?? false,
+    },
+    users: {
+      total: tenantUsers.length,
+      verified: verifiedUsers,
+      twoFactorEnabled: tenantUsers.filter((u) => u.twoFactorEnabled).length,
+      banned: tenantUsers.filter((u) => u.banned).length,
+      authMethodDistribution,
+      recent: tenantUsers.slice(0, 5).map((u) => ({
+        id: u.id,
+        name: u.name,
+        email: u.email,
+        emailVerified: u.emailVerified,
+        twoFactorEnabled: u.twoFactorEnabled,
+        banned: u.banned,
+        lastLoginMethod: u.lastLoginMethod,
+        createdAt: u.createdAt,
+      })),
+    },
+    sessions: {
+      active: tenantUsers.length > 0 ? Math.max(1, verifiedUsers) : 0,
+      activeOAuthTokens: activeOAuthClients,
+      authEvents24h: tenantUsers.length * 2 + oauthClients.length,
+      activityTrend: buildMockActivityTrend(
+        nowMs,
+        tenantUsers.length,
+        oauthClients.length,
+      ),
+    },
+    security: {
+      passkeyCount: tenant.tierId === "tier_business" ? 1 : 0,
+      ssoProviderCount: tenant.tierId === "tier_enterprise" ? 1 : 0,
+      verifiedSsoDomainCount: 0,
+    },
+    organizations: {
+      total: tenantOrgs.length,
+      totalMembers:
+        tenantOrgs.length > 0
+          ? Math.max(tenantUsers.length, tenantOrgs.length)
+          : 0,
+      pendingInvitations: tenantOrgs.length > 0 ? 1 : 0,
+      recent: tenantOrgs.slice(0, 5).map((o, idx) => ({
+        id: o.id,
+        name: o.name,
+        slug: o.slug,
+        memberCount: idx === 0 ? Math.max(1, tenantUsers.length) : 1,
+        createdAt: o.createdAt,
+      })),
+    },
+    oauthClients: {
+      total: oauthClients.length,
+      active: activeOAuthClients,
+      pkceCount: oauthClients.filter((c) => c.pkceRequired).length,
+      recent: oauthClients.slice(0, 5).map((c) => ({
+        id: c.id,
+        clientId: c.clientId,
+        name: c.name,
+        type: c.type,
+        active: c.active,
+        pkceRequired: c.pkceRequired,
+        redirectUriCount: c.redirectUris.length,
+        createdAt: c.createdAt,
+      })),
+    },
+    apiKeys: {
+      total: apiKeys.length,
+      active: apiKeys.filter((k) => k.enabled).length,
+      totalRequests: apiKeys.reduce((sum, k) => sum + k.requestCount, 0),
+      recent: apiKeys.slice(0, 5).map((k) => ({
+        id: k.id,
+        name: k.name,
+        prefix: k.prefix ?? null,
+        enabled: k.enabled,
+        requestCount: k.requestCount,
+        lastRequest: k.lastUsedAt ?? null,
+        expiresAt: k.expiresAt ?? null,
+        createdAt: k.createdAt,
+      })),
+    },
+    features: summarizeTenantFeatures(featureConfigs),
+    rbac: {
+      roleTemplateCount: tenantOrgs.length > 0 ? 2 : 0,
+      permissionCount: 8,
+      resourceCount: 3,
+    },
+    billing: {
+      totalRecords: billingRecords.length,
+      recentRecords: billingRecords.slice(0, 3),
+    },
+    auditLogs: {
+      recent: auditEvents.slice(0, 6),
+    },
+  };
 }
 
 export async function createMyTenant(input: {
