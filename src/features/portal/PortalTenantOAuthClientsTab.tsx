@@ -140,6 +140,9 @@ export function PortalTenantOAuthClientsTab({
       void queryClient.invalidateQueries({
         queryKey: ["portal-tenant-oauth-quota", tenantId],
       });
+      void queryClient.invalidateQueries({
+        queryKey: ["portal-tenant-overview", tenantId],
+      });
       setCreateClientOpen(false);
       oauthForm.reset({
         name: "",
@@ -175,6 +178,9 @@ export function PortalTenantOAuthClientsTab({
       });
       void queryClient.invalidateQueries({
         queryKey: ["portal-tenant-oauth-quota", tenantId],
+      });
+      void queryClient.invalidateQueries({
+        queryKey: ["portal-tenant-overview", tenantId],
       });
       setDeleteClientTarget(null);
       toast.success("OAuth client berhasil dihapus.");

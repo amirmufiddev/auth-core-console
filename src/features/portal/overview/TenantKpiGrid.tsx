@@ -102,7 +102,7 @@ export function TenantKpiGrid({
             Auth Events (24 Jam)
           </p>
           <p className="text-[11px] text-muted-foreground">
-            Sign-in, refresh token & aktivitas audit trail
+            Event autentikasi, RBAC & audit trail
           </p>
         </CardContent>
       </Card>
@@ -189,6 +189,14 @@ export function TenantKpiGrid({
               >
                 <AlertTriangle className="mr-1 h-3 w-3" />
                 {overview.features.missingSecretsCount} secret belum diisi
+              </Badge>
+            ) : !overview.quotas.apiKeyAllowed ? (
+              <Badge color="secondary" variant="soft">
+                Tier Basic+
+              </Badge>
+            ) : !overview.quotas.apiKeyEnabled ? (
+              <Badge color="warning" variant="soft">
+                API Key Nonaktif
               </Badge>
             ) : (
               <Badge color="success" variant="soft" className="tabular-nums">

@@ -110,6 +110,9 @@ export function PortalTenantApiKeysTab({
       void queryClient.invalidateQueries({
         queryKey: ["portal-tenant-api-keys", tenantId],
       });
+      void queryClient.invalidateQueries({
+        queryKey: ["portal-tenant-overview", tenantId],
+      });
       setCreateOpen(false);
       createForm.reset();
       setRevealKey(created);
@@ -127,6 +130,9 @@ export function PortalTenantApiKeysTab({
     onSuccess: () => {
       void queryClient.invalidateQueries({
         queryKey: ["portal-tenant-api-keys", tenantId],
+      });
+      void queryClient.invalidateQueries({
+        queryKey: ["portal-tenant-overview", tenantId],
       });
       setDeleteTarget(null);
       toast.success("API Key tenant dicabut.");

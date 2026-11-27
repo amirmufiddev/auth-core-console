@@ -248,7 +248,7 @@ export function TenantActivityPanel({
             <div className="flex flex-col justify-between gap-4 rounded-lg border border-border/70 bg-surface-subtle/60 p-4 sm:flex-row sm:items-center">
               <div className="space-y-1.5">
                 <p className="text-xs font-medium text-muted-foreground">
-                  Paket & Status Tenant
+                  Paket & Status Billing
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
                   <TenantTierBadge tierId={overview.tenant.tierId} />

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "@tanstack/react-router";
 import { Ban, CheckCircle2, Layers } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -49,6 +50,7 @@ export function PortalTenantSupportActions({
   tenant: TenantRecord;
 }) {
   const queryClient = useQueryClient();
+  const router = useRouter();
   const [tierOpen, setTierOpen] = useState(false);
   const [statusTarget, setStatusTarget] = useState<{
     nextStatus: TenantStatus;
@@ -66,7 +68,11 @@ export function PortalTenantSupportActions({
       void queryClient.invalidateQueries({
         queryKey: ["portal-tenant", tenant.id],
       });
+      void queryClient.invalidateQueries({
+        queryKey: ["portal-tenant-overview", tenant.id],
+      });
       void queryClient.invalidateQueries({ queryKey: ["admin-tenants"] });
+      void router.invalidate();
       toast.success(
         `Tier tenant '${updated.name}' diperbarui (config v${updated.configVersion}).`,
       );
@@ -86,7 +92,11 @@ export function PortalTenantSupportActions({
       void queryClient.invalidateQueries({
         queryKey: ["portal-tenant", tenant.id],
       });
+      void queryClient.invalidateQueries({
+        queryKey: ["portal-tenant-overview", tenant.id],
+      });
       void queryClient.invalidateQueries({ queryKey: ["admin-tenants"] });
+      void router.invalidate();
       toast.success(
         updated.status === "suspended"
           ? `Tenant '${updated.name}' ditangguhkan.`

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "@tanstack/react-router";
 import { Lock } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -40,6 +41,7 @@ export function PortalTenantSettingsTab({
   tenant?: TenantRecord;
 }) {
   const queryClient = useQueryClient();
+  const router = useRouter();
 
   const tenantQuery = useQuery({
     queryKey: ["portal-tenant", tenantId],
@@ -65,7 +67,11 @@ export function PortalTenantSettingsTab({
       void queryClient.invalidateQueries({
         queryKey: ["portal-tenant", tenantId],
       });
+      void queryClient.invalidateQueries({
+        queryKey: ["portal-tenant-overview", tenantId],
+      });
       void queryClient.invalidateQueries({ queryKey: ["portal-tenants"] });
+      void router.invalidate();
       toast.success(`Nama tenant '${updated.name}' berhasil disimpan.`);
     },
     onError: (err) => {

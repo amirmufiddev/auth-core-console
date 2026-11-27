@@ -87,6 +87,9 @@ export function PortalTenantFeaturesTab({
       void queryClient.invalidateQueries({
         queryKey: ["portal-tenant", tenantId],
       });
+      void queryClient.invalidateQueries({
+        queryKey: ["portal-tenant-overview", tenantId],
+      });
       toast.success(`Konfigurasi '${updated.name}' berhasil disimpan.`);
       setConfiguringFeature(null);
     },

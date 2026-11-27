@@ -225,6 +225,11 @@ function TemplateWorkspace({
     void queryClient.invalidateQueries({
       queryKey: ["org-role-templates", tenantId],
     });
+    if (tenantId) {
+      void queryClient.invalidateQueries({
+        queryKey: ["portal-tenant-overview", tenantId],
+      });
+    }
   };
 
   const saveMutation = useMutation({
@@ -403,6 +408,11 @@ function OrganizationRoleWorkspace({
     void queryClient.invalidateQueries({
       queryKey: ["org-roles", tenantId, organizationId],
     });
+    if (tenantId) {
+      void queryClient.invalidateQueries({
+        queryKey: ["portal-tenant-overview", tenantId],
+      });
+    }
   };
 
   const saveMutation = useMutation({
@@ -605,6 +615,11 @@ function CatalogWorkspace({
 
   const refresh = () => {
     void queryClient.invalidateQueries({ queryKey: ["org-catalog", tenantId] });
+    if (tenantId) {
+      void queryClient.invalidateQueries({
+        queryKey: ["portal-tenant-overview", tenantId],
+      });
+    }
   };
 
   const saveMutation = useMutation({
