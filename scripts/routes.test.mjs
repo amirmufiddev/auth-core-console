@@ -396,6 +396,7 @@ test("halaman UI tidak menampilkan UUID/ID internal", () => {
   const checkedFiles = [
     "src/features/portal/overview/TenantHeroBanner.tsx",
     "src/features/portal/PortalTenantSettingsTab.tsx",
+    "src/features/portal/PortalTenantFeaturesTab.tsx",
     "src/features/portal/PortalTenantOrgsTab.tsx",
     "src/features/admin-tenants/AdminTenantsPage.tsx",
     "src/features/admin-billing/AdminBillingPage.tsx",
