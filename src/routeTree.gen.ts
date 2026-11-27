@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as AuthConsentRouteImport } from './routes/_auth/consent'
 import { Route as AuthForgotPasswordRouteImport } from './routes/_auth/forgot-password'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
@@ -76,6 +77,11 @@ const AuthRoute = AuthRouteImport.update({
 } as any)
 const AuthenticatedRoute = AuthenticatedRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthConsentRoute = AuthConsentRouteImport.update({
@@ -376,6 +382,7 @@ const TTenantSlugAcceptInvitationInvitationIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/pricing': typeof PricingRoute
   '/platform': typeof AuthenticatedPlatformRouteRouteWithChildren
   '/consent': typeof AuthConsentRoute
   '/forgot-password': typeof AuthForgotPasswordRoute
@@ -431,6 +438,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/pricing': typeof PricingRoute
   '/consent': typeof AuthConsentRoute
   '/forgot-password': typeof AuthForgotPasswordRoute
   '/login': typeof AuthLoginRoute
@@ -485,6 +493,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_auth': typeof AuthRouteWithChildren
   '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/pricing': typeof PricingRoute
   '/_authenticated/platform': typeof AuthenticatedPlatformRouteRouteWithChildren
   '/_auth/consent': typeof AuthConsentRoute
   '/_auth/forgot-password': typeof AuthForgotPasswordRoute
@@ -542,6 +551,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/pricing'
     | '/platform'
     | '/consent'
     | '/forgot-password'
@@ -597,6 +607,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/pricing'
     | '/consent'
     | '/forgot-password'
     | '/login'
@@ -650,6 +661,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_auth'
     | '/_authenticated'
+    | '/pricing'
     | '/_authenticated/platform'
     | '/_auth/consent'
     | '/_auth/forgot-password'
@@ -708,6 +720,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRouteWithChildren
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  PricingRoute: typeof PricingRoute
   TTenantSlugAcceptInvitationRoute: typeof TTenantSlugAcceptInvitationRouteWithChildren
   TTenantSlugConsentRoute: typeof TTenantSlugConsentRoute
   TTenantSlugLoginRoute: typeof TTenantSlugLoginRoute
@@ -736,6 +749,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_auth/consent': {
@@ -1284,6 +1304,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRouteWithChildren,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  PricingRoute: PricingRoute,
   TTenantSlugAcceptInvitationRoute:
     TTenantSlugAcceptInvitationRouteWithChildren,
   TTenantSlugConsentRoute: TTenantSlugConsentRoute,

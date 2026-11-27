@@ -8,8 +8,11 @@ import {
   formatCurrency,
   getMyTenant,
   getMyTenantBilling,
+  getTenantOverview,
 } from "@/api/tenant-service";
+import type { TenantShellMode } from "@/lib/console-shell";
 import { formatDate } from "@/lib/utils";
+import { PricingPlansMatrix } from "@/features/portal/billing/PricingPlansMatrix";
 import {
   BillingRecordStatusBadge,
   TenantBillingStatusBadge,
@@ -28,9 +31,11 @@ import {
 export function PortalTenantBillingTab({
   tenantId,
   tenant: tenantProp,
+  mode = "owner",
 }: {
   tenantId: string;
   tenant?: TenantRecord;
+  mode?: TenantShellMode;
 }) {
   const [billingPaging, setBillingPaging] = useState<{
     page: number;
@@ -49,6 +54,12 @@ export function PortalTenantBillingTab({
   });
 
   const tenant = tenantProp ?? tenantQuery.data;
+
+  const overviewQuery = useQuery({
+    queryKey: ["portal-tenant-overview", tenantId, mode],
+    queryFn: () => getTenantOverview(tenantId, mode),
+    enabled: Boolean(tenant),
+  });
 
   const billingQuery = useQuery({
     queryKey: ["portal-tenant-billing", tenantId, billingPaging],
@@ -144,12 +155,19 @@ export function PortalTenantBillingTab({
             <div className="text-xs text-muted-foreground">
               Total Catatan Invoice
             </div>
-            <div className="mt-2 text-2xl font-bold text-default-900">
+            <div className="mt-2 text-2xl font-bold tabular-nums text-default-900">
               {billingQuery.data?.total ?? 0}
             </div>
           </CardContent>
         </Card>
       </div>
+
+      <PricingPlansMatrix
+        mode="tenant"
+        tenantId={tenantId}
+        currentTierId={billingQuery.data?.tierId ?? tenant.tierId}
+        currentOAuthClientCount={overviewQuery.data?.oauthClients.total}
+      />
 
       <Card>
         <CardHeader className="mb-0 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

@@ -1,5 +1,9 @@
 import { type PaginatedResult } from "@/api/auth-service";
-import { apiRequest, isExternalBackendConfigured } from "@/api/client";
+import {
+  ApiRequestError,
+  apiRequest,
+  isExternalBackendConfigured,
+} from "@/api/client";
 import type { TenantFeatureConfigView } from "@/api/feature-tier-service";
 import type { TenantShellMode } from "@/lib/console-shell";
 
@@ -30,12 +34,28 @@ export interface TenantRecord {
   name: string;
   slug: string;
   ownerUserId: string;
+  ownerName?: string | null;
+  ownerEmail?: string | null;
   tierId: string;
   status: TenantStatus;
   billingStatus: TenantBillingStatus;
   configVersion: number;
   createdAt: string;
   updatedAt: string;
+}
+
+export type BillingCycle = "monthly" | "yearly";
+
+export interface ChangePortalTenantPlanInput {
+  tierId: string;
+  billingCycle: BillingCycle;
+  note?: string;
+}
+
+export interface ChangePortalTenantPlanResult {
+  mode: "switched" | "contact_sales";
+  tenant: TenantRecord;
+  billingRecord: BillingRecord;
 }
 
 export interface BillingRecord {
@@ -1261,6 +1281,162 @@ export async function getMyTenantBilling(
     tierId: tenant.tierId,
     billingStatus: tenant.billingStatus,
     ...paged,
+  };
+}
+
+const MOCK_TIER_PRICING: Record<
+  string,
+  {
+    name: string;
+    monthlyPrice: number;
+    yearlyPrice: number;
+    currency: string;
+    isCustomPrice: boolean;
+    maxOAuthClients: number | null;
+  }
+> = {
+  tier_free: {
+    name: "Free",
+    monthlyPrice: 0,
+    yearlyPrice: 0,
+    currency: "IDR",
+    isCustomPrice: false,
+    maxOAuthClients: 1,
+  },
+  tier_basic: {
+    name: "Basic",
+    monthlyPrice: 199000,
+    yearlyPrice: 1910000,
+    currency: "IDR",
+    isCustomPrice: false,
+    maxOAuthClients: null,
+  },
+  tier_business: {
+    name: "Business",
+    monthlyPrice: 499000,
+    yearlyPrice: 4790000,
+    currency: "IDR",
+    isCustomPrice: false,
+    maxOAuthClients: null,
+  },
+  tier_enterprise: {
+    name: "Enterprise",
+    monthlyPrice: 0,
+    yearlyPrice: 0,
+    currency: "IDR",
+    isCustomPrice: true,
+    maxOAuthClients: null,
+  },
+};
+
+export async function changeMyTenantPlan(
+  tenantId: string,
+  input: ChangePortalTenantPlanInput,
+): Promise<ChangePortalTenantPlanResult> {
+  if (isExternalBackendConfigured()) {
+    return apiRequest<ChangePortalTenantPlanResult>(
+      `/api/portal/tenants/${encodeURIComponent(tenantId)}/billing/change-plan`,
+      {
+        method: "POST",
+        body: JSON.stringify(input),
+      },
+    );
+  }
+
+  const db = readMockTenantDb();
+  const tenant = db.tenants.find((t) => t.id === tenantId);
+  if (!tenant) throw new ApiRequestError("Tenant tidak ditemukan.", 404, "NOT_FOUND");
+  const targetTier = MOCK_TIER_PRICING[input.tierId];
+  if (!targetTier) {
+    throw new ApiRequestError("Paket tier tidak ditemukan.", 404, "TIER_NOT_FOUND");
+  }
+  if (tenant.tierId === input.tierId) {
+    throw new ApiRequestError(
+      "Tenant sudah berada pada paket ini.",
+      400,
+      "SAME_TIER",
+    );
+  }
+
+  const now = new Date();
+  const durationDays = input.billingCycle === "yearly" ? 365 : 30;
+  const periodStart = now.toISOString();
+  const periodEnd = new Date(now.getTime() + durationDays * 86400000).toISOString();
+  const trimmedNote = input.note?.trim();
+
+  if (targetTier.isCustomPrice) {
+    const billingRecord: BillingRecord = {
+      id: `bil_${Date.now()}`,
+      tenantId,
+      tierId: input.tierId,
+      status: "manual_invoice",
+      amount: 0,
+      currency: targetTier.currency,
+      periodStart,
+      periodEnd,
+      note: trimmedNote || `Permintaan penawaran paket ${targetTier.name}`,
+      recordedBy: tenant.ownerUserId,
+      createdAt: periodStart,
+    };
+    writeMockTenantDb({
+      ...db,
+      billingRecords: [billingRecord, ...db.billingRecords],
+    });
+    return { mode: "contact_sales", tenant, billingRecord };
+  }
+
+  if (targetTier.maxOAuthClients !== null) {
+    const clientCount = db.oauthClients.filter(
+      (c) => c.tenantId === tenantId,
+    ).length;
+    if (clientCount > targetTier.maxOAuthClients) {
+      throw new ApiRequestError(
+        `Paket ${targetTier.name} maksimal mengizinkan ${targetTier.maxOAuthClients} OAuth client. Hapus kelebihan OAuth client terlebih dahulu.`,
+        400,
+        "OAUTH_CLIENT_QUOTA_EXCEEDED",
+      );
+    }
+  }
+
+  const amount =
+    input.billingCycle === "yearly"
+      ? targetTier.yearlyPrice
+      : targetTier.monthlyPrice;
+  const nextBillingStatus: TenantBillingStatus =
+    amount === 0 ? "active" : "manual_invoice";
+  const updatedTenant: TenantRecord = {
+    ...tenant,
+    tierId: input.tierId,
+    billingStatus: nextBillingStatus,
+    configVersion: tenant.configVersion + 1,
+    updatedAt: periodStart,
+  };
+  const billingRecord: BillingRecord = {
+    id: `bil_${Date.now()}`,
+    tenantId,
+    tierId: input.tierId,
+    status: amount === 0 ? "active" : "manual_invoice",
+    amount,
+    currency: targetTier.currency,
+    periodStart,
+    periodEnd,
+    note:
+      trimmedNote ||
+      `Perubahan paket ke ${targetTier.name} (${input.billingCycle === "yearly" ? "Tahunan" : "Bulanan"})`,
+    recordedBy: tenant.ownerUserId,
+    createdAt: periodStart,
+  };
+
+  writeMockTenantDb({
+    ...db,
+    tenants: db.tenants.map((t) => (t.id === tenantId ? updatedTenant : t)),
+    billingRecords: [billingRecord, ...db.billingRecords],
+  });
+
+  return {
+    mode: "switched",
+    tenant: updatedTenant,
+    billingRecord,
   };
 }
 

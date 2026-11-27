@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { listUsers } from "@/api/auth-service";
 import {
   TENANT_TIER_OPTIONS,
   type TenantRecord,
@@ -111,6 +112,27 @@ export function AdminTenantsPage({
         tierId: searchParams.tierId === "all" ? undefined : searchParams.tierId,
       }),
   });
+
+  const ownerCandidatesQuery = useQuery({
+    queryKey: ["admin-tenant-owners"],
+    queryFn: () => listUsers({ page: 0, pageSize: 100 }),
+    enabled: createOpen,
+  });
+
+  const ownerOptions = (() => {
+    const items = ownerCandidatesQuery.data?.items ?? [];
+    if (currentUser && !items.some((u) => u.id === currentUser.id)) {
+      return [
+        {
+          id: currentUser.id,
+          name: currentUser.name,
+          email: currentUser.email,
+        },
+        ...items,
+      ];
+    }
+    return items;
+  })();
 
   const createForm = useForm<AdminCreateTenantValues>({
     resolver: zodResolver(adminCreateTenantSchema),
@@ -226,19 +248,28 @@ export function AdminTenantsPage({
             {row.original.name}
           </div>
           <div className="font-mono text-xs text-muted-foreground">
-            {row.original.slug} · {row.original.id}
+            {row.original.slug}
           </div>
         </div>
       ),
     },
     {
-      accessorKey: "ownerUserId",
-      header: "Owner ID",
-      cell: ({ row }) => (
-        <span className="font-mono text-xs text-default-700">
-          {row.original.ownerUserId}
-        </span>
-      ),
+      id: "owner",
+      header: "Pemilik",
+      cell: ({ row }) => {
+        const name = row.original.ownerName?.trim();
+        const email = row.original.ownerEmail?.trim();
+        return (
+          <div>
+            <div className="text-xs font-medium text-default-800">
+              {name || email || "Pemilik Tenant"}
+            </div>
+            {name && email && (
+              <div className="text-[11px] text-muted-foreground">{email}</div>
+            )}
+          </div>
+        );
+      },
     },
     {
       accessorKey: "tierId",
@@ -541,12 +572,24 @@ export function AdminTenantsPage({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="op-ten-owner">Owner User ID</Label>
-              <Input
-                id="op-ten-owner"
-                placeholder="usr_..."
-                className="font-mono text-sm"
-                {...createForm.register("ownerUserId")}
+              <Label htmlFor="op-ten-owner">Pemilik Tenant</Label>
+              <Controller
+                control={createForm.control}
+                name="ownerUserId"
+                render={({ field }) => (
+                  <Select value={field.value} onValueChange={field.onChange}>
+                    <SelectTrigger id="op-ten-owner">
+                      <SelectValue placeholder="Pilih pemilik tenant" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {ownerOptions.map((u) => (
+                        <SelectItem key={u.id} value={u.id}>
+                          {u.name} ({u.email})
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
               />
               {createForm.formState.errors.ownerUserId && (
                 <p className="text-xs text-destructive">

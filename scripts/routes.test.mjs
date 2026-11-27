@@ -391,3 +391,43 @@ test("tombol tulis platform dan tenant memakai gerbang izin", () => {
     /OwnerOnly/,
   );
 });
+
+test("halaman UI tidak menampilkan UUID/ID internal", () => {
+  const checkedFiles = [
+    "src/features/portal/overview/TenantHeroBanner.tsx",
+    "src/features/portal/PortalTenantSettingsTab.tsx",
+    "src/features/portal/PortalTenantOrgsTab.tsx",
+    "src/features/admin-tenants/AdminTenantsPage.tsx",
+    "src/features/admin-billing/AdminBillingPage.tsx",
+    "src/features/users/UsersPage.tsx",
+    "src/features/audit-logs/AuditLogsPage.tsx",
+    "src/features/tenant-auth/TenantAuthPages.tsx",
+    "src/features/auth/AcceptInvitationPage.tsx",
+  ];
+
+  const forbiddenPatterns = [
+    /ID:\s*\{tenant\.id\}/,
+    /Salin Tenant ID/,
+    />\s*Tenant ID\s*</,
+    />\s*User ID\s*</,
+    />\s*Owner ID\s*</,
+    />\s*Owner User ID\s*</,
+    />\s*Event ID:/,
+    /ID Undangan/,
+    /activeSession\.session\??\.activeOrganizationId/,
+    /row\.original\.recordedBy/,
+    /\{row\.original\.ownerUserId\}/,
+    /inspectTarget\.id/,
+  ];
+
+  for (const relPath of checkedFiles) {
+    const content = readUtf8(relPath);
+    for (const pattern of forbiddenPatterns) {
+      assert.equal(
+        pattern.test(content),
+        false,
+        `Larangan tampilan UUID/ID internal terlanggar di ${relPath} (${pattern})`,
+      );
+    }
+  }
+});

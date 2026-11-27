@@ -3,9 +3,9 @@ import { PortalTenantSettingsTab } from "@/features/portal/PortalTenantSettingsT
 import { Route as TenantRoute } from "./route";
 
 function TenantSettingsRouteComponent() {
-  const { tenant } = TenantRoute.useRouteContext();
-  if (!tenant) return null;
-  return <PortalTenantSettingsTab tenantId={tenant.id} tenant={tenant} />;
+  const { mode, tenant } = TenantRoute.useRouteContext();
+  if (!tenant || (mode !== "owner" && mode !== "support")) return null;
+  return <PortalTenantSettingsTab tenantId={tenant.id} tenant={tenant} mode={mode} />;
 }
 
 export const Route = createFileRoute(

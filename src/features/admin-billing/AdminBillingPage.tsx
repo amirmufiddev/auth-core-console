@@ -189,16 +189,11 @@ export function AdminBillingPage({
   const columns: ColumnDef<BillingRecord>[] = [
     {
       accessorKey: "createdAt",
-      header: "Tanggal & ID",
+      header: "Tanggal",
       cell: ({ row }) => (
-        <div>
-          <div className="font-medium text-default-900">
-            {formatDate(row.original.createdAt)}
-          </div>
-          <div className="font-mono text-xs text-muted-foreground">
-            {row.original.id}
-          </div>
-        </div>
+        <span className="font-medium text-default-900">
+          {formatDate(row.original.createdAt)}
+        </span>
       ),
     },
     {
@@ -209,10 +204,10 @@ export function AdminBillingPage({
         return (
           <div>
             <div className="font-semibold text-default-900">
-              {meta?.name ?? row.original.tenantId}
+              {meta?.name ?? "Tenant"}
             </div>
             <div className="font-mono text-xs text-muted-foreground">
-              {meta ? `${meta.slug} · ${row.original.tenantId}` : row.original.tenantId}
+              {meta?.slug ?? "—"}
             </div>
           </div>
         );
@@ -251,17 +246,12 @@ export function AdminBillingPage({
     },
     {
       accessorKey: "note",
-      header: "Catatan & Operator",
+      header: "Catatan",
       cell: ({ row }) => (
         <div className="max-w-xs">
           <div className="truncate text-xs text-default-800">
             {row.original.note || "—"}
           </div>
-          {row.original.recordedBy && (
-            <div className="font-mono text-[11px] text-muted-foreground">
-              by {row.original.recordedBy}
-            </div>
-          )}
         </div>
       ),
     },

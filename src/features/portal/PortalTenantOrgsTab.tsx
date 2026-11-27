@@ -64,9 +64,6 @@ export function PortalTenantOrgsTab({
             <div className="font-semibold text-default-900">
               {row.original.name}
             </div>
-            <div className="font-mono text-[11px] text-muted-foreground">
-              {row.original.id}
-            </div>
           </div>
         </div>
       ),

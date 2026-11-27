@@ -144,11 +144,10 @@ export function AcceptInvitationPage({
           <Alert color="warning" variant="soft">
             <ShieldAlert className="h-4 w-4" />
             <AlertTitle className="text-sm">
-              ID Undangan Tidak Ditemukan
+              Undangan Tidak Ditemukan
             </AlertTitle>
             <AlertDescription className="text-xs">
-              Tautan undangan tidak menyertakan parameter{" "}
-              <span className="font-mono">invitationId</span> yang valid.
+              Tautan undangan tidak valid atau sudah tidak berlaku.
             </AlertDescription>
           </Alert>
         )}
@@ -174,15 +173,9 @@ export function AcceptInvitationPage({
           </Alert>
         ) : (
           invitationId && (
-            <div className="space-y-2 rounded-lg border border-border bg-muted/40 p-3 text-xs">
-              <div className="text-muted-foreground">ID Undangan</div>
-              <div className="font-mono font-semibold text-foreground">
-                {invitationId}
-              </div>
-              <p className="pt-1 text-muted-foreground">
-                Klik tombol di bawah untuk menerima undangan dan bergabung ke
-                organisasi.
-              </p>
+            <div className="rounded-lg border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
+              Klik tombol di bawah untuk menerima undangan dan bergabung ke
+              organisasi.
             </div>
           )
         )}

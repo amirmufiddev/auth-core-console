@@ -491,38 +491,14 @@ export function TenantLoginPage({
             </AlertDescription>
           </Alert>
 
-          <div className="rounded-xl border border-border/60 bg-muted/40 p-3 text-xs">
-            <div className="text-muted-foreground">Workspace aktif</div>
-            <div className="mt-1 text-foreground">
-              {activeSession.session?.activeOrganizationId ? (
-                <span className="font-mono">
-                  {activeSession.session.activeOrganizationId}
-                </span>
-              ) : (
-                "Belum ada. Pemilik workspace membuat organisasi dari aplikasi yang terhubung ke tenant ini."
-              )}
-            </div>
+          <div className="rounded-xl border border-border/60 bg-muted/40 p-3 text-xs text-muted-foreground">
+            Masuk sebagai{" "}
+            <span className="font-medium text-foreground">
+              {activeSession.user.email}
+            </span>
+            . Workspace dan undangan dikelola langsung melalui aplikasi yang
+            terhubung ke tenant ini.
           </div>
-
-          <details className="rounded-xl border border-border/60 px-3 py-2 text-xs">
-            <summary className="cursor-pointer text-muted-foreground">
-              Pengenal untuk integrasi
-            </summary>
-            <div className="mt-2 space-y-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-muted-foreground">User ID</span>
-                <span className="font-mono text-foreground">
-                  {activeSession.user.id}
-                </span>
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-muted-foreground">Tenant ID</span>
-                <span className="font-mono text-foreground">
-                  {activeSession.user.tenantId ?? "-"}
-                </span>
-              </div>
-            </div>
-          </details>
 
           <Button
             type="button"
@@ -1520,11 +1496,10 @@ export function TenantAcceptInvitationPage({
             <Alert color="warning" variant="soft">
               <ShieldAlert className="h-4 w-4" />
               <AlertTitle className="text-sm">
-                ID Undangan Tidak Ditemukan
+                Undangan Tidak Ditemukan
               </AlertTitle>
               <AlertDescription className="text-xs">
-                Tautan undangan tidak menyertakan parameter{" "}
-                <span className="font-mono">invitationId</span> yang valid.
+                Tautan undangan tidak valid atau sudah tidak berlaku.
               </AlertDescription>
             </Alert>
           )}
@@ -1552,11 +1527,13 @@ export function TenantAcceptInvitationPage({
           ) : (
             invitationId && (
               <div className="space-y-3">
-                <div className="rounded-lg border border-border bg-muted/40 p-3 text-xs">
-                  <div className="text-muted-foreground">ID Undangan</div>
-                  <div className="mt-1 font-mono font-semibold text-foreground">
-                    {invitationId}
-                  </div>
+                <div className="rounded-lg border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
+                  Klik tombol di bawah untuk menerima undangan dan bergabung ke
+                  organisasi pada tenant{" "}
+                  <span className="font-mono font-semibold text-foreground">
+                    {tenantSlug}
+                  </span>
+                  .
                 </div>
                 <Button
                   type="button"

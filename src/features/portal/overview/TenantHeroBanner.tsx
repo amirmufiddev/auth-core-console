@@ -22,12 +22,6 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 
 function getTenantInitials(name: string): string {
   const parts = name
@@ -51,21 +45,17 @@ export function TenantHeroBanner({
   tenant: TenantRecord;
   mode: TenantShellMode;
 }) {
-  const [copiedTarget, setCopiedTarget] = useState<"id" | "url" | null>(null);
+  const [copiedUrl, setCopiedUrl] = useState(false);
   const url = buildLoginUrl(tenant.slug);
   const initials = getTenantInitials(tenant.name);
 
-  async function copyText(
-    text: string,
-    target: "id" | "url",
-    successMsg: string,
-  ) {
+  async function copyLoginUrl() {
     try {
-      await navigator.clipboard.writeText(text);
-      setCopiedTarget(target);
-      toast.success(successMsg);
+      await navigator.clipboard.writeText(url);
+      setCopiedUrl(true);
+      toast.success("URL login berhasil disalin.");
       window.setTimeout(() => {
-        setCopiedTarget((prev) => (prev === target ? null : prev));
+        setCopiedUrl(false);
       }, 2000);
     } catch {
       toast.error("Gagal menyalin ke clipboard. Salin teks secara manual.");
@@ -106,34 +96,6 @@ export function TenantHeroBanner({
               </div>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
-                <TooltipProvider>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          void copyText(
-                            tenant.id,
-                            "id",
-                            "Tenant ID disalin ke clipboard.",
-                          )
-                        }
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-muted/70 px-2 py-0.5 font-mono text-[11px] font-medium text-foreground/80 transition-colors hover:bg-muted"
-                      >
-                        <span>ID: {tenant.id}</span>
-                        {copiedTarget === "id" ? (
-                          <Check className="h-3 w-3 text-success" />
-                        ) : (
-                          <Copy className="h-3 w-3 text-muted-foreground" />
-                        )}
-                      </button>
-                    </TooltipTrigger>
-                    <TooltipContent color="secondary">
-                      Salin Tenant ID
-                    </TooltipContent>
-                  </Tooltip>
-                </TooltipProvider>
-
                 <span className="tabular-nums">
                   Dibuat:{" "}
                   <span className="font-medium text-foreground/80">
@@ -189,11 +151,9 @@ export function TenantHeroBanner({
               variant="outline"
               color="secondary"
               size="sm"
-              onClick={() =>
-                void copyText(url, "url", "URL login berhasil disalin.")
-              }
+              onClick={() => void copyLoginUrl()}
             >
-              {copiedTarget === "url" ? (
+              {copiedUrl ? (
                 <Check className="mr-1.5 h-3.5 w-3.5 text-success" />
               ) : (
                 <Copy className="mr-1.5 h-3.5 w-3.5" />

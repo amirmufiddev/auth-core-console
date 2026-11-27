@@ -315,12 +315,15 @@ export function UsersPage({
     ...(listScope === "all"
       ? [
           {
-            id: "tenantId",
-            header: "Tenant",
+            id: "tenantScope",
+            header: "Cakupan",
             cell: ({ row }: { row: { original: AuthUserRecord } }) => (
-              <span className="font-mono text-xs text-muted-foreground">
-                {row.original.tenantId ?? "platform"}
-              </span>
+              <Badge
+                color={row.original.tenantId ? "info" : "secondary"}
+                variant="soft"
+              >
+                {row.original.tenantId ? "Tenant" : "Platform"}
+              </Badge>
             ),
           } satisfies ColumnDef<AuthUserRecord>,
         ]
@@ -1010,12 +1013,6 @@ export function UsersPage({
                   </TabsContent>
                   <TabsContent value="meta" className="space-y-3 pt-4 text-sm">
                     <div className="rounded-lg border border-border p-3 space-y-2">
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">User ID</span>
-                        <span className="tabular-nums text-xs">
-                          {inspectTarget.id}
-                        </span>
-                      </div>
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Username</span>
                         <span className="font-semiboldums text-xs">

@@ -38,6 +38,34 @@ interface AuditLogsPageProps {
   onUpdateSearch: (patch: Partial<AuditLogsSearchParams>) => void;
 }
 
+const INTERNAL_ID_KEYS = new Set([
+  "id",
+  "actorId",
+  "entityId",
+  "tenantId",
+  "userId",
+  "sessionId",
+  "ownerUserId",
+  "organizationId",
+  "invitationId",
+  "recordedBy",
+]);
+
+function stripInternalIds(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map(stripInternalIds);
+  }
+  if (value !== null && typeof value === "object") {
+    const clean: Record<string, unknown> = {};
+    for (const [key, entry] of Object.entries(value)) {
+      if (INTERNAL_ID_KEYS.has(key)) continue;
+      clean[key] = stripInternalIds(entry);
+    }
+    return clean;
+  }
+  return value;
+}
+
 export function AuditLogsPage({
   searchParams,
   onUpdateSearch,
@@ -318,12 +346,13 @@ export function AuditLogsPage({
               {selectedEvent?.event}
             </DialogTitle>
             <DialogDescription>
-              Event ID: {selectedEvent?.id} ·{" "}
               {selectedEvent ? formatDate(selectedEvent.createdAt, "PPpp") : ""}
             </DialogDescription>
           </DialogHeader>
           <pre className="max-h-96 overflow-auto rounded-lg border border-border bg-muted p-4 font-semibold text-xs text-default-900">
-            <code>{JSON.stringify(selectedEvent, null, 2)}</code>
+            <code>
+              {JSON.stringify(stripInternalIds(selectedEvent), null, 2)}
+            </code>
           </pre>
         </DialogContent>
       </Dialog>

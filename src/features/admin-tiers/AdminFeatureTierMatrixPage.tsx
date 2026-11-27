@@ -2,7 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   CheckCircle2,
+  Crown,
   Layers,
+  Loader2,
+  Pencil,
   RotateCcw,
   Save,
   Search,
@@ -13,11 +16,14 @@ import {
   type AdminFeatureRecord,
   type AdminTierRecord,
   type AuthFeatureStatus,
+  type UpdateTierPricingPayload,
   adminListFeatures,
   adminListTiers,
   adminUpdateFeatureStatus,
   adminUpdateTierFeatures,
+  adminUpdateTierPricing,
 } from "@/api/feature-tier-service";
+import { formatCurrency } from "@/api/tenant-service";
 import {
   type BetterAuthFeatureCategory,
   FEATURE_CATEGORY_META,
@@ -34,7 +40,16 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -43,6 +58,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Switch } from "@/components/ui/switch";
 import {
   Table,
   TableBody,
@@ -51,6 +67,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Textarea } from "@/components/ui/textarea";
 
 const STATUS_BADGE_MAP: Record<
   AuthFeatureStatus,
@@ -74,6 +91,37 @@ export function AdminFeatureTierMatrixPage() {
   const [draftTierFeatures, setDraftTierFeatures] = useState<
     Record<string, string[]>
   >({});
+
+  const [editingTier, setEditingTier] = useState<AdminTierRecord | null>(null);
+  const [pricingDraft, setPricingDraft] = useState({
+    name: "",
+    description: "",
+    monthlyPrice: "0",
+    yearlyPrice: "0",
+    currency: "IDR",
+    maxOAuthClients: "",
+    ctaLabel: "",
+    isPopular: false,
+    isCustomPrice: false,
+  });
+
+  const openPricingModal = (tier: AdminTierRecord) => {
+    setPricingDraft({
+      name: tier.name,
+      description: tier.description ?? "",
+      monthlyPrice: String(tier.monthlyPrice),
+      yearlyPrice: String(tier.yearlyPrice),
+      currency: tier.currency || "IDR",
+      maxOAuthClients:
+        tier.maxOAuthClients !== null && tier.maxOAuthClients !== undefined
+          ? String(tier.maxOAuthClients)
+          : "",
+      ctaLabel: tier.ctaLabel ?? "",
+      isPopular: tier.isPopular,
+      isCustomPrice: tier.isCustomPrice,
+    });
+    setEditingTier(tier);
+  };
 
   const featuresQuery = useQuery({
     queryKey: ["admin-features"],
@@ -152,6 +200,7 @@ export function AdminFeatureTierMatrixPage() {
     },
     onSuccess: (results) => {
       void queryClient.invalidateQueries({ queryKey: ["admin-tiers"] });
+      void queryClient.invalidateQueries({ queryKey: ["public-pricing-plans"] });
       const latestVersion = results[results.length - 1]?.catalogVersion ?? 0;
       toast.success(
         `Matriks ${results.length} tier berhasil disimpan (catalog v${latestVersion}).`,
@@ -160,6 +209,31 @@ export function AdminFeatureTierMatrixPage() {
     onError: (err) => {
       toast.error(
         err instanceof Error ? err.message : "Gagal menyimpan matriks tier.",
+      );
+    },
+  });
+
+  const updatePricingMutation = useMutation({
+    mutationFn: ({
+      tierId,
+      payload,
+    }: {
+      tierId: string;
+      payload: UpdateTierPricingPayload;
+    }) => adminUpdateTierPricing(tierId, payload),
+    onSuccess: (res) => {
+      void queryClient.invalidateQueries({ queryKey: ["admin-tiers"] });
+      void queryClient.invalidateQueries({ queryKey: ["public-pricing-plans"] });
+      toast.success(
+        `Harga & kuota paket '${res.tier.name}' disimpan (catalog v${res.catalogVersion}).`,
+      );
+      setEditingTier(null);
+    },
+    onError: (err) => {
+      toast.error(
+        err instanceof Error
+          ? err.message
+          : "Gagal memperbarui harga paket tier.",
       );
     },
   });
@@ -415,18 +489,55 @@ export function AdminFeatureTierMatrixPage() {
                         draftTierFeatures[tier.id] ?? tier.featureIds
                       ).length;
                       const isDirty = dirtyTierIds.includes(tier.id);
+                      const priceSummary = tier.isCustomPrice
+                        ? "Harga Kustom"
+                        : tier.monthlyPrice === 0
+                          ? "Gratis"
+                          : `${formatCurrency(tier.monthlyPrice, tier.currency)}/bln`;
                       return (
                         <TableHead
                           key={tier.id}
-                          className="min-w-[110px] text-center"
+                          className="min-w-[140px] text-center align-top py-3"
                         >
-                          <div className="flex flex-col items-center gap-0.5">
-                            <span className="font-semibold text-default-900">
-                              {tier.name}
+                          <div className="flex flex-col items-center gap-1">
+                            <div className="flex flex-wrap items-center justify-center gap-1">
+                              <span className="font-semibold text-default-900">
+                                {tier.name}
+                              </span>
+                              {tier.isPopular && (
+                                <Badge
+                                  color="primary"
+                                  variant="soft"
+                                  className="h-4 px-1.5 text-[9px]"
+                                >
+                                  <Crown className="mr-0.5 h-2.5 w-2.5" />
+                                  Populer
+                                </Badge>
+                              )}
+                            </div>
+                            <span className="tabular-nums text-[11px] font-medium text-default-800">
+                              {priceSummary}
                             </span>
                             <span className="text-[10px] font-normal text-muted-foreground">
-                              {count} fitur{isDirty ? " *" : ""}
+                              {tier.maxOAuthClients !== null &&
+                              tier.maxOAuthClients !== undefined
+                                ? `Maks. ${tier.maxOAuthClients} OAuth`
+                                : "Unlimited OAuth"}{" "}
+                              · {count} fitur{isDirty ? " *" : ""}
                             </span>
+                            <Can resource="tier" action="update">
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="ghost"
+                                color="secondary"
+                                className="mt-0.5 h-6 px-2 text-[10px]"
+                                onClick={() => openPricingModal(tier)}
+                              >
+                                <Pencil className="mr-1 h-2.5 w-2.5" />
+                                Atur Harga
+                              </Button>
+                            </Can>
                           </div>
                         </TableHead>
                       );
@@ -540,6 +651,224 @@ export function AdminFeatureTierMatrixPage() {
           )}
         </CardContent>
       </Card>
+
+      <Dialog
+        open={Boolean(editingTier)}
+        onOpenChange={(open) => {
+          if (!open && !updatePricingMutation.isPending) {
+            setEditingTier(null);
+          }
+        }}
+      >
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>
+              Atur Harga & Kuota — {editingTier?.name ?? ""}
+            </DialogTitle>
+            <DialogDescription>
+              Perubahan langsung tercermin pada halaman pricing publik dan portal
+              billing tenant.
+            </DialogDescription>
+          </DialogHeader>
+
+          <form
+            className="space-y-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!editingTier) return;
+              const monthlyPrice = Math.max(
+                0,
+                Number.parseInt(pricingDraft.monthlyPrice || "0", 10) || 0,
+              );
+              const yearlyPrice = Math.max(
+                0,
+                Number.parseInt(pricingDraft.yearlyPrice || "0", 10) || 0,
+              );
+              const rawQuota = pricingDraft.maxOAuthClients.trim();
+              const maxOAuthClients =
+                rawQuota === ""
+                  ? null
+                  : Math.max(1, Number.parseInt(rawQuota, 10) || 1);
+
+              updatePricingMutation.mutate({
+                tierId: editingTier.id,
+                payload: {
+                  name: pricingDraft.name.trim() || editingTier.name,
+                  description: pricingDraft.description.trim() || null,
+                  monthlyPrice,
+                  yearlyPrice,
+                  currency:
+                    pricingDraft.currency.trim().toUpperCase() || "IDR",
+                  maxOAuthClients,
+                  ctaLabel: pricingDraft.ctaLabel.trim() || null,
+                  isPopular: pricingDraft.isPopular,
+                  isCustomPrice: pricingDraft.isCustomPrice,
+                },
+              });
+            }}
+          >
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <Label htmlFor="tier-pricing-name">Nama Paket</Label>
+                <Input
+                  id="tier-pricing-name"
+                  value={pricingDraft.name}
+                  onChange={(e) =>
+                    setPricingDraft((p) => ({ ...p, name: e.target.value }))
+                  }
+                  required
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="tier-pricing-cta">Label CTA</Label>
+                <Input
+                  id="tier-pricing-cta"
+                  value={pricingDraft.ctaLabel}
+                  onChange={(e) =>
+                    setPricingDraft((p) => ({ ...p, ctaLabel: e.target.value }))
+                  }
+                  placeholder="Pilih Business"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="tier-pricing-desc">Deskripsi</Label>
+              <Textarea
+                id="tier-pricing-desc"
+                rows={2}
+                value={pricingDraft.description}
+                onChange={(e) =>
+                  setPricingDraft((p) => ({ ...p, description: e.target.value }))
+                }
+              />
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="space-y-1.5">
+                <Label htmlFor="tier-pricing-monthly">Harga Bulanan</Label>
+                <Input
+                  id="tier-pricing-monthly"
+                  type="number"
+                  min={0}
+                  disabled={pricingDraft.isCustomPrice}
+                  value={pricingDraft.monthlyPrice}
+                  onChange={(e) =>
+                    setPricingDraft((p) => ({
+                      ...p,
+                      monthlyPrice: e.target.value,
+                    }))
+                  }
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="tier-pricing-yearly">Harga Tahunan</Label>
+                <Input
+                  id="tier-pricing-yearly"
+                  type="number"
+                  min={0}
+                  disabled={pricingDraft.isCustomPrice}
+                  value={pricingDraft.yearlyPrice}
+                  onChange={(e) =>
+                    setPricingDraft((p) => ({
+                      ...p,
+                      yearlyPrice: e.target.value,
+                    }))
+                  }
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="tier-pricing-currency">Mata Uang</Label>
+                <Input
+                  id="tier-pricing-currency"
+                  maxLength={6}
+                  value={pricingDraft.currency}
+                  onChange={(e) =>
+                    setPricingDraft((p) => ({ ...p, currency: e.target.value }))
+                  }
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="tier-pricing-quota">
+                Maks. OAuth Client (kosongkan = tak terbatas)
+              </Label>
+              <Input
+                id="tier-pricing-quota"
+                type="number"
+                min={1}
+                value={pricingDraft.maxOAuthClients}
+                onChange={(e) =>
+                  setPricingDraft((p) => ({
+                    ...p,
+                    maxOAuthClients: e.target.value,
+                  }))
+                }
+                placeholder="Tak terbatas"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label className="flex items-center justify-between rounded-lg border border-border bg-surface-subtle p-3 text-xs cursor-pointer">
+                <div>
+                  <div className="font-medium text-default-900">
+                    Paling Populer
+                  </div>
+                  <div className="text-muted-foreground">
+                    Highlight di tabel harga
+                  </div>
+                </div>
+                <Switch
+                  checked={pricingDraft.isPopular}
+                  onCheckedChange={(checked) =>
+                    setPricingDraft((p) => ({ ...p, isPopular: checked }))
+                  }
+                />
+              </label>
+
+              <label className="flex items-center justify-between rounded-lg border border-border bg-surface-subtle p-3 text-xs cursor-pointer">
+                <div>
+                  <div className="font-medium text-default-900">
+                    Harga Kustom
+                  </div>
+                  <div className="text-muted-foreground">
+                    Mode Hubungi Sales
+                  </div>
+                </div>
+                <Switch
+                  checked={pricingDraft.isCustomPrice}
+                  onCheckedChange={(checked) =>
+                    setPricingDraft((p) => ({ ...p, isCustomPrice: checked }))
+                  }
+                />
+              </label>
+            </div>
+
+            <DialogFooter>
+              <Button
+                type="button"
+                variant="outline"
+                color="secondary"
+                disabled={updatePricingMutation.isPending}
+                onClick={() => setEditingTier(null)}
+              >
+                Batal
+              </Button>
+              <Button
+                type="submit"
+                color="primary"
+                disabled={updatePricingMutation.isPending}
+              >
+                {updatePricingMutation.isPending && (
+                  <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
+                )}
+                Simpan Harga
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
