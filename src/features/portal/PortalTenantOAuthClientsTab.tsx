@@ -2,7 +2,7 @@ import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { type ColumnDef } from "@tanstack/react-table";
-import { CheckCircle2, Copy, Plus, Trash2 } from "lucide-react";
+import { Check, CheckCircle2, Copy, Download, Plus, Trash2 } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import {
@@ -86,6 +86,48 @@ export function PortalTenantOAuthClientsTab({
     clientName: string;
     plainClientSecret: string;
   } | null>(null);
+  const [copiedSecretField, setCopiedSecretField] = useState<
+    "clientId" | "clientSecret" | null
+  >(null);
+  const [confirmCloseSecretOpen, setConfirmCloseSecretOpen] = useState(false);
+
+  const handleCopySecretField = async (
+    field: "clientId" | "clientSecret",
+    value: string,
+    label: string,
+  ) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedSecretField(field);
+      toast.success(`${label} disalin ke clipboard.`);
+      window.setTimeout(() => {
+        setCopiedSecretField((prev) => (prev === field ? null : prev));
+      }, 2000);
+    } catch {
+      toast.error(`Gagal menyalin ${label} ke clipboard.`);
+    }
+  };
+
+  const handleDownloadCredentials = () => {
+    if (!revealedSecret) return;
+    const payload = {
+      clientName: revealedSecret.clientName,
+      clientId: revealedSecret.clientId,
+      clientSecret: revealedSecret.plainClientSecret,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${revealedSecret.clientId}-credentials.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    toast.success("Kredensial OAuth client berhasil diunduh.");
+  };
 
   const tenantQuery = useQuery({
     queryKey: ["portal-tenant", tenantId],
@@ -510,7 +552,11 @@ export function PortalTenantOAuthClientsTab({
 
       <Dialog
         open={Boolean(revealedSecret)}
-        onOpenChange={(open) => !open && setRevealedSecret(null)}
+        onOpenChange={(open) => {
+          if (!open) {
+            setConfirmCloseSecretOpen(true);
+          }
+        }}
       >
         <DialogContent size="md">
           <DialogHeader>
@@ -528,19 +574,71 @@ export function PortalTenantOAuthClientsTab({
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
-            <div className="rounded-md border border-border bg-muted/40 p-2.5 text-xs">
-              <div className="text-muted-foreground">Client ID</div>
-              <div className="mt-0.5 font-mono font-medium text-foreground">
-                {revealedSecret?.clientId}
+            <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-muted/40 p-2.5 text-xs">
+              <div className="min-w-0">
+                <div className="text-muted-foreground">Client ID</div>
+                <div className="mt-0.5 truncate font-mono font-medium text-foreground">
+                  {revealedSecret?.clientId}
+                </div>
               </div>
+              <Button
+                type="button"
+                size="icon"
+                variant="ghost"
+                color="secondary"
+                className="h-8 w-8 shrink-0"
+                aria-label="Salin Client ID"
+                onClick={() => {
+                  if (revealedSecret) {
+                    void handleCopySecretField(
+                      "clientId",
+                      revealedSecret.clientId,
+                      "Client ID",
+                    );
+                  }
+                }}
+              >
+                {copiedSecretField === "clientId" ? (
+                  <Check className="h-4 w-4 text-success" />
+                ) : (
+                  <Copy className="h-4 w-4" />
+                )}
+              </Button>
             </div>
             <Alert color="warning">
-              <AlertTitle className="text-sm">
-                Client Secret (One-Time Reveal)
-              </AlertTitle>
-              <AlertDescription className="mt-1 break-all font-mono text-xs">
-                {revealedSecret?.plainClientSecret}
-              </AlertDescription>
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0 flex-1">
+                  <AlertTitle className="text-sm">
+                    Client Secret (One-Time Reveal)
+                  </AlertTitle>
+                  <AlertDescription className="mt-1 break-all font-mono text-xs">
+                    {revealedSecret?.plainClientSecret}
+                  </AlertDescription>
+                </div>
+                <Button
+                  type="button"
+                  size="icon"
+                  variant="ghost"
+                  color="secondary"
+                  className="h-8 w-8 shrink-0 text-current hover:bg-black/10 dark:hover:bg-white/10"
+                  aria-label="Salin Client Secret"
+                  onClick={() => {
+                    if (revealedSecret) {
+                      void handleCopySecretField(
+                        "clientSecret",
+                        revealedSecret.plainClientSecret,
+                        "Client Secret",
+                      );
+                    }
+                  }}
+                >
+                  {copiedSecretField === "clientSecret" ? (
+                    <Check className="h-4 w-4" />
+                  ) : (
+                    <Copy className="h-4 w-4" />
+                  )}
+                </Button>
+              </div>
             </Alert>
           </div>
           <DialogFooter>
@@ -548,37 +646,48 @@ export function PortalTenantOAuthClientsTab({
               type="button"
               variant="outline"
               color="secondary"
-              onClick={() => setRevealedSecret(null)}
+              onClick={handleDownloadCredentials}
             >
-              Tutup
+              <Download className="mr-2 h-4 w-4" />
+              Download Key
             </Button>
             <Button
               type="button"
               color="primary"
-              onClick={async () => {
-                if (revealedSecret) {
-                  try {
-                    await navigator.clipboard.writeText(
-                      revealedSecret.plainClientSecret,
-                    );
-                    toast.success("Client secret disalin ke clipboard.");
-                    setRevealedSecret(null);
-                  } catch {
-                    toast.error(
-                      "Gagal menyalin secret ke clipboard. Salin secret secara manual sebelum menutup.",
-                    );
-                  }
-                } else {
-                  setRevealedSecret(null);
-                }
-              }}
+              onClick={() => setConfirmCloseSecretOpen(true)}
             >
-              <Copy className="mr-2 h-4 w-4" />
-              Salin Secret & Tutup
+              Tutup
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <AlertDialog
+        open={confirmCloseSecretOpen}
+        onOpenChange={setConfirmCloseSecretOpen}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Tutup Dialog Client Secret?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Client secret tidak dapat dilihat lagi setelah dialog ini ditutup.
+              Pastikan Anda sudah menyalin atau mengunduh key terlebih dahulu.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Kembali</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                setConfirmCloseSecretOpen(false);
+                setCopiedSecretField(null);
+                setRevealedSecret(null);
+              }}
+            >
+              Ya, Tutup
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <AlertDialog
         open={Boolean(deleteClientTarget)}
