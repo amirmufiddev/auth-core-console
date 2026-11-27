@@ -1,27 +1,94 @@
-import { Link } from "@tanstack/react-router";
-import { AppWindow, Copy, KeyRound, Users } from "lucide-react";
-import { toast } from "sonner";
-import type { TenantRecord } from "@/api/tenant-service";
+import { useQuery } from "@tanstack/react-query";
+import { AlertCircle, RefreshCw } from "lucide-react";
+import { getTenantOverview, type TenantRecord } from "@/api/tenant-service";
 import type { TenantShellMode } from "@/lib/console-shell";
-import { Can } from "@/components/layout/Can";
-import { PortalTenantSupportActions } from "@/features/portal/PortalTenantSupportActions";
-import {
-  TenantBillingStatusBadge,
-  TenantStatusBadge,
-  TenantTierBadge,
-} from "@/features/portal/TenantBadges";
+import { TenantActivityPanel } from "@/features/portal/overview/TenantActivityPanel";
+import { TenantAnalyticsSection } from "@/features/portal/overview/TenantAnalyticsSection";
+import { TenantHeroBanner } from "@/features/portal/overview/TenantHeroBanner";
+import { TenantIntegrationsPanel } from "@/features/portal/overview/TenantIntegrationsPanel";
+import { TenantKpiGrid } from "@/features/portal/overview/TenantKpiGrid";
+import { TenantSetupChecklist } from "@/features/portal/overview/TenantSetupChecklist";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 
-function loginUrl(slug: string): string {
-  if (typeof window === "undefined") return `/t/${slug}/login`;
-  return `${window.location.origin}/t/${slug}/login`;
+function TenantOverviewSkeleton() {
+  return (
+    <div className="space-y-6" aria-busy="true" aria-label="Memuat ringkasan tenant">
+      <Card>
+        <CardContent className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-2">
+            <Skeleton className="h-5 w-52" />
+            <Skeleton className="h-3.5 w-72" />
+          </div>
+          <Skeleton className="h-8 w-40" />
+        </CardContent>
+      </Card>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }, (_, idx) => (
+          <Card key={idx}>
+            <CardContent className="space-y-3 p-5">
+              <div className="flex items-center justify-between">
+                <Skeleton className="h-9 w-9 rounded-lg" />
+                <Skeleton className="h-5 w-24 rounded-full" />
+              </div>
+              <Skeleton className="h-7 w-20" />
+              <Skeleton className="h-3.5 w-36" />
+              <Skeleton className="h-3 w-44" />
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <Card className="lg:col-span-7">
+          <CardHeader className="mb-0">
+            <Skeleton className="h-5 w-56" />
+          </CardHeader>
+          <CardContent className="pt-4">
+            <Skeleton className="h-72 w-full" />
+          </CardContent>
+        </Card>
+        <Card className="lg:col-span-5">
+          <CardHeader className="mb-0">
+            <Skeleton className="h-5 w-48" />
+          </CardHeader>
+          <CardContent className="space-y-3 pt-4">
+            <Skeleton className="h-44 w-full" />
+            <div className="grid grid-cols-2 gap-2.5">
+              <Skeleton className="h-20 w-full" />
+              <Skeleton className="h-20 w-full" />
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <Card className="lg:col-span-5">
+          <CardHeader className="mb-0">
+            <Skeleton className="h-5 w-40" />
+          </CardHeader>
+          <CardContent className="space-y-2.5 pt-4">
+            <Skeleton className="h-14 w-full" />
+            <Skeleton className="h-14 w-full" />
+            <Skeleton className="h-14 w-full" />
+          </CardContent>
+        </Card>
+        <Card className="lg:col-span-7">
+          <CardHeader className="mb-0">
+            <Skeleton className="h-5 w-52" />
+          </CardHeader>
+          <CardContent className="space-y-2.5 pt-4">
+            <Skeleton className="h-16 w-full" />
+            <Skeleton className="h-16 w-full" />
+            <Skeleton className="h-16 w-full" />
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
 }
 
 export function TenantHome({
@@ -31,139 +98,54 @@ export function TenantHome({
   tenant: TenantRecord;
   mode: TenantShellMode;
 }) {
-  const url = loginUrl(tenant.slug);
+  const overviewQuery = useQuery({
+    queryKey: ["portal-tenant-overview", tenant.id, mode],
+    queryFn: () => getTenantOverview(tenant.id, mode),
+  });
 
-  async function copyLoginUrl() {
-    try {
-      await navigator.clipboard.writeText(url);
-      toast.success("URL login disalin.");
-    } catch {
-      toast.error("Salin URL gagal. Pilih teksnya secara manual.");
-    }
-  }
+  const activeTenant = overviewQuery.data?.tenant ?? tenant;
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-default-900">
-            {tenant.name}
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Batas identitas aplikasi Anda. Pengguna dan workspace hidup di
-            dalam tenant ini.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2.5">
-          <TenantStatusBadge status={tenant.status} />
-          <TenantTierBadge tierId={tenant.tierId} />
-          <TenantBillingStatusBadge status={tenant.billingStatus} />
-        </div>
-      </div>
+      <TenantHeroBanner tenant={activeTenant} mode={mode} />
 
-      <Card>
-        <CardHeader className="mb-0">
-          <CardTitle className="text-base font-semibold">
-            URL login pengguna
-          </CardTitle>
-          <CardDescription>
-            Arahkan aplikasi Anda ke alamat ini. Slug{" "}
-            <span className="font-mono">{tenant.slug}</span> terkunci setelah
-            tenant dibuat.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <code className="flex-1 truncate rounded-md bg-muted px-3 py-2 text-sm">
-            {url}
-          </code>
-          <Button type="button" variant="outline" onClick={() => void copyLoginUrl()}>
-            <Copy className="mr-2 h-4 w-4" />
-            Salin
-          </Button>
-        </CardContent>
-      </Card>
-
-      {mode === "support" && (
-        <Can resource="tenant" action="update">
-          <PortalTenantSupportActions tenant={tenant} />
-        </Can>
-      )}
-
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <Card>
-          <CardHeader className="mb-0">
-            <CardTitle className="flex items-center gap-2 text-base font-semibold">
-              <AppWindow className="h-4 w-4 text-primary" />
-              Hubungkan aplikasi
-            </CardTitle>
-            <CardDescription>
-              Daftarkan OAuth client agar aplikasi pelanggan bisa login ke
-              tenant ini.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button color="primary" asChild>
-              <Link
-                to="/tenants/$tenantId/oauth-clients"
-                params={{ tenantId: tenant.id }}
-              >
-                Aplikasi terhubung
-              </Link>
+      {overviewQuery.isLoading ? (
+        <TenantOverviewSkeleton />
+      ) : overviewQuery.isError ? (
+        <Alert color="destructive" variant="soft" className="items-start">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          <div className="flex flex-1 flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div className="space-y-1">
+              <AlertTitle className="mb-0 text-sm font-semibold">
+                Gagal memuat ringkasan tenant
+              </AlertTitle>
+              <AlertDescription className="text-xs">
+                {overviewQuery.error instanceof Error
+                  ? overviewQuery.error.message
+                  : "Terjadi kesalahan saat mengambil data overview tenant."}
+              </AlertDescription>
+            </div>
+            <Button
+              type="button"
+              size="sm"
+              color="destructive"
+              variant="outline"
+              onClick={() => void overviewQuery.refetch()}
+            >
+              <RefreshCw className="mr-1.5 h-3.5 w-3.5" />
+              Muat Ulang
             </Button>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="mb-0">
-            <CardTitle className="flex items-center gap-2 text-base font-semibold">
-              <KeyRound className="h-4 w-4 text-primary" />
-              Kunci server
-            </CardTitle>
-            <CardDescription>
-              API key dipakai server aplikasi, terpisah dari login pengguna.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button variant="outline" asChild>
-              <Link
-                to="/tenants/$tenantId/api-keys"
-                params={{ tenantId: tenant.id }}
-              >
-                API key
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="mb-0">
-            <CardTitle className="flex items-center gap-2 text-base font-semibold">
-              <Users className="h-4 w-4 text-primary" />
-              Pengguna dan workspace
-            </CardTitle>
-            <CardDescription>
-              Pengguna mendaftar lewat URL login. Workspace dan undangannya
-              dibuat dari aplikasi yang terhubung.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-2">
-            <Button variant="outline" asChild>
-              <Link
-                to="/tenants/$tenantId/users"
-                params={{ tenantId: tenant.id }}
-              >
-                Pengguna
-              </Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link
-                to="/tenants/$tenantId/organizations"
-                params={{ tenantId: tenant.id }}
-              >
-                Organisasi
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
+          </div>
+        </Alert>
+      ) : overviewQuery.data ? (
+        <>
+          <TenantSetupChecklist overview={overviewQuery.data} />
+          <TenantKpiGrid overview={overviewQuery.data} />
+          <TenantAnalyticsSection overview={overviewQuery.data} />
+          <TenantIntegrationsPanel overview={overviewQuery.data} />
+          <TenantActivityPanel overview={overviewQuery.data} />
+        </>
+      ) : null}
     </div>
   );
 }
