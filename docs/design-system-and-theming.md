@@ -69,6 +69,6 @@ Untuk mencegah kedipan layar (_Flash of Unstyled Content_) saat halaman dimuat u
 
 Aset logo tersimpan di `public/img/logo/` dan dikelola terpusat oleh komponen [AppLogo](../src/components/layout/AppLogo.tsx):
 
-- `/img/logo/logo.png` — Varian biru & hitam untuk Light Mode dan favicon.
-- `/img/logo/logo-2.png` — Varian biru & putih untuk Dark Mode maupun latar gelap (`forceDark`).
-- `/img/logo/logo-white.png` — Varian monokrom putih.
+- `/img/logo/logo.webp` — Varian biru & hitam untuk Light Mode dan favicon.
+- `/img/logo/logo-2.webp` — Varian biru & putih untuk Dark Mode maupun latar gelap (`forceDark`).
+- `/img/logo/logo-white.webp` — Varian monokrom putih.

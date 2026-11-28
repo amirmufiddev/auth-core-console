@@ -25,7 +25,7 @@ export function AppLogo({
 }: AppLogoProps) {
   const resolvedTheme = useThemeStore((s) => s.resolvedTheme);
   const useDarkLogo = forceDark || resolvedTheme === "dark";
-  const src = useDarkLogo ? "/img/logo/logo-2.png" : "/img/logo/logo.png";
+  const src = useDarkLogo ? "/img/logo/logo-2.webp" : "/img/logo/logo.webp";
 
   return (
     <div className={cn("inline-flex items-center gap-2.5", className)}>

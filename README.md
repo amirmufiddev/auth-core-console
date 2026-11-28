@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./public/img/logo/logo.png" alt="Auth Core Logo" width="84" />
+  <img src="./public/img/logo/logo.webp" alt="Auth Core Logo" width="84" />
 </p>
 
 <h1 align="center">Auth Core — Centralized IAM &amp; Auth Service Console</h1>
@@ -100,7 +100,7 @@ Buka browser ke URL yang tampil di terminal (umumnya `http://localhost:5173`).
 ```text
 .
 ├── public/
-│   └── img/logo/               # Aset logo resmi (logo.png, logo-2.png, logo-white.png)
+│   └── img/logo/               # Aset logo resmi (logo.webp, logo-2.webp, logo-white.webp)
 ├── docs/                       # Dokumentasi lengkap arsitektur, fitur, komponen, dan tema
 ├── scripts/
 │   └── routes.test.mjs         # Test sinkronisasi menu, route, feature catalog, dan guard
