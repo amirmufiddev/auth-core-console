@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import {
@@ -22,9 +22,14 @@ import {
   type TenantAccessMode,
   type TenantAuthConfigResponse,
   type TenantContextInfo,
+  buildPathWithCurrentSearch,
   fetchTenantAuthConfig,
+  getRawOAuthQueryFromLocation,
   getTenantSocialBridgeStartUrl,
+  hasActiveOAuthAuthorizeQuery,
   isTenantFeatureActive,
+  oauthAuthorizeSearchFromWindow,
+  resolveOAuthAwareReturnTo,
   sanitizeOAuthRedirectUrl,
   sanitizeRelativeRedirect,
 } from "@/lib/tenant-context";
@@ -198,10 +203,18 @@ function navigateAfterAuth(redirectTo?: string, oauthRedirectUrl?: string) {
   window.location.assign(sanitizeRelativeRedirect(redirectTo));
 }
 
-function hasSignedOAuthQuery(): boolean {
-  if (typeof window === "undefined") return false;
-  const params = new URLSearchParams(window.location.search);
-  return Boolean(params.get("sig") && params.get("client_id"));
+async function resumeOAuthAuthorization(
+  tenantClient: ReturnType<typeof createTenantAuthClient>,
+  mode: "postLogin" | "created",
+): Promise<string | null> {
+  const oauthQuery = getRawOAuthQueryFromLocation();
+  if (!oauthQuery || !hasActiveOAuthAuthorizeQuery()) return null;
+  const res = await tenantClient.oauth2.continue({
+    ...(mode === "postLogin" ? { postLogin: true } : { created: true }),
+    oauth_query: oauthQuery,
+  });
+  if (res.error) return null;
+  return res.data?.url ?? null;
 }
 
 function renderTenantShell({
@@ -268,6 +281,8 @@ export function TenantLoginPage({
   const [magicEmail, setMagicEmail] = useState("");
   const [magicSent, setMagicSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [resumingOAuth, setResumingOAuth] = useState(false);
+  const oauthResumeAttempted = useRef(false);
 
   const emailEnabled = isTenantFeatureActive(config, "emailAndPassword");
   const emailOtpEnabled = isTenantFeatureActive(config, "emailOTP");
@@ -290,6 +305,28 @@ export function TenantLoginPage({
       : magicLinkEnabled
         ? "magic"
         : "password";
+
+  const isOAuthFlow = hasActiveOAuthAuthorizeQuery();
+
+  useEffect(() => {
+    if (loading || error || !activeSession || !isOAuthFlow) return;
+    if (oauthResumeAttempted.current) return;
+    oauthResumeAttempted.current = true;
+    let cancelled = false;
+    setResumingOAuth(true);
+    void (async () => {
+      try {
+        const url = await resumeOAuthAuthorization(tenantClient, "postLogin");
+        if (cancelled || !url) return;
+        navigateAfterAuth(undefined, url);
+      } finally {
+        if (!cancelled) setResumingOAuth(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [loading, error, activeSession, isOAuthFlow, tenantClient]);
 
   async function handlePasswordSignIn(e: React.FormEvent) {
     e.preventDefault();
@@ -446,7 +483,7 @@ export function TenantLoginPage({
     const startUrl = getTenantSocialBridgeStartUrl(
       context,
       provider,
-      redirectTo,
+      resolveOAuthAwareReturnTo(redirectTo),
     );
     window.location.assign(startUrl);
   }
@@ -469,12 +506,14 @@ export function TenantLoginPage({
   const hasPrimaryTabs = emailEnabled || emailOtpEnabled || magicLinkEnabled;
   const hasAlternatives = passkeyEnabled || activeSocials.length > 0;
 
-  const isOAuthFlow = hasSignedOAuthQuery();
-
   const content = (
     <div className="w-full space-y-5">
-      {loading || error ? (
-        <TenantConfigState loading={loading} error={error} onRetry={reload} />
+      {loading || error || resumingOAuth ? (
+        <TenantConfigState
+          loading={loading || resumingOAuth}
+          error={error}
+          onRetry={reload}
+        />
       ) : activeSession && !isOAuthFlow ? (
         <div className="space-y-4">
           <Alert color="success" variant="soft">
@@ -768,9 +807,13 @@ export function TenantLoginPage({
               Belum punya akun?{" "}
               <Link
                 to={buildTenantRoutePath(context, "register") as never}
-                search={(redirectTo
-                  ? { redirect: sanitizeRelativeRedirect(redirectTo) }
-                  : {}) as never}
+                search={
+                  oauthAuthorizeSearchFromWindow(
+                    redirectTo
+                      ? { redirect: sanitizeRelativeRedirect(redirectTo) }
+                      : undefined,
+                  ) as never
+                }
                 className="font-semibold text-primary hover:underline"
               >
                 Daftar sekarang
@@ -860,6 +903,17 @@ export function TenantRegisterPage({
       navigateAfterAuth(redirectTo, data?.url);
       return;
     }
+    if (hasActiveOAuthAuthorizeQuery()) {
+      const contUrl = await resumeOAuthAuthorization(tenantClient, "created");
+      if (contUrl) {
+        navigateAfterAuth(undefined, contUrl);
+        return;
+      }
+      window.location.assign(
+        buildPathWithCurrentSearch(buildTenantRoutePath(context, "login")),
+      );
+      return;
+    }
     void navigate({ to: buildTenantRoutePath(context, "login") as never });
   }
 
@@ -877,6 +931,12 @@ export function TenantRegisterPage({
         navigateAfterAuth(redirectTo, data?.url);
         return;
       }
+      if (hasActiveOAuthAuthorizeQuery()) {
+        window.location.assign(
+          buildPathWithCurrentSearch(buildTenantRoutePath(context, "login")),
+        );
+        return;
+      }
       void navigate({ to: buildTenantRoutePath(context, "login") as never });
     } catch (err) {
       toast.error(
@@ -891,7 +951,7 @@ export function TenantRegisterPage({
     const startUrl = getTenantSocialBridgeStartUrl(
       context,
       provider,
-      redirectTo,
+      resolveOAuthAwareReturnTo(redirectTo),
     );
     window.location.assign(startUrl);
   }
@@ -919,9 +979,13 @@ export function TenantRegisterPage({
           <Button variant="outline" color="secondary" asChild className="w-full">
             <Link
               to={buildTenantRoutePath(context, "login") as never}
-              search={(redirectTo
-                ? { redirect: sanitizeRelativeRedirect(redirectTo) }
-                : {}) as never}
+              search={
+                oauthAuthorizeSearchFromWindow(
+                  redirectTo
+                    ? { redirect: sanitizeRelativeRedirect(redirectTo) }
+                    : undefined,
+                ) as never
+              }
             >
               Kembali ke Halaman Masuk
             </Link>
@@ -967,9 +1031,13 @@ export function TenantRegisterPage({
             Sudah memiliki akun?{" "}
             <Link
               to={buildTenantRoutePath(context, "login") as never}
-              search={(redirectTo
-                ? { redirect: sanitizeRelativeRedirect(redirectTo) }
-                : {}) as never}
+              search={
+                oauthAuthorizeSearchFromWindow(
+                  redirectTo
+                    ? { redirect: sanitizeRelativeRedirect(redirectTo) }
+                    : undefined,
+                ) as never
+              }
               className="font-semibold text-primary hover:underline"
             >
               Masuk
@@ -1053,9 +1121,13 @@ export function TenantVerify2FAPage({
           <Button variant="outline" color="secondary" asChild className="w-full">
             <Link
               to={buildTenantRoutePath(context, "login") as never}
-              search={(redirectTo
-                ? { redirect: sanitizeRelativeRedirect(redirectTo) }
-                : {}) as never}
+              search={
+                oauthAuthorizeSearchFromWindow(
+                  redirectTo
+                    ? { redirect: sanitizeRelativeRedirect(redirectTo) }
+                    : undefined,
+                ) as never
+              }
             >
               Kembali ke Halaman Masuk
             </Link>

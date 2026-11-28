@@ -267,6 +267,54 @@ export function sanitizeRelativeRedirect(value?: string): string {
   }
 }
 
+/** Query signed OAuth authorize (sig + client_id) pada hosted login/consent. */
+export function hasActiveOAuthAuthorizeQuery(search?: string): boolean {
+  const raw =
+    search ??
+    (typeof window !== "undefined" ? window.location.search : "");
+  const params = new URLSearchParams(
+    raw.startsWith("?") ? raw.slice(1) : raw,
+  );
+  return Boolean(params.get("sig") && params.get("client_id"));
+}
+
+export function getRawOAuthQueryFromLocation(): string {
+  if (typeof window === "undefined") return "";
+  return window.location.search.replace(/^\?/, "");
+}
+
+export function buildPathWithCurrentSearch(pathname: string): string {
+  const q = getRawOAuthQueryFromLocation();
+  return q ? `${pathname}?${q}` : pathname;
+}
+
+export function resolveOAuthAwareReturnTo(redirectTo?: string): string | undefined {
+  if (typeof window !== "undefined" && hasActiveOAuthAuthorizeQuery()) {
+    return sanitizeRelativeRedirect(
+      `${window.location.pathname}${window.location.search}`,
+    );
+  }
+  const trimmed = redirectTo?.trim();
+  return trimmed ? sanitizeRelativeRedirect(trimmed) : undefined;
+}
+
+export function oauthAuthorizeSearchFromWindow(
+  extra?: Record<string, string | undefined>,
+): Record<string, string> {
+  const merged: Record<string, string> = {};
+  if (typeof window !== "undefined") {
+    for (const [key, value] of new URLSearchParams(window.location.search)) {
+      merged[key] = value;
+    }
+  }
+  if (extra) {
+    for (const [key, value] of Object.entries(extra)) {
+      if (value !== undefined && value !== "") merged[key] = value;
+    }
+  }
+  return merged;
+}
+
 export function sanitizeOAuthRedirectUrl(value?: string): string | null {
   const trimmed = value?.trim() ?? "";
   if (!trimmed || hasControlOrBackslash(trimmed)) {

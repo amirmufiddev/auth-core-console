@@ -31,6 +31,7 @@ import { Route as AuthenticatedPlatformRouteRouteImport } from './routes/_authen
 import { Route as AuthenticatedRolesRouteImport } from './routes/_authenticated/roles'
 import { Route as AuthenticatedSessionsRouteImport } from './routes/_authenticated/sessions'
 import { Route as AuthenticatedUsersRouteImport } from './routes/_authenticated/users'
+import { Route as AuthErrorRouteImport } from './routes/auth/error'
 import { Route as AuthAuthAcceptInvitationRouteImport } from './routes/_auth/auth/accept-invitation'
 import { Route as AuthenticatedPlatformIndexRouteImport } from './routes/_authenticated/platform/index'
 import { Route as AuthenticatedPlatformAccountRouteImport } from './routes/_authenticated/platform/account'
@@ -178,6 +179,11 @@ const AuthenticatedUsersRoute = AuthenticatedUsersRouteImport.update({
   id: '/users',
   path: '/users',
   getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthErrorRoute = AuthErrorRouteImport.update({
+  id: '/auth/error',
+  path: '/auth/error',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AuthAuthAcceptInvitationRoute =
   AuthAuthAcceptInvitationRouteImport.update({
@@ -401,6 +407,7 @@ export interface FileRoutesByFullPath {
   '/roles': typeof AuthenticatedRolesRoute
   '/sessions': typeof AuthenticatedSessionsRoute
   '/users': typeof AuthenticatedUsersRoute
+  '/auth/error': typeof AuthErrorRoute
   '/tenants/$tenantId': typeof AuthenticatedTenantsTenantIdRouteRouteWithChildren
   '/auth/accept-invitation': typeof AuthAuthAcceptInvitationRouteWithChildren
   '/platform/account': typeof AuthenticatedPlatformAccountRoute
@@ -456,6 +463,7 @@ export interface FileRoutesByTo {
   '/roles': typeof AuthenticatedRolesRoute
   '/sessions': typeof AuthenticatedSessionsRoute
   '/users': typeof AuthenticatedUsersRoute
+  '/auth/error': typeof AuthErrorRoute
   '/platform/account': typeof AuthenticatedPlatformAccountRoute
   '/platform/audit': typeof AuthenticatedPlatformAuditRoute
   '/platform/auth-features': typeof AuthenticatedPlatformAuthFeaturesRoute
@@ -512,6 +520,7 @@ export interface FileRoutesById {
   '/_authenticated/roles': typeof AuthenticatedRolesRoute
   '/_authenticated/sessions': typeof AuthenticatedSessionsRoute
   '/_authenticated/users': typeof AuthenticatedUsersRoute
+  '/auth/error': typeof AuthErrorRoute
   '/_authenticated/tenants/$tenantId': typeof AuthenticatedTenantsTenantIdRouteRouteWithChildren
   '/_auth/auth/accept-invitation': typeof AuthAuthAcceptInvitationRouteWithChildren
   '/_authenticated/platform/account': typeof AuthenticatedPlatformAccountRoute
@@ -570,6 +579,7 @@ export interface FileRouteTypes {
     | '/roles'
     | '/sessions'
     | '/users'
+    | '/auth/error'
     | '/tenants/$tenantId'
     | '/auth/accept-invitation'
     | '/platform/account'
@@ -625,6 +635,7 @@ export interface FileRouteTypes {
     | '/roles'
     | '/sessions'
     | '/users'
+    | '/auth/error'
     | '/platform/account'
     | '/platform/audit'
     | '/platform/auth-features'
@@ -680,6 +691,7 @@ export interface FileRouteTypes {
     | '/_authenticated/roles'
     | '/_authenticated/sessions'
     | '/_authenticated/users'
+    | '/auth/error'
     | '/_authenticated/tenants/$tenantId'
     | '/_auth/auth/accept-invitation'
     | '/_authenticated/platform/account'
@@ -721,6 +733,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRouteWithChildren
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   PricingRoute: typeof PricingRoute
+  AuthErrorRoute: typeof AuthErrorRoute
   TTenantSlugAcceptInvitationRoute: typeof TTenantSlugAcceptInvitationRouteWithChildren
   TTenantSlugConsentRoute: typeof TTenantSlugConsentRoute
   TTenantSlugLoginRoute: typeof TTenantSlugLoginRoute
@@ -883,6 +896,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/users'
       preLoaderRoute: typeof AuthenticatedUsersRouteImport
       parentRoute: typeof AuthenticatedRoute
+    }
+    '/auth/error': {
+      id: '/auth/error'
+      path: '/auth/error'
+      fullPath: '/auth/error'
+      preLoaderRoute: typeof AuthErrorRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_auth/auth/accept-invitation': {
       id: '/_auth/auth/accept-invitation'
@@ -1305,6 +1325,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRouteWithChildren,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   PricingRoute: PricingRoute,
+  AuthErrorRoute: AuthErrorRoute,
   TTenantSlugAcceptInvitationRoute:
     TTenantSlugAcceptInvitationRouteWithChildren,
   TTenantSlugConsentRoute: TTenantSlugConsentRoute,

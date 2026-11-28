@@ -1,11 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { z } from "zod";
 import { TenantLoginPage } from "@/features/tenant-auth/TenantAuthPages";
 import { sanitizeRelativeRedirect } from "@/lib/tenant-context";
-
-const searchSchema = z.object({
-  redirect: z.string().optional(),
-});
+import { tenantOAuthSearchSchema } from "@/lib/tenant-oauth-search-schema";
 
 function TenantLoginRoute() {
   const { tenantSlug } = Route.useParams();
@@ -23,6 +19,6 @@ function TenantLoginRoute() {
 }
 
 export const Route = createFileRoute("/t/$tenantSlug/login")({
-  validateSearch: searchSchema,
+  validateSearch: tenantOAuthSearchSchema,
   component: TenantLoginRoute,
 });

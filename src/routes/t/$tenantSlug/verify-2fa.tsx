@@ -1,11 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { z } from "zod";
 import { TenantVerify2FAPage } from "@/features/tenant-auth/TenantAuthPages";
 import { sanitizeRelativeRedirect } from "@/lib/tenant-context";
-
-const searchSchema = z.object({
-  redirect: z.string().optional(),
-});
+import { tenantOAuthSearchSchema } from "@/lib/tenant-oauth-search-schema";
 
 function TenantVerify2FARoute() {
   const { tenantSlug } = Route.useParams();
@@ -23,6 +19,6 @@ function TenantVerify2FARoute() {
 }
 
 export const Route = createFileRoute("/t/$tenantSlug/verify-2fa")({
-  validateSearch: searchSchema,
+  validateSearch: tenantOAuthSearchSchema,
   component: TenantVerify2FARoute,
 });
