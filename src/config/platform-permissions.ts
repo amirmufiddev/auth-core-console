@@ -1,6 +1,6 @@
 /**
  * Katalog permission platform.
- * Pasangan API: auth-core-api/src/modules/platform-console/constants/platform-permissions.catalog.ts
+ * Pasangan API: ten-auth-api/src/modules/platform-console/constants/platform-permissions.catalog.ts
  * Kunci resource:action harus sama di kedua file.
  */
 

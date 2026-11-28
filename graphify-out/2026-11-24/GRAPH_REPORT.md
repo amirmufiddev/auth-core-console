@@ -1,4 +1,4 @@
-# Graph Report - auth-core-console (2026-11-24)
+# Graph Report - ten-auth-console (2026-11-24)
 
 ## Corpus Check
 

@@ -57,8 +57,8 @@ Seluruh halaman autentikasi dan manajemen akun menyesuaikan secara otomatis (_re
 ### 2. Instalasi Dependensi
 
 ```bash
-git clone git@github.com:amirmufiddev/auth-core-ui.git
-cd auth-core-ui
+git clone git@github.com:amirmufiddev/ten-auth-ui.git
+cd ten-auth-ui
 npm install --legacy-peer-deps
 ```
 
