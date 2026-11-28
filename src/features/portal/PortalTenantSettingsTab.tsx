@@ -163,7 +163,7 @@ export function PortalTenantSettingsTab({
   return (
     <div className="space-y-6">
       {/* Summary Header Card */}
-      <Card className="border-t-2 border-t-primary">
+      <Card>
         <CardContent className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2.5">

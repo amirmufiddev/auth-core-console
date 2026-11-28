@@ -2,6 +2,7 @@ import { create } from "zustand";
 
 export type ThemeMode = "light" | "dark" | "system";
 export type ColorThemeId =
+  | "tenauth"
   | "indigo"
   | "ocean"
   | "emerald"
@@ -26,6 +27,15 @@ export interface ColorThemeDefinition {
 }
 
 export const COLOR_THEMES: ColorThemeDefinition[] = [
+  {
+    id: "tenauth",
+    label: "TenAuth Brand",
+    subtitle: "Cerulean & Obsidian",
+    swatches: {
+      light: ["#0284c7", "#0891b2", "#e0f2fe", "#f4f8fc"],
+      dark: ["#1aa3eb", "#38bdf8", "#142c44", "#080e16"],
+    },
+  },
   {
     id: "indigo",
     label: "Indigo & Sky",
@@ -122,7 +132,7 @@ interface StoredPreferences {
 }
 
 const DEFAULT_PREFS: StoredPreferences = {
-  colorTheme: "indigo",
+  colorTheme: "tenauth",
   radius: 0.5,
   navbarType: "sticky",
   footerType: "static",

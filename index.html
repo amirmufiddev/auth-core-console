@@ -37,7 +37,7 @@
             document.documentElement.classList.remove("dark");
           }
           var prefsRaw = localStorage.getItem("tenauth-theme-prefs");
-          var colorTheme = "indigo";
+          var colorTheme = "tenauth";
           if (prefsRaw) {
             var prefs = JSON.parse(prefsRaw);
             if (typeof prefs.radius === "number") {

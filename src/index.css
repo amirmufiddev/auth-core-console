@@ -4,59 +4,59 @@
 
 /* ==========================================================================
    Ten Auth Multi-Tone Enterprise Design System (Tailwind v4 Semantic Tokens)
-   Default Theme: Indigo & Sky (Enterprise SaaS)
+   Default Theme: TenAuth Brand (Cerulean & Obsidian)
    ========================================================================== */
 
 :root {
   /* Core Surfaces */
   --background: #ffffff;
-  --foreground: #0f172a;
+  --foreground: #0b121c;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #0b121c;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --page-bg: #f5f7fc;
-  --surface-subtle: #f1f5fb;
+  --popover-foreground: #0b121c;
+  --page-bg: #f4f8fc;
+  --surface-subtle: #ebf2f9;
 
-  /* Brand Primary (Indigo) */
-  --primary-50: #eef2ff;
-  --primary-100: #e0e7ff;
-  --primary-200: #c7d2fe;
-  --primary-300: #a5b4fc;
-  --primary-400: #818cf8;
-  --primary-500: #6366f1;
-  --primary-600: #4f46e5;
-  --primary-700: #4338ca;
-  --primary-800: #3730a3;
-  --primary-900: #312e81;
-  --primary-950: #1e1b4b;
-  --primary: #4f46e5;
+  /* Brand Primary (TenAuth Cerulean Blue) */
+  --primary-50: #f0f9ff;
+  --primary-100: #e0f2fe;
+  --primary-200: #bae6fd;
+  --primary-300: #7dd3fc;
+  --primary-400: #38bdf8;
+  --primary-500: #0ea5e9;
+  --primary-600: #0284c7;
+  --primary-700: #0369a1;
+  --primary-800: #075985;
+  --primary-900: #0c4a6e;
+  --primary-950: #082f49;
+  --primary: #0284c7;
   --primary-foreground: #ffffff;
-  --primary-soft: #eef2ff;
-  --primary-soft-foreground: #3730a3;
+  --primary-soft: #e0f2fe;
+  --primary-soft-foreground: #0369a1;
 
-  /* Secondary (Soft Tinted Indigo-Slate) */
-  --secondary: #eef2ff;
-  --secondary-foreground: #312e81;
+  /* Secondary (Soft Tinted Cerulean-Slate) */
+  --secondary: #e8f1fa;
+  --secondary-foreground: #0c4a6e;
 
-  /* Tertiary (Sky / Cyan Complementary Accent) */
-  --tertiary: #0ea5e9;
+  /* Tertiary (Cyan Complementary Accent) */
+  --tertiary: #0891b2;
   --tertiary-foreground: #ffffff;
-  --tertiary-soft: #e0f2fe;
-  --tertiary-soft-foreground: #0369a1;
+  --tertiary-soft: #cffafe;
+  --tertiary-soft-foreground: #0e7490;
 
   /* Interactive Accent & Muted */
-  --accent: #e8eeff;
-  --accent-foreground: #3730a3;
+  --accent: #e0f2fe;
+  --accent-foreground: #0369a1;
   --muted: #f1f5f9;
   --muted-foreground: #64748b;
 
   /* Sidebar Surface Tokens */
   --sidebar: #ffffff;
   --sidebar-foreground: #334155;
-  --sidebar-accent: #eef2ff;
-  --sidebar-accent-foreground: #3730a3;
-  --sidebar-border: #e5e9f5;
+  --sidebar-accent: #e8f4fd;
+  --sidebar-accent-foreground: #0369a1;
+  --sidebar-border: #e2eaf4;
 
   /* Semantic Status (Solid & Soft) */
   --destructive: #e11d48;
@@ -67,18 +67,18 @@
   --success-foreground: #ecfdf5;
   --success-soft: #ecfdf5;
 
-  --info: #2563eb;
-  --info-foreground: #eff6ff;
-  --info-soft: #eff6ff;
+  --info: #0284c7;
+  --info-foreground: #f0f9ff;
+  --info-soft: #f0f9ff;
 
   --warning: #d97706;
   --warning-foreground: #fffbeb;
   --warning-soft: #fffbeb;
 
   /* Borders & Inputs */
-  --border: #e2e8f4;
-  --input: #dbe3f0;
-  --ring: #6366f1;
+  --border: #dfe8f3;
+  --input: #d5e1ef;
+  --ring: #0ea5e9;
 
   /* Neutral Scale */
   --default-50: #f8fafc;
@@ -94,49 +94,49 @@
   --default-950: #020617;
 
   /* Chart & Category 6-Tone Harmony */
-  --chart-1: #6366f1;
-  --chart-2: #0ea5e9;
+  --chart-1: #0284c7;
+  --chart-2: #06b6d4;
   --chart-3: #10b981;
   --chart-4: #f59e0b;
   --chart-5: #f43f5e;
-  --chart-6: #a855f7;
+  --chart-6: #6366f1;
 
   --radius: 0.625rem;
 }
 
 :root.dark {
-  --background: #0b1020;
+  --background: #0b121c;
   --foreground: #f8fafc;
-  --card: #11182c;
+  --card: #111b29;
   --card-foreground: #f8fafc;
-  --popover: #131c33;
+  --popover: #142030;
   --popover-foreground: #f8fafc;
-  --page-bg: #080c18;
-  --surface-subtle: #161f38;
+  --page-bg: #080e16;
+  --surface-subtle: #162336;
 
-  --primary: #818cf8;
-  --primary-foreground: #0f172a;
-  --primary-soft: #1e254d;
-  --primary-soft-foreground: #c7d2fe;
+  --primary: #1aa3eb;
+  --primary-foreground: #06131f;
+  --primary-soft: #0f2a42;
+  --primary-soft-foreground: #bae6fd;
 
-  --secondary: #1b2442;
-  --secondary-foreground: #e0e7ff;
+  --secondary: #152438;
+  --secondary-foreground: #e0f2fe;
 
   --tertiary: #38bdf8;
   --tertiary-foreground: #082f49;
-  --tertiary-soft: #102a43;
+  --tertiary-soft: #0e2c40;
   --tertiary-soft-foreground: #7dd3fc;
 
-  --accent: #1d2747;
-  --accent-foreground: #c7d2fe;
-  --muted: #182238;
-  --muted-foreground: #94a3b8;
+  --accent: #142c44;
+  --accent-foreground: #bae6fd;
+  --muted: #172233;
+  --muted-foreground: #8b9ab0;
 
-  --sidebar: #0e1527;
+  --sidebar: #0d1520;
   --sidebar-foreground: #cbd5e1;
-  --sidebar-accent: #1c2647;
-  --sidebar-accent-foreground: #c7d2fe;
-  --sidebar-border: #1e2942;
+  --sidebar-accent: #142b42;
+  --sidebar-accent-foreground: #7dd3fc;
+  --sidebar-border: #1b293d;
 
   --destructive: #fb7185;
   --destructive-foreground: #4c0519;
@@ -146,17 +146,17 @@
   --success-foreground: #022c22;
   --success-soft: #0c2924;
 
-  --info: #60a5fa;
-  --info-foreground: #172554;
-  --info-soft: #132342;
+  --info: #38bdf8;
+  --info-foreground: #082f49;
+  --info-soft: #0e2c40;
 
   --warning: #fbbf24;
   --warning-foreground: #451a03;
   --warning-soft: #2d210e;
 
-  --border: #1f2b45;
-  --input: #243250;
-  --ring: #818cf8;
+  --border: #1c2b40;
+  --input: #22344d;
+  --ring: #38bdf8;
 
   --default-50: #0f172a;
   --default-100: #1e293b;
@@ -170,6 +170,65 @@
   --default-900: #f8fafc;
   --default-950: #f8fafc;
 
+  --chart-1: #1aa3eb;
+  --chart-2: #38bdf8;
+  --chart-3: #34d399;
+  --chart-4: #fbbf24;
+  --chart-5: #fb7185;
+  --chart-6: #818cf8;
+}
+
+/* ---------- Theme 1: Indigo & Sky (Enterprise SaaS) ---------- */
+:root:not(.dark)[data-color-theme="indigo"] {
+  --page-bg: #f5f7fc;
+  --surface-subtle: #f1f5fb;
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --primary-soft: #eef2ff;
+  --primary-soft-foreground: #3730a3;
+  --secondary: #eef2ff;
+  --secondary-foreground: #312e81;
+  --tertiary: #0ea5e9;
+  --tertiary-foreground: #ffffff;
+  --tertiary-soft: #e0f2fe;
+  --tertiary-soft-foreground: #0369a1;
+  --accent: #e8eeff;
+  --accent-foreground: #3730a3;
+  --sidebar-accent: #eef2ff;
+  --sidebar-accent-foreground: #3730a3;
+  --sidebar-border: #e5e9f5;
+  --border: #e2e8f4;
+  --ring: #6366f1;
+  --chart-1: #6366f1;
+  --chart-2: #0ea5e9;
+  --chart-3: #10b981;
+  --chart-4: #f59e0b;
+  --chart-5: #f43f5e;
+  --chart-6: #a855f7;
+}
+
+:root.dark[data-color-theme="indigo"] {
+  --page-bg: #080c18;
+  --card: #11182c;
+  --surface-subtle: #161f38;
+  --primary: #818cf8;
+  --primary-foreground: #0f172a;
+  --primary-soft: #1e254d;
+  --primary-soft-foreground: #c7d2fe;
+  --secondary: #1b2442;
+  --secondary-foreground: #e0e7ff;
+  --tertiary: #38bdf8;
+  --tertiary-foreground: #082f49;
+  --tertiary-soft: #102a43;
+  --tertiary-soft-foreground: #7dd3fc;
+  --accent: #1d2747;
+  --accent-foreground: #c7d2fe;
+  --sidebar: #0e1527;
+  --sidebar-accent: #1c2647;
+  --sidebar-accent-foreground: #c7d2fe;
+  --sidebar-border: #1e2942;
+  --border: #1f2b45;
+  --ring: #818cf8;
   --chart-1: #818cf8;
   --chart-2: #38bdf8;
   --chart-3: #34d399;

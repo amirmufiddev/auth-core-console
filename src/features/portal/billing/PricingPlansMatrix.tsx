@@ -389,7 +389,7 @@ export function PricingPlansMatrix({
                         className={cn(
                           "min-w-[200px] align-top p-5 text-left transition-colors",
                           tier.isPopular &&
-                            "border-t-2 border-t-primary bg-primary/[0.04]",
+                            "bg-primary/[0.04]",
                         )}
                       >
                         <div className="flex h-full flex-col justify-between gap-4">

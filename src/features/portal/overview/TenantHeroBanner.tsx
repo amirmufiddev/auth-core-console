@@ -63,7 +63,7 @@ export function TenantHeroBanner({
   }
 
   return (
-    <Card className="border-t-2 border-t-primary overflow-hidden">
+    <Card className="overflow-hidden">
       <CardContent className="space-y-5 p-5 sm:p-6">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
           <div className="flex items-start gap-4">

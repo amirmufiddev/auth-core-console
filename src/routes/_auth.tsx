@@ -49,11 +49,6 @@ function AuthSplitShell() {
             </div>
           </div>
 
-          {/* Mascot Anchor (flies smoothly to Right Panel during OTP / 2FA / Verified) */}
-          <div className="flex flex-1 items-end justify-start pt-4 pl-2">
-            {stage === "default" && <AuthMascot size="lg" />}
-          </div>
-
           {/* Bottom Quote & Active Feature Highlights */}
           <div className="space-y-4">
             <div className="space-y-2.5">

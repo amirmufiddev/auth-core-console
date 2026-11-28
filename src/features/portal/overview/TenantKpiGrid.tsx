@@ -25,7 +25,7 @@ export function TenantKpiGrid({
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {/* 1. Users */}
-      <Card className="border-t-2 border-t-primary transition-all hover:shadow-md">
+      <Card className="transition-all hover:shadow-md">
         <CardContent className="p-5">
           <div className="flex items-center justify-between gap-2">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-soft text-primary-soft-foreground">
@@ -60,7 +60,7 @@ export function TenantKpiGrid({
       </Card>
 
       {/* 2. Active Sessions & Tokens */}
-      <Card className="border-t-2 border-t-tertiary transition-all hover:shadow-md">
+      <Card className="transition-all hover:shadow-md">
         <CardContent className="p-5">
           <div className="flex items-center justify-between gap-2">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-tertiary-soft text-tertiary-soft-foreground">
@@ -85,7 +85,7 @@ export function TenantKpiGrid({
       </Card>
 
       {/* 3. Auth Events 24h */}
-      <Card className="border-t-2 border-t-warning transition-all hover:shadow-md">
+      <Card className="transition-all hover:shadow-md">
         <CardContent className="p-5">
           <div className="flex items-center justify-between gap-2">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-warning-soft text-warning">
@@ -108,7 +108,7 @@ export function TenantKpiGrid({
       </Card>
 
       {/* 4. Connected OAuth Apps & Quota */}
-      <Card className="border-t-2 border-t-info transition-all hover:shadow-md">
+      <Card className="transition-all hover:shadow-md">
         <CardContent className="p-5">
           <div className="flex items-center justify-between gap-2">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-info-soft text-info">
@@ -138,7 +138,7 @@ export function TenantKpiGrid({
       </Card>
 
       {/* 5. Organizations & RBAC */}
-      <Card className="border-t-2 border-t-success transition-all hover:shadow-md">
+      <Card className="transition-all hover:shadow-md">
         <CardContent className="p-5">
           <div className="flex items-center justify-between gap-2">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-success-soft text-success">
@@ -164,11 +164,7 @@ export function TenantKpiGrid({
 
       {/* 6. IAM Features & API Keys */}
       <Card
-        className={`border-t-2 transition-all hover:shadow-md ${
-          overview.features.missingSecretsCount > 0
-            ? "border-t-destructive"
-            : "border-t-primary"
-        }`}
+        className="transition-all hover:shadow-md"
       >
         <CardContent className="p-5">
           <div className="flex items-center justify-between gap-2">

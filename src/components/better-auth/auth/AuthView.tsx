@@ -75,7 +75,7 @@ export function AuthView({
         className={`w-full max-w-sm space-y-6 ${className ?? ""}`}
       >
         <div className="flex flex-col items-center gap-3 text-center">
-          <AppLogo size="lg" />
+          <AppLogo showText size="lg" />
           <div className="space-y-1">
             <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-[28px]">
               {localization.signUpTitle}
@@ -231,7 +231,7 @@ export function AuthView({
             transition={{ duration: 0.2 }}
             className="flex flex-col items-center gap-3 text-center"
           >
-            <AppLogo size="lg" />
+            <AppLogo showText size="lg" />
             <div className="space-y-1">
               <div className="flex items-center justify-center gap-2">
                 <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-[28px]">

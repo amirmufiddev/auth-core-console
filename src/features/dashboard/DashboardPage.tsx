@@ -120,7 +120,7 @@ export function DashboardPage() {
 
       {/* KPI Summary Strip */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card className="border-t-2 border-t-primary transition-all hover:shadow-md">
+        <Card className="transition-all hover:shadow-md">
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-soft text-primary-soft-foreground">
@@ -147,7 +147,7 @@ export function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-t-2 border-t-tertiary transition-all hover:shadow-md">
+        <Card className="transition-all hover:shadow-md">
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-tertiary-soft text-tertiary-soft-foreground">
@@ -174,7 +174,7 @@ export function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-t-2 border-t-success transition-all hover:shadow-md">
+        <Card className="transition-all hover:shadow-md">
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-success-soft text-success">
@@ -202,7 +202,7 @@ export function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-t-2 border-t-warning transition-all hover:shadow-md">
+        <Card className="transition-all hover:shadow-md">
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-warning-soft text-warning">

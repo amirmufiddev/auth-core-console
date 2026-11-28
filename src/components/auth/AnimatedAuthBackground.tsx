@@ -44,12 +44,8 @@ export function AnimatedAuthBackground() {
 
     const readThemePalette = () => {
       const style = getComputedStyle(document.documentElement);
-      const primary = hexToRgb(
-        style.getPropertyValue("--primary") || "#4f46e5",
-      );
-      const tertiary = hexToRgb(
-        style.getPropertyValue("--tertiary") || "#0ea5e9",
-      );
+      const primary = hexToRgb("#4f46e5");
+      const tertiary = hexToRgb("#0ea5e9");
       const chart1 = hexToRgb(style.getPropertyValue("--chart-1") || "#6366f1");
       const chart2 = hexToRgb(style.getPropertyValue("--chart-2") || "#38bdf8");
       const chart6 = hexToRgb(style.getPropertyValue("--chart-6") || "#a855f7");

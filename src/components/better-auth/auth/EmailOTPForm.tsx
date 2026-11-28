@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/input-otp";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { AppLogo } from "@/components/layout/AppLogo";
 
 export interface EmailOTPFormProps {
   redirectTo?: string;
@@ -223,7 +224,7 @@ export function EmailOTPForm({ redirectTo, onStepChange }: EmailOTPFormProps) {
         >
           {/* Mascot arrives here via layoutId="tenauth-mascot" */}
           <div className="pt-2">
-            <AuthMascot badgeText="Masukkan OTP" size="lg" />
+            <AppLogo showText subtitle="Masukkan OTP" size="lg" />
           </div>
 
           <div className="space-y-1.5">
