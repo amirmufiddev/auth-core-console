@@ -146,7 +146,7 @@ export interface MockDatabaseState {
   auditLogs: AuditLogRecord[];
 }
 
-const DB_STORAGE_KEY = "authcore-mock-db-v1";
+const DB_STORAGE_KEY = "tenauth-mock-db-v1";
 
 function daysAgoIso(days: number, hoursOffset = 0): string {
   const date = new Date(Date.now() - days * 86400000 - hoursOffset * 3600000);
@@ -289,7 +289,7 @@ function buildInitialUsers(): AuthUserRecord[] {
     {
       id: "usr_01",
       name: "Raka Pratama",
-      email: "admin@authcore.io",
+      email: "admin@tenauth.io",
       username: "rakapratama",
       role: "super_admin",
       twoFactorEnabled: true,
@@ -302,7 +302,7 @@ function buildInitialUsers(): AuthUserRecord[] {
     {
       id: "usr_02",
       name: "Nadia Kusuma",
-      email: "nadia@authcore.io",
+      email: "nadia@tenauth.io",
       username: "nadiakusuma",
       role: "super_admin",
       twoFactorEnabled: true,
@@ -315,7 +315,7 @@ function buildInitialUsers(): AuthUserRecord[] {
     {
       id: "usr_03",
       name: "Dimas Wijaya",
-      email: "dimas.sec@authcore.io",
+      email: "dimas.sec@tenauth.io",
       username: "dimasw",
       role: "security_admin",
       twoFactorEnabled: true,
@@ -406,7 +406,7 @@ function buildInitialUsers(): AuthUserRecord[] {
     {
       id: "usr_10",
       name: "Putri Maharani",
-      email: "putri@authcore.io",
+      email: "putri@tenauth.io",
       username: "putrim",
       role: "support_agent",
       twoFactorEnabled: true,
@@ -461,7 +461,7 @@ function buildInitialUsers(): AuthUserRecord[] {
     {
       id: "usr_14",
       name: "Tania Salim",
-      email: "tania@authcore.io",
+      email: "tania@tenauth.io",
       username: "tanias",
       role: "security_admin",
       twoFactorEnabled: true,
@@ -515,7 +515,7 @@ function buildInitialUsers(): AuthUserRecord[] {
     {
       id: "usr_18",
       name: "Larasati Putri",
-      email: "laras@authcore.io",
+      email: "laras@tenauth.io",
       username: "larasp",
       role: "auditor",
       twoFactorEnabled: true,
@@ -567,7 +567,7 @@ function buildInitialUsers(): AuthUserRecord[] {
     {
       id: "usr_22",
       name: "Vina Oktaviani",
-      email: "vina@authcore.io",
+      email: "vina@tenauth.io",
       username: "vinao",
       role: "support_agent",
       twoFactorEnabled: true,
@@ -683,7 +683,7 @@ function buildInitialSessions(): SessionRecord[] {
       id: "ses_01",
       userId: "usr_01",
       userName: "Raka Pratama",
-      userEmail: "admin@authcore.io",
+      userEmail: "admin@tenauth.io",
       tokenPreview: "ba_ses_9f82...e41c",
       ipAddress: "103.147.22.14",
       userAgent: "Chrome 134 · macOS Sonoma",
@@ -697,7 +697,7 @@ function buildInitialSessions(): SessionRecord[] {
       id: "ses_02",
       userId: "usr_02",
       userName: "Nadia Kusuma",
-      userEmail: "nadia@authcore.io",
+      userEmail: "nadia@tenauth.io",
       tokenPreview: "ba_ses_3a19...9b02",
       ipAddress: "182.253.112.40",
       userAgent: "Firefox 136 · Ubuntu Linux",
@@ -711,7 +711,7 @@ function buildInitialSessions(): SessionRecord[] {
       id: "ses_03",
       userId: "usr_03",
       userName: "Dimas Wijaya",
-      userEmail: "dimas.sec@authcore.io",
+      userEmail: "dimas.sec@tenauth.io",
       tokenPreview: "ba_ses_7c44...118a",
       ipAddress: "36.85.211.98",
       userAgent: "Safari 18 · iPhone 16 Pro",
@@ -745,7 +745,7 @@ function buildInitialSessions(): SessionRecord[] {
       userAgent: "Ten Auth CLI v1.7 (Device Flow)",
       deviceType: "CLI",
       location: "Yogyakarta, ID",
-      impersonatedBy: "admin@authcore.io",
+      impersonatedBy: "admin@tenauth.io",
       createdAt: daysAgoIso(1, 6),
       expiresAt: daysAheadIso(4),
       active: true,
@@ -782,7 +782,7 @@ function buildInitialSessions(): SessionRecord[] {
       id: "ses_08",
       userId: "usr_14",
       userName: "Tania Salim",
-      userEmail: "tania@authcore.io",
+      userEmail: "tania@tenauth.io",
       tokenPreview: "ba_ses_8e77...5a31",
       ipAddress: "180.244.19.88",
       userAgent: "Arc Browser · macOS Sequoia",
@@ -800,7 +800,7 @@ function buildInitialOrganizations(): OrganizationRecord[] {
     {
       id: "org_01",
       name: "Ten Auth HQ",
-      slug: "authcore-hq",
+      slug: "tenauth-hq",
       ssoEnabled: true,
       memberCount: 7,
       teamCount: 3,
@@ -810,7 +810,7 @@ function buildInitialOrganizations(): OrganizationRecord[] {
           id: "om_1",
           userId: "usr_01",
           name: "Raka Pratama",
-          email: "admin@authcore.io",
+          email: "admin@tenauth.io",
           role: "owner",
           teamName: "Platform Core",
           joinedAt: daysAgoIso(120),
@@ -819,7 +819,7 @@ function buildInitialOrganizations(): OrganizationRecord[] {
           id: "om_2",
           userId: "usr_02",
           name: "Nadia Kusuma",
-          email: "nadia@authcore.io",
+          email: "nadia@tenauth.io",
           role: "admin",
           teamName: "Platform Core",
           joinedAt: daysAgoIso(110),
@@ -828,7 +828,7 @@ function buildInitialOrganizations(): OrganizationRecord[] {
           id: "om_3",
           userId: "usr_03",
           name: "Dimas Wijaya",
-          email: "dimas.sec@authcore.io",
+          email: "dimas.sec@tenauth.io",
           role: "admin",
           teamName: "Security Ops",
           joinedAt: daysAgoIso(95),
@@ -837,7 +837,7 @@ function buildInitialOrganizations(): OrganizationRecord[] {
           id: "om_4",
           userId: "usr_10",
           name: "Putri Maharani",
-          email: "putri@authcore.io",
+          email: "putri@tenauth.io",
           role: "member",
           teamName: "Support Tier 2",
           joinedAt: daysAgoIso(60),
@@ -866,7 +866,7 @@ function buildInitialOrganizations(): OrganizationRecord[] {
       invitations: [
         {
           id: "inv_1",
-          email: "devsecops@authcore.io",
+          email: "devsecops@tenauth.io",
           role: "admin",
           status: "pending",
           expiresAt: daysAheadIso(2),
@@ -1032,7 +1032,7 @@ function buildInitialApiKeys(): ApiKeyRecord[] {
       name: "Galonin Core Microservice",
       prefix: "ak_live_",
       keyPreview: "ak_live_98ab••••••72e1",
-      ownerEmail: "admin@authcore.io",
+      ownerEmail: "admin@tenauth.io",
       scopes: ["users:read", "sessions:verify", "tokens:introspect"],
       rateLimitMax: 1000,
       rateLimitWindow: 60,
@@ -1047,7 +1047,7 @@ function buildInitialApiKeys(): ApiKeyRecord[] {
       name: "Billing Webhook Worker",
       prefix: "ak_live_",
       keyPreview: "ak_live_44c2••••••19b0",
-      ownerEmail: "dimas.sec@authcore.io",
+      ownerEmail: "dimas.sec@tenauth.io",
       scopes: ["orgs:read", "audit:write"],
       rateLimitMax: 300,
       rateLimitWindow: 60,
@@ -1079,7 +1079,7 @@ function buildInitialOAuthClients(): OAuthClientRecord[] {
   return [
     {
       id: "oa_01",
-      clientId: "authcore_dashboard_spa",
+      clientId: "tenauth_dashboard_spa",
       name: "Galonin Operations Web",
       type: "oidc-public",
       redirectUris: [
@@ -1232,9 +1232,9 @@ function buildInitialAuditLogs(): AuditLogRecord[] {
   ];
 
   const actors = [
-    { email: "admin@authcore.io", role: "super_admin" },
-    { email: "nadia@authcore.io", role: "super_admin" },
-    { email: "dimas.sec@authcore.io", role: "security_admin" },
+    { email: "admin@tenauth.io", role: "super_admin" },
+    { email: "nadia@tenauth.io", role: "super_admin" },
+    { email: "dimas.sec@tenauth.io", role: "security_admin" },
     { email: "siti@galonin.id", role: "org_manager" },
     { email: "clara@nusantara.dev", role: "org_manager" },
     { email: "dewi@karsa.co.id", role: "auditor" },

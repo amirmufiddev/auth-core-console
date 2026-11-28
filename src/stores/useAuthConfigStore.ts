@@ -9,7 +9,7 @@ import {
   buildPresetFeatureConfigMap,
 } from "@/config/better-auth.config";
 
-const CONFIG_STORAGE_KEY = "authcore-feature-config";
+const CONFIG_STORAGE_KEY = "tenauth-feature-config";
 const SECRET_KEY_PATTERN = /secret|token|password|apikey|private/i;
 
 export interface AuthConfigFeatureUpdateInput {

@@ -139,7 +139,7 @@ export function ApiKeysPage({
     defaultValues: {
       name: "",
       prefix: "ak_live_",
-      ownerEmail: "admin@authcore.io",
+      ownerEmail: "admin@tenauth.io",
       rateLimitMax: 500,
       scopes: ["users:read", "sessions:verify"],
       expiresAt: undefined,

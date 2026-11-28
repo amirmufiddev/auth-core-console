@@ -111,8 +111,8 @@ const LEGACY_THEME_MAP: Record<string, ColorThemeId> = {
   neutral: "slate",
 };
 
-const THEME_STORAGE_KEY = "authcore-theme";
-const PREFS_STORAGE_KEY = "authcore-theme-prefs";
+const THEME_STORAGE_KEY = "tenauth-theme";
+const PREFS_STORAGE_KEY = "tenauth-theme-prefs";
 
 interface StoredPreferences {
   colorTheme: ColorThemeId;

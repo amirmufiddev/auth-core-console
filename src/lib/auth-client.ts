@@ -48,7 +48,7 @@ function createAuthPlugins() {
     phoneNumberClient(),
     anonymousClient(),
     multiSessionClient(),
-    oneTapClient({ clientId: "authcore-one-tap-client" }),
+    oneTapClient({ clientId: "tenauth-one-tap-client" }),
     jwtClient(),
     deviceAuthorizationClient(),
     siweClient(),

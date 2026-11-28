@@ -69,12 +69,12 @@ Proyek menggunakan `@tanstack/router-plugin/vite` (`src/routeTree.gen.ts` ter-ge
 
 ## 4. State Management (`src/stores/`)
 
-| Store                   | Key `localStorage`                       | Tanggung Jawab                                                                                                                                     |
-| :---------------------- | :--------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `useAuthStore.ts`       | `authcore-auth-snapshot`                 | Sesi aktif, `deviceAccounts` (multi-session hingga 5 akun), `impersonatedBy`, `pending2FA`, `lastLoginMethod`, serta aksi profil/keamanan mandiri. |
-| `useAuthConfigStore.ts` | `authcore-feature-config`                | Menyimpan status `enabled` dan `settings` dari 54 fitur, preset aktif, toggle berantai (dependency check), dan reset ke konfigurasi `.env`.        |
-| `useThemeStore.ts`      | `authcore-theme`, `authcore-theme-prefs` | Mode `light`/`dark`/`system`, `colorTheme` (8 palet), `radius`, `navbarType`, dan `footerType`.                                                    |
-| `useLayoutStore.ts`     | —                                        | Gaya navigasi (`vertical` / `horizontal`), `sidebarType` (`module` / `classic` / `popover`), status `sidebarCollapsed`, dan drawer mobile.         |
+| Store                   | Key `localStorage`                     | Tanggung Jawab                                                                                                                                     |
+| :---------------------- | :------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `useAuthStore.ts`       | `tenauth-auth-snapshot`                | Sesi aktif, `deviceAccounts` (multi-session hingga 5 akun), `impersonatedBy`, `pending2FA`, `lastLoginMethod`, serta aksi profil/keamanan mandiri. |
+| `useAuthConfigStore.ts` | `tenauth-feature-config`               | Menyimpan status `enabled` dan `settings` dari 54 fitur, preset aktif, toggle berantai (dependency check), dan reset ke konfigurasi `.env`.        |
+| `useThemeStore.ts`      | `tenauth-theme`, `tenauth-theme-prefs` | Mode `light`/`dark`/`system`, `colorTheme` (8 palet), `radius`, `navbarType`, dan `footerType`.                                                    |
+| `useLayoutStore.ts`     | —                                      | Gaya navigasi (`vertical` / `horizontal`), `sidebarType` (`module` / `classic` / `popover`), status `sidebarCollapsed`, dan drawer mobile.         |
 
 ---
 

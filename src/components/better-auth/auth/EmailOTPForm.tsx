@@ -32,7 +32,7 @@ export function EmailOTPForm({ redirectTo, onStepChange }: EmailOTPFormProps) {
   const [step, setStep] = useState<"request" | "verify" | "verified">(
     "request",
   );
-  const [target, setTarget] = useState("admin@authcore.io");
+  const [target, setTarget] = useState("admin@tenauth.io");
   const [otp, setOtp] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isVerifying, setIsVerifying] = useState(false);
@@ -194,7 +194,7 @@ export function EmailOTPForm({ redirectTo, onStepChange }: EmailOTPFormProps) {
                   setTarget(e.target.value);
                   setErrorMsg(null);
                 }}
-                placeholder="admin@authcore.io"
+                placeholder="admin@tenauth.io"
                 className="h-11 rounded-lg border-border/60 bg-surface-subtle pl-9 focus-visible:bg-card"
               />
             </div>
@@ -221,7 +221,7 @@ export function EmailOTPForm({ redirectTo, onStepChange }: EmailOTPFormProps) {
           onSubmit={handleVerifyOtp}
           className="flex w-full flex-col items-center gap-6 text-center"
         >
-          {/* Mascot arrives here via layoutId="authcore-mascot" */}
+          {/* Mascot arrives here via layoutId="tenauth-mascot" */}
           <div className="pt-2">
             <AuthMascot badgeText="Masukkan OTP" size="lg" />
           </div>

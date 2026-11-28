@@ -45,7 +45,7 @@ export function AuthMascot({
 
   return (
     <motion.div
-      layoutId="authcore-mascot"
+      layoutId="tenauth-mascot"
       transition={{
         type: "spring",
         stiffness: 180,
@@ -107,7 +107,7 @@ export function AuthMascot({
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className="h-full w-full overflow-visible drop-shadow-[0_14px_24px_rgba(15,23,42,0.35)]"
-          aria-label="AuthCore Shield Mascot"
+          aria-label="TenAuth Shield Mascot"
         >
           <defs>
             {/* Main glossy 3D shield fill synced to active Tailwind tokens */}
@@ -194,7 +194,7 @@ export function AuthMascot({
             strokeWidth="2.5"
           />
 
-          {/* Subtle center ridge (echoes AuthCore split shield identity) */}
+          {/* Subtle center ridge (echoes TenAuth split shield identity) */}
           <path
             d="M60 12V119"
             stroke="#ffffff"

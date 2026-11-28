@@ -86,12 +86,12 @@ Buka browser ke URL yang tampil di terminal (umumnya `http://localhost:5173`).
 
 ### Kredensial Demo (Local Mode)
 
-| Metode                   | Nilai                                                                |
-| :----------------------- | :------------------------------------------------------------------- |
-| **Email / Username**     | `admin@authcore.io` (atau tombol **Masuk Cepat (Demo Super Admin)**) |
-| **Kata Sandi**           | `password123` (minimal 4 karakter pada mode demo lokal)              |
-| **Kode Email/Phone OTP** | `1234` (4 digit)                                                     |
-| **Kode 2FA TOTP**        | `123456` (6 digit)                                                   |
+| Metode                   | Nilai                                                               |
+| :----------------------- | :------------------------------------------------------------------ |
+| **Email / Username**     | `admin@tenauth.io` (atau tombol **Masuk Cepat (Demo Super Admin)**) |
+| **Kata Sandi**           | `password123` (minimal 4 karakter pada mode demo lokal)             |
+| **Kode Email/Phone OTP** | `1234` (4 digit)                                                    |
+| **Kode 2FA TOTP**        | `123456` (6 digit)                                                  |
 
 ---
 

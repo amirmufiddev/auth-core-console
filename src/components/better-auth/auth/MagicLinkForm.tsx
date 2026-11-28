@@ -11,17 +11,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 
-export function MagicLinkForm({
-  redirectTo,
-}: {
-  redirectTo?: string;
-}) {
+export function MagicLinkForm({ redirectTo }: { redirectTo?: string }) {
   const { features, navigate } = useAuthUI();
   const signInWithMagicLink = useAuthStore((s) => s.signInWithMagicLink);
 
   const form = useForm<MagicLinkValues>({
     resolver: zodResolver(magicLinkSchema),
-    defaultValues: { email: "admin@authcore.io" },
+    defaultValues: { email: "admin@tenauth.io" },
   });
 
   if (!features.magicLink?.enabled) return null;

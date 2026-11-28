@@ -18,7 +18,7 @@ export function AuthStageProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthStageContext.Provider value={{ stage, setStage }}>
-      <LayoutGroup id="authcore-split-stage">{children}</LayoutGroup>
+      <LayoutGroup id="tenauth-split-stage">{children}</LayoutGroup>
     </AuthStageContext.Provider>
   );
 }

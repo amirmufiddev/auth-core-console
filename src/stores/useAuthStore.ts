@@ -9,7 +9,7 @@ import {
 } from "@/config/better-auth.config";
 import { assertFeatureEnabled } from "@/stores/useAuthConfigStore";
 
-const AUTH_SESSION_KEY = "authcore-active-session";
+const AUTH_SESSION_KEY = "tenauth-active-session";
 
 export interface PasskeyCredentialRecord {
   id: string;
@@ -250,7 +250,7 @@ export const useAuthStore = create<AuthStoreState>((set, get) => {
 
     let hydrated: AuthSessionUser | null = null;
     try {
-      hydrated = await apiRequest<AuthSessionUser>("/api/authcore/me");
+      hydrated = await apiRequest<AuthSessionUser>("/api/tenauth/me");
     } catch {
       const rawUser = sessionData.user as unknown as {
         id: string;
@@ -395,7 +395,7 @@ export const useAuthStore = create<AuthStoreState>((set, get) => {
       if (
         is2faFeatureActive &&
         found.twoFactorEnabled &&
-        found.email !== "admin@authcore.io"
+        found.email !== "admin@tenauth.io"
       ) {
         set({
           pending2FA: { email: found.email, user: sessionUser },
@@ -656,7 +656,7 @@ export const useAuthStore = create<AuthStoreState>((set, get) => {
       const guest: AuthSessionUser = {
         id: `guest_${Date.now().toString(36)}`,
         name: "Guest Session",
-        email: `guest-${Date.now().toString(36)}@guest.authcore.local`,
+        email: `guest-${Date.now().toString(36)}@guest.tenauth.local`,
         role: "user",
         tenantId: null,
         emailVerified: false,

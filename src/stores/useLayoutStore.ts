@@ -15,8 +15,8 @@ interface LayoutStoreState {
   setSidebarType: (type: SidebarType) => void;
 }
 
-const NAV_STYLE_KEY = "authcore-nav-style";
-const SIDEBAR_TYPE_KEY = "authcore-sidebar-type";
+const NAV_STYLE_KEY = "tenauth-nav-style";
+const SIDEBAR_TYPE_KEY = "tenauth-sidebar-type";
 
 function readInitialNavStyle(): NavStyle {
   if (typeof window === "undefined") return "modern";

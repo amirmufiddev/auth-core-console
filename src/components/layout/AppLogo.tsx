@@ -42,7 +42,7 @@ export function AppLogo({
               forceDark ? "text-white" : "text-foreground",
             )}
           >
-            <span>Auth</span> <span className="text-sky-500">Core</span>
+            <span>Ten</span> <span className="text-sky-500">Auth</span>
           </div>
           {subtitle && (
             <div

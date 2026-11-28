@@ -181,7 +181,7 @@ export function ApiKeysCard() {
     defaultValues: {
       name: "",
       prefix: "ak_live_",
-      ownerEmail: user?.email ?? "admin@authcore.io",
+      ownerEmail: user?.email ?? "admin@tenauth.io",
       rateLimitMax: 300,
       scopes: ["users:read", "sessions:verify"],
       expiresAt: undefined,

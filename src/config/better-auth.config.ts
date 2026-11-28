@@ -483,7 +483,7 @@ export const BETTER_AUTH_FEATURES: BetterAuthFeatureDefinition[] = [
       },
     ],
     defaultSettings: {
-      emailDomainName: "guest.authcore.local",
+      emailDomainName: "guest.tenauth.local",
       disableDeleteAnonymousUser: false,
     },
   },
@@ -527,7 +527,7 @@ export const BETTER_AUTH_FEATURES: BetterAuthFeatureDefinition[] = [
       },
     ],
     defaultSettings: {
-      domain: "authcore.local",
+      domain: "tenauth.local",
       anonymous: true,
     },
   },
@@ -956,7 +956,7 @@ export const BETTER_AUTH_FEATURES: BetterAuthFeatureDefinition[] = [
     ],
     defaultSettings: {
       loginPage: "/login",
-      resource: "https://api.authcore.local/mcp",
+      resource: "https://api.tenauth.local/mcp",
     },
   },
   {
@@ -1168,7 +1168,7 @@ export const BETTER_AUTH_FEATURES: BetterAuthFeatureDefinition[] = [
       { key: "maxAge", label: "Max Age (detik)", type: "number" },
     ],
     defaultSettings: {
-      cookieName: "authcore.last_used_login_method",
+      cookieName: "tenauth.last_used_login_method",
       maxAge: 2592000,
     },
   },
@@ -1209,7 +1209,7 @@ export const BETTER_AUTH_FEATURES: BetterAuthFeatureDefinition[] = [
     ],
     defaultSettings: {
       currentURL: "",
-      productionURL: "https://auth.authcore.io",
+      productionURL: "https://auth.tenauth.io",
     },
   },
   {

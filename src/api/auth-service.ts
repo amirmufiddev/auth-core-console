@@ -60,7 +60,7 @@ function buildQuery(
 
 export async function fetchDashboardMetrics(): Promise<DashboardMetrics> {
   if (isExternalBackendConfigured()) {
-    return apiRequest<DashboardMetrics>("/api/authcore/metrics");
+    return apiRequest<DashboardMetrics>("/api/tenauth/metrics");
   }
 
   const db = readMockDb();
@@ -114,7 +114,7 @@ export async function listUsers(
 ): Promise<PaginatedResult<AuthUserRecord>> {
   if (isExternalBackendConfigured()) {
     return apiRequest<PaginatedResult<AuthUserRecord>>(
-      `/api/authcore/users${buildQuery({
+      `/api/tenauth/users${buildQuery({
         page: params.page,
         pageSize: params.pageSize,
         search: params.search,
@@ -182,7 +182,7 @@ export async function createUser(input: {
 }): Promise<AuthUserRecord> {
   assertFeatureEnabled("admin");
   if (isExternalBackendConfigured()) {
-    return apiRequest<AuthUserRecord>("/api/authcore/users", {
+    return apiRequest<AuthUserRecord>("/api/tenauth/users", {
       method: "POST",
       body: JSON.stringify(input),
     });
@@ -221,7 +221,7 @@ export async function createUser(input: {
     event: "admin.user_created",
     category: "admin",
     severity: "info",
-    actorEmail: "admin@authcore.io",
+    actorEmail: "admin@tenauth.io",
     actorRole: "super_admin",
     target: `user/${created.email}`,
     ipAddress: "127.0.0.1",
@@ -249,7 +249,7 @@ export async function updateUser(
 ): Promise<AuthUserRecord> {
   assertFeatureEnabled("admin");
   if (isExternalBackendConfigured()) {
-    return apiRequest<AuthUserRecord>(`/api/authcore/users/${userId}`, {
+    return apiRequest<AuthUserRecord>(`/api/tenauth/users/${userId}`, {
       method: "PATCH",
       body: JSON.stringify(patch),
     });
@@ -271,7 +271,7 @@ export async function updateUser(
     event: "admin.user_updated",
     category: "admin",
     severity: "info",
-    actorEmail: "admin@authcore.io",
+    actorEmail: "admin@tenauth.io",
     actorRole: "super_admin",
     target: `user/${updated.email}`,
     ipAddress: "127.0.0.1",
@@ -291,7 +291,7 @@ export async function banOrUnbanUser(input: {
   assertFeatureEnabled("admin");
   if (isExternalBackendConfigured()) {
     return apiRequest<AuthUserRecord>(
-      `/api/authcore/users/${input.userId}/ban`,
+      `/api/tenauth/users/${input.userId}/ban`,
       {
         method: "POST",
         body: JSON.stringify({
@@ -321,7 +321,7 @@ export async function banOrUnbanUser(input: {
     event: input.banned ? "admin.user_banned" : "admin.user_unbanned",
     category: "admin",
     severity: input.banned ? "critical" : "warning",
-    actorEmail: "admin@authcore.io",
+    actorEmail: "admin@tenauth.io",
     actorRole: "super_admin",
     target: `user/${updated.email}`,
     ipAddress: "127.0.0.1",
@@ -335,7 +335,7 @@ export async function banOrUnbanUser(input: {
 export async function deleteUser(userId: string): Promise<void> {
   assertFeatureEnabled("admin");
   if (isExternalBackendConfigured()) {
-    await apiRequest<void>(`/api/authcore/users/${userId}`, {
+    await apiRequest<void>(`/api/tenauth/users/${userId}`, {
       method: "DELETE",
     });
     return;
@@ -355,7 +355,7 @@ export async function deleteUser(userId: string): Promise<void> {
     event: "admin.user_deleted",
     category: "admin",
     severity: "critical",
-    actorEmail: "admin@authcore.io",
+    actorEmail: "admin@tenauth.io",
     actorRole: "super_admin",
     target: `user/${target.email}`,
     ipAddress: "127.0.0.1",
@@ -367,7 +367,7 @@ export async function deleteUser(userId: string): Promise<void> {
 // ROLES & RBAC
 export async function listRoles(): Promise<RoleRecord[]> {
   if (isExternalBackendConfigured()) {
-    return apiRequest<RoleRecord[]>("/api/authcore/roles");
+    return apiRequest<RoleRecord[]>("/api/tenauth/roles");
   }
   const db = readMockDb();
   return db.roles.map((r) => ({
@@ -383,7 +383,7 @@ export async function createRole(input: {
 }): Promise<RoleRecord> {
   assertFeatureEnabled("admin");
   if (isExternalBackendConfigured()) {
-    return apiRequest<RoleRecord>("/api/authcore/roles", {
+    return apiRequest<RoleRecord>("/api/tenauth/roles", {
       method: "POST",
       body: JSON.stringify(input),
     });
@@ -410,7 +410,7 @@ export async function createRole(input: {
     event: "rbac.role_created",
     category: "rbac",
     severity: "info",
-    actorEmail: "admin@authcore.io",
+    actorEmail: "admin@tenauth.io",
     actorRole: "super_admin",
     target: `role/${created.slug}`,
     ipAddress: "127.0.0.1",
@@ -428,7 +428,7 @@ export async function updateRolePermissions(input: {
 }): Promise<RoleRecord> {
   assertFeatureEnabled("admin");
   if (isExternalBackendConfigured()) {
-    return apiRequest<RoleRecord>(`/api/authcore/roles/${input.roleId}`, {
+    return apiRequest<RoleRecord>(`/api/tenauth/roles/${input.roleId}`, {
       method: "PATCH",
       body: JSON.stringify({
         name: input.name,
@@ -458,7 +458,7 @@ export async function updateRolePermissions(input: {
     event: "rbac.permissions_updated",
     category: "rbac",
     severity: "warning",
-    actorEmail: "admin@authcore.io",
+    actorEmail: "admin@tenauth.io",
     actorRole: "super_admin",
     target: `role/${updated.slug}`,
     ipAddress: "127.0.0.1",
@@ -471,7 +471,7 @@ export async function updateRolePermissions(input: {
 export async function deleteRole(roleId: string): Promise<void> {
   assertFeatureEnabled("admin");
   if (isExternalBackendConfigured()) {
-    await apiRequest<void>(`/api/authcore/roles/${roleId}`, {
+    await apiRequest<void>(`/api/tenauth/roles/${roleId}`, {
       method: "DELETE",
     });
     return;
@@ -491,7 +491,7 @@ export async function deleteRole(roleId: string): Promise<void> {
     event: "rbac.role_deleted",
     category: "rbac",
     severity: "critical",
-    actorEmail: "admin@authcore.io",
+    actorEmail: "admin@tenauth.io",
     actorRole: "super_admin",
     target: `role/${target.slug}`,
     ipAddress: "127.0.0.1",
@@ -509,7 +509,7 @@ export async function listOrganizations(params: {
   assertFeatureEnabled("organization");
   if (isExternalBackendConfigured()) {
     return apiRequest<PaginatedResult<OrganizationRecord>>(
-      `/api/authcore/organizations${buildQuery({
+      `/api/tenauth/organizations${buildQuery({
         page: params.page,
         pageSize: params.pageSize,
         search: params.search,
@@ -543,7 +543,7 @@ export async function createOrganization(input: {
 }): Promise<OrganizationRecord> {
   assertFeatureEnabled("organization");
   if (isExternalBackendConfigured()) {
-    return apiRequest<OrganizationRecord>("/api/authcore/organizations", {
+    return apiRequest<OrganizationRecord>("/api/tenauth/organizations", {
       method: "POST",
       body: JSON.stringify(input),
     });
@@ -567,7 +567,7 @@ export async function createOrganization(input: {
         id: `om_${Date.now().toString(36)}`,
         userId: "usr_01",
         name: "Raka Pratama",
-        email: "admin@authcore.io",
+        email: "admin@tenauth.io",
         role: "owner",
         teamName: "General",
         joinedAt: new Date().toISOString(),
@@ -592,7 +592,7 @@ export async function createOrganization(input: {
     event: "organization.created",
     category: "organization",
     severity: "info",
-    actorEmail: "admin@authcore.io",
+    actorEmail: "admin@tenauth.io",
     actorRole: "super_admin",
     target: `org/${created.slug}`,
     ipAddress: "127.0.0.1",
@@ -610,7 +610,7 @@ export async function inviteOrganizationMember(input: {
   assertFeatureEnabled("organization");
   if (isExternalBackendConfigured()) {
     return apiRequest<OrganizationRecord>(
-      `/api/authcore/organizations/${input.organizationId}/invitations`,
+      `/api/tenauth/organizations/${input.organizationId}/invitations`,
       {
         method: "POST",
         body: JSON.stringify({ email: input.email, role: input.role }),
@@ -644,7 +644,7 @@ export async function inviteOrganizationMember(input: {
     event: "organization.member_invited",
     category: "organization",
     severity: "info",
-    actorEmail: "admin@authcore.io",
+    actorEmail: "admin@tenauth.io",
     actorRole: "super_admin",
     target: `org/${org.slug}`,
     ipAddress: "127.0.0.1",
@@ -661,7 +661,7 @@ export async function updateOrganization(
   assertFeatureEnabled("organization");
   if (isExternalBackendConfigured()) {
     return apiRequest<OrganizationRecord>(
-      `/api/authcore/organizations/${organizationId}`,
+      `/api/tenauth/organizations/${organizationId}`,
       {
         method: "PATCH",
         body: JSON.stringify(patch),
@@ -690,7 +690,7 @@ export async function updateOrganizationMemberRole(input: {
   assertFeatureEnabled("organization");
   if (isExternalBackendConfigured()) {
     return apiRequest<OrganizationRecord>(
-      `/api/authcore/organizations/${input.organizationId}/members/${input.memberId}`,
+      `/api/tenauth/organizations/${input.organizationId}/members/${input.memberId}`,
       {
         method: "PATCH",
         body: JSON.stringify({ role: input.role }),
@@ -721,7 +721,7 @@ export async function removeOrganizationMember(input: {
   assertFeatureEnabled("organization");
   if (isExternalBackendConfigured()) {
     return apiRequest<OrganizationRecord>(
-      `/api/authcore/organizations/${input.organizationId}/members/${input.memberId}`,
+      `/api/tenauth/organizations/${input.organizationId}/members/${input.memberId}`,
       {
         method: "DELETE",
       },
@@ -751,7 +751,7 @@ export async function cancelOrganizationInvitation(input: {
   assertFeatureEnabled("organization");
   if (isExternalBackendConfigured()) {
     return apiRequest<OrganizationRecord>(
-      `/api/authcore/organizations/${input.organizationId}/invitations/${input.invitationId}`,
+      `/api/tenauth/organizations/${input.organizationId}/invitations/${input.invitationId}`,
       {
         method: "DELETE",
       },
@@ -777,7 +777,7 @@ export async function deleteOrganization(
 ): Promise<void> {
   assertFeatureEnabled("organization");
   if (isExternalBackendConfigured()) {
-    await apiRequest<void>(`/api/authcore/organizations/${organizationId}`, {
+    await apiRequest<void>(`/api/tenauth/organizations/${organizationId}`, {
       method: "DELETE",
     });
     return;
@@ -794,7 +794,7 @@ export async function deleteOrganization(
       event: "organization.deleted",
       category: "organization",
       severity: "critical",
-      actorEmail: "admin@authcore.io",
+      actorEmail: "admin@tenauth.io",
       actorRole: "super_admin",
       target: `org/${target.slug}`,
       ipAddress: "127.0.0.1",
@@ -814,7 +814,7 @@ export async function listSessions(params: {
 }): Promise<PaginatedResult<SessionRecord>> {
   if (isExternalBackendConfigured()) {
     return apiRequest<PaginatedResult<SessionRecord>>(
-      `/api/authcore/sessions${buildQuery({
+      `/api/tenauth/sessions${buildQuery({
         page: params.page,
         pageSize: params.pageSize,
         search: params.search,
@@ -856,7 +856,7 @@ export async function listSessions(params: {
 
 export async function revokeSession(sessionId: string): Promise<void> {
   if (isExternalBackendConfigured()) {
-    await apiRequest<void>(`/api/authcore/sessions/${sessionId}`, {
+    await apiRequest<void>(`/api/tenauth/sessions/${sessionId}`, {
       method: "DELETE",
     });
     return;
@@ -876,7 +876,7 @@ export async function revokeSession(sessionId: string): Promise<void> {
     event: "session.revoked",
     category: "auth",
     severity: "warning",
-    actorEmail: "admin@authcore.io",
+    actorEmail: "admin@tenauth.io",
     actorRole: "super_admin",
     target: `session/${target.tokenPreview}`,
     ipAddress: "127.0.0.1",
@@ -888,7 +888,7 @@ export async function revokeSession(sessionId: string): Promise<void> {
 export async function revokeInactiveSessions(): Promise<number> {
   if (isExternalBackendConfigured()) {
     const res = await apiRequest<{ removed: number }>(
-      "/api/authcore/sessions/revoke-inactive",
+      "/api/tenauth/sessions/revoke-inactive",
       { method: "POST" },
     );
     return res.removed;
@@ -910,7 +910,7 @@ export async function listApiKeys(params: {
   assertFeatureEnabled("apiKey");
   if (isExternalBackendConfigured()) {
     return apiRequest<PaginatedResult<ApiKeyRecord>>(
-      `/api/authcore/api-keys${buildQuery({
+      `/api/tenauth/api-keys${buildQuery({
         page: params.page,
         pageSize: params.pageSize,
         search: params.search,
@@ -950,7 +950,7 @@ export async function createApiKey(input: {
   assertFeatureEnabled("apiKey");
   if (isExternalBackendConfigured()) {
     return apiRequest<{ record: ApiKeyRecord; plainSecret: string }>(
-      "/api/authcore/api-keys",
+      "/api/tenauth/api-keys",
       {
         method: "POST",
         body: JSON.stringify(input),
@@ -985,7 +985,7 @@ export async function createApiKey(input: {
     event: "api_key.created",
     category: "api-key",
     severity: "info",
-    actorEmail: "admin@authcore.io",
+    actorEmail: "admin@tenauth.io",
     actorRole: "super_admin",
     target: `key/${record.name}`,
     ipAddress: "127.0.0.1",
@@ -1001,7 +1001,7 @@ export async function toggleApiKey(
 ): Promise<void> {
   assertFeatureEnabled("apiKey");
   if (isExternalBackendConfigured()) {
-    await apiRequest<void>(`/api/authcore/api-keys/${keyId}`, {
+    await apiRequest<void>(`/api/tenauth/api-keys/${keyId}`, {
       method: "PATCH",
       body: JSON.stringify({ enabled }),
     });
@@ -1018,7 +1018,7 @@ export async function toggleApiKey(
 export async function deleteApiKey(keyId: string): Promise<void> {
   assertFeatureEnabled("apiKey");
   if (isExternalBackendConfigured()) {
-    await apiRequest<void>(`/api/authcore/api-keys/${keyId}`, {
+    await apiRequest<void>(`/api/tenauth/api-keys/${keyId}`, {
       method: "DELETE",
     });
     return;
@@ -1035,7 +1035,7 @@ export async function deleteApiKey(keyId: string): Promise<void> {
       event: "api_key.revoked",
       category: "api-key",
       severity: "warning",
-      actorEmail: "admin@authcore.io",
+      actorEmail: "admin@tenauth.io",
       actorRole: "super_admin",
       target: `key/${target.name}`,
       ipAddress: "127.0.0.1",
@@ -1053,7 +1053,7 @@ export async function listOAuthClients(params: {
   assertFeatureEnabled("oauthProvider");
   if (isExternalBackendConfigured()) {
     return apiRequest<PaginatedResult<OAuthClientRecord>>(
-      `/api/authcore/oauth-clients${buildQuery({
+      `/api/tenauth/oauth-clients${buildQuery({
         page: params.page,
         pageSize: params.pageSize,
         search: params.search,
@@ -1090,7 +1090,7 @@ export async function createOAuthClient(input: {
 }): Promise<OAuthClientRecord> {
   assertFeatureEnabled("oauthProvider");
   if (isExternalBackendConfigured()) {
-    return apiRequest<OAuthClientRecord>("/api/authcore/oauth-clients", {
+    return apiRequest<OAuthClientRecord>("/api/tenauth/oauth-clients", {
       method: "POST",
       body: JSON.stringify(input),
     });
@@ -1123,7 +1123,7 @@ export async function createOAuthClient(input: {
 export async function listSsoProviders(): Promise<SsoProviderRecord[]> {
   assertFeatureEnabled("sso");
   if (isExternalBackendConfigured()) {
-    return apiRequest<SsoProviderRecord[]>("/api/authcore/sso-providers");
+    return apiRequest<SsoProviderRecord[]>("/api/tenauth/sso-providers");
   }
   return readMockDb().ssoProviders;
 }
@@ -1137,7 +1137,7 @@ export async function createSsoProvider(input: {
 }): Promise<SsoProviderRecord> {
   assertFeatureEnabled("sso");
   if (isExternalBackendConfigured()) {
-    return apiRequest<SsoProviderRecord>("/api/authcore/sso-providers", {
+    return apiRequest<SsoProviderRecord>("/api/tenauth/sso-providers", {
       method: "POST",
       body: JSON.stringify(input),
     });
@@ -1179,7 +1179,7 @@ export async function fetchAuditLogsPage(params: {
   assertFeatureEnabled("auditLogs");
   if (isExternalBackendConfigured()) {
     return apiRequest<AuditLogPage>(
-      `/api/authcore/audit-logs${buildQuery({
+      `/api/tenauth/audit-logs${buildQuery({
         cursor: params.cursor,
         limit: params.limit,
         search: params.search,

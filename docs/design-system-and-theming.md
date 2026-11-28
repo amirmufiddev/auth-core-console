@@ -61,7 +61,7 @@ Pengguna dapat menyesuaikan tampilan secara langsung di **`/account?tab=preferen
 - **Navbar Type**: `Sticky`, `Static`, `Floating`, atau `Hidden`.
 - **Footer Type**: `Sticky`, `Static`, atau `Hidden`.
 
-Untuk mencegah kedipan layar (_Flash of Unstyled Content_) saat halaman dimuat ulang, skrip inline pada `<head>` di `index.html` membaca `authcore-theme` dan `authcore-theme-prefs` dari `localStorage` dan langsung menyetel class `.dark`, atribut `data-color-theme`, serta `--radius` sebelum React di-mount.
+Untuk mencegah kedipan layar (_Flash of Unstyled Content_) saat halaman dimuat ulang, skrip inline pada `<head>` di `index.html` membaca `tenauth-theme` dan `tenauth-theme-prefs` dari `localStorage` dan langsung menyetel class `.dark`, atribut `data-color-theme`, serta `--radius` sebelum React di-mount.
 
 ---
 

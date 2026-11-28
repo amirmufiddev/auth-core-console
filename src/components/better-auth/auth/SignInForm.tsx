@@ -43,7 +43,7 @@ export function SignInForm({
   const form = useForm<LoginEmailValues>({
     resolver: zodResolver(loginEmailSchema),
     defaultValues: {
-      identifier: "admin@authcore.io",
+      identifier: "admin@tenauth.io",
       password: defaultDemoPassword,
     },
   });
@@ -108,8 +108,8 @@ export function SignInForm({
             className="h-11 rounded-lg border-border/60 bg-surface-subtle focus-visible:bg-card"
             placeholder={
               usernameEnabled
-                ? "admin@authcore.io atau rakapratama"
-                : "admin@authcore.io"
+                ? "admin@tenauth.io atau rakapratama"
+                : "admin@tenauth.io"
             }
             {...form.register("identifier")}
           />
@@ -211,7 +211,7 @@ export function SignInForm({
               onClick={async () => {
                 try {
                   const res = await signInWithEmail({
-                    identifier: "admin@authcore.io",
+                    identifier: "admin@tenauth.io",
                     password: defaultDemoPassword,
                     mode: "email",
                   });

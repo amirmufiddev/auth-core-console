@@ -10,24 +10,13 @@ import type { TenantShellMode } from "@/lib/console-shell";
 export type TenantStatus = "active" | "suspended";
 
 export type TenantBillingStatus =
-  | "active"
-  | "trialing"
-  | "past_due"
-  | "suspended"
-  | "manual_invoice";
+  "active" | "trialing" | "past_due" | "suspended" | "manual_invoice";
 
 export type BillingRecordStatus =
-  | "active"
-  | "trialing"
-  | "past_due"
-  | "paid"
-  | "manual_invoice"
-  | "void";
+  "active" | "trialing" | "past_due" | "paid" | "manual_invoice" | "void";
 
 export type PortalOAuthClientType =
-  | "oidc-confidential"
-  | "oidc-public"
-  | "mcp-client";
+  "oidc-confidential" | "oidc-public" | "mcp-client";
 
 export interface TenantRecord {
   id: string;
@@ -365,9 +354,7 @@ export function isValidOAuthRedirectUri(uri: string): boolean {
 }
 
 export function getTierLabel(tierId: string): string {
-  return (
-    TENANT_TIER_OPTIONS.find((item) => item.id === tierId)?.name ?? tierId
-  );
+  return TENANT_TIER_OPTIONS.find((item) => item.id === tierId)?.name ?? tierId;
 }
 
 export function formatCurrency(amount: number, currency = "IDR"): string {
@@ -397,7 +384,7 @@ function buildQuery(
 }
 
 // --- Local Hybrid Mode Mock Store (used only when VITE_API_URL is unset) ---
-const MOCK_TENANT_KEY = "authcore-multitenant-mock-v1";
+const MOCK_TENANT_KEY = "tenauth-multitenant-mock-v1";
 
 interface MockMultiTenantDb {
   tenants: TenantRecord[];
@@ -632,12 +619,14 @@ const RECORD_STATUS_TO_TENANT_STATUS: Record<
 // Customer Portal API (/api/portal/tenants)
 // ============================================================================
 
-export async function listMyTenants(params: {
-  page?: number;
-  pageSize?: number;
-  search?: string;
-  status?: TenantStatus;
-} = {}): Promise<PaginatedResult<TenantRecord>> {
+export async function listMyTenants(
+  params: {
+    page?: number;
+    pageSize?: number;
+    search?: string;
+    status?: TenantStatus;
+  } = {},
+): Promise<PaginatedResult<TenantRecord>> {
   if (isExternalBackendConfigured()) {
     return apiRequest<PaginatedResult<TenantRecord>>(
       `/api/portal/tenants${buildQuery({
@@ -801,9 +790,8 @@ export async function getTenantOverview(
   const tenant = db.tenants.find((t) => t.id === tenantId);
   if (!tenant) throw new Error("Tenant tidak ditemukan.");
 
-  const { getPortalTenantFeatures } = await import(
-    "@/api/feature-tier-service"
-  );
+  const { getPortalTenantFeatures } =
+    await import("@/api/feature-tier-service");
   const featureConfigs = await getPortalTenantFeatures(tenantId);
   const apiKeyFeature = featureConfigs.find((f) => f.featureCode === "apiKey");
 
@@ -981,7 +969,9 @@ export async function createMyTenant(input: {
   const db = readMockTenantDb();
   const slug = input.slug.trim().toLowerCase();
   if (!isValidTenantSlug(slug)) {
-    throw new Error(`Slug tenant '${slug}' tidak valid atau termasuk reserved slug.`);
+    throw new Error(
+      `Slug tenant '${slug}' tidak valid atau termasuk reserved slug.`,
+    );
   }
   if (db.tenants.some((t) => t.slug === slug)) {
     throw new Error(`Slug tenant '${slug}' sudah digunakan.`);
@@ -1131,18 +1121,22 @@ export async function listTenantApiKeys(
 ): Promise<PaginatedResult<PortalTenantApiKeyRecord>> {
   if (isExternalBackendConfigured()) {
     return apiRequest<PaginatedResult<PortalTenantApiKeyRecord>>(
-      `/api/portal/tenants/${encodeURIComponent(tenantId)}/api-keys${buildQuery({
-        page: params.page ?? 0,
-        pageSize: params.pageSize ?? 10,
-        search: params.search,
-      })}`,
+      `/api/portal/tenants/${encodeURIComponent(tenantId)}/api-keys${buildQuery(
+        {
+          page: params.page ?? 0,
+          pageSize: params.pageSize ?? 10,
+          search: params.search,
+        },
+      )}`,
     );
   }
 
   const db = readMockTenantDb();
   const tenant = db.tenants.find((t) => t.id === tenantId);
   if (!tenant) throw new Error("Tenant tidak ditemukan.");
-  if (!["tier_basic", "tier_business", "tier_enterprise"].includes(tenant.tierId)) {
+  if (
+    !["tier_basic", "tier_business", "tier_enterprise"].includes(tenant.tierId)
+  ) {
     throw new Error("Fitur API Key tidak tersedia pada tier ini.");
   }
   let list = (db.tenantApiKeys ?? []).filter((k) => k.tenantId === tenantId);
@@ -1180,7 +1174,9 @@ export async function createTenantApiKey(
   const db = readMockTenantDb();
   const tenant = db.tenants.find((t) => t.id === tenantId);
   if (!tenant) throw new Error("Tenant tidak ditemukan.");
-  if (!["tier_basic", "tier_business", "tier_enterprise"].includes(tenant.tierId)) {
+  if (
+    !["tier_basic", "tier_business", "tier_enterprise"].includes(tenant.tierId)
+  ) {
     throw new Error("Fitur API Key tidak tersedia pada tier ini.");
   }
   const plain = `ak_live_mock_${Math.random().toString(36).slice(2, 18)}`;
@@ -1258,13 +1254,11 @@ export async function getMyTenantBilling(
 ): Promise<PortalBillingSummary> {
   if (isExternalBackendConfigured()) {
     return apiRequest<PortalBillingSummary>(
-      `/api/portal/tenants/${encodeURIComponent(tenantId)}/billing${buildQuery(
-        {
-          page: params.page ?? 0,
-          pageSize: params.pageSize ?? 10,
-          status: params.status,
-        },
-      )}`,
+      `/api/portal/tenants/${encodeURIComponent(tenantId)}/billing${buildQuery({
+        page: params.page ?? 0,
+        pageSize: params.pageSize ?? 10,
+        status: params.status,
+      })}`,
     );
   }
 
@@ -1345,10 +1339,15 @@ export async function changeMyTenantPlan(
 
   const db = readMockTenantDb();
   const tenant = db.tenants.find((t) => t.id === tenantId);
-  if (!tenant) throw new ApiRequestError("Tenant tidak ditemukan.", 404, "NOT_FOUND");
+  if (!tenant)
+    throw new ApiRequestError("Tenant tidak ditemukan.", 404, "NOT_FOUND");
   const targetTier = MOCK_TIER_PRICING[input.tierId];
   if (!targetTier) {
-    throw new ApiRequestError("Paket tier tidak ditemukan.", 404, "TIER_NOT_FOUND");
+    throw new ApiRequestError(
+      "Paket tier tidak ditemukan.",
+      404,
+      "TIER_NOT_FOUND",
+    );
   }
   if (tenant.tierId === input.tierId) {
     throw new ApiRequestError(
@@ -1361,7 +1360,9 @@ export async function changeMyTenantPlan(
   const now = new Date();
   const durationDays = input.billingCycle === "yearly" ? 365 : 30;
   const periodStart = now.toISOString();
-  const periodEnd = new Date(now.getTime() + durationDays * 86400000).toISOString();
+  const periodEnd = new Date(
+    now.getTime() + durationDays * 86400000,
+  ).toISOString();
   const trimmedNote = input.note?.trim();
 
   if (targetTier.isCustomPrice) {
@@ -1545,13 +1546,15 @@ export async function adminGetTenant(tenantId: string): Promise<TenantRecord> {
   return found;
 }
 
-export async function adminListTenants(params: {
-  page?: number;
-  pageSize?: number;
-  search?: string;
-  status?: TenantStatus;
-  tierId?: string;
-} = {}): Promise<PaginatedResult<TenantRecord>> {
+export async function adminListTenants(
+  params: {
+    page?: number;
+    pageSize?: number;
+    search?: string;
+    status?: TenantStatus;
+    tierId?: string;
+  } = {},
+): Promise<PaginatedResult<TenantRecord>> {
   if (isExternalBackendConfigured()) {
     return apiRequest<PaginatedResult<TenantRecord>>(
       `/api/admin/tenants${buildQuery({
@@ -1689,13 +1692,15 @@ export async function adminUpdateTenantTier(
 // Operator Billing API (/api/admin/billing)
 // ============================================================================
 
-export async function adminListBillingRecords(params: {
-  page?: number;
-  pageSize?: number;
-  tenantId?: string;
-  tierId?: string;
-  status?: BillingRecordStatus;
-} = {}): Promise<PaginatedResult<BillingRecord>> {
+export async function adminListBillingRecords(
+  params: {
+    page?: number;
+    pageSize?: number;
+    tenantId?: string;
+    tierId?: string;
+    status?: BillingRecordStatus;
+  } = {},
+): Promise<PaginatedResult<BillingRecord>> {
   if (isExternalBackendConfigured()) {
     return apiRequest<PaginatedResult<BillingRecord>>(
       `/api/admin/billing${buildQuery({

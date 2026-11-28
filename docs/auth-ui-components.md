@@ -49,7 +49,7 @@ import { AuthUIProvider } from "@/components/better-auth";
 Layout `_auth` (`src/routes/_auth.tsx`) memadukan komponen visual berikut:
 
 - **`AnimatedAuthBackground`**: Kanvas _full-bleed_ 60fps yang menggambar 30 kurva _silk-ribbon_ harmonis dan membaca variabel CSS tema aktif (`--primary`, `--tertiary`, `--chart-1`, `--chart-2`, `--chart-6`).
-- **`AuthMascot`**: Maskot **3D Glossy Shield** vektor (`viewBox="0 0 120 132"`) dengan _idle float_, _3D mouse perspective tilt_, kedipan mata otomatis, _floating pill badge_, serta transisi `layoutId="authcore-mascot"` (`framer-motion`) agar maskot terbang mulus antara panel kiri dan panel kanan saat masuk tahap verifikasi OTP/2FA.
+- **`AuthMascot`**: Maskot **3D Glossy Shield** vektor (`viewBox="0 0 120 132"`) dengan _idle float_, _3D mouse perspective tilt_, kedipan mata otomatis, _floating pill badge_, serta transisi `layoutId="tenauth-mascot"` (`framer-motion`) agar maskot terbang mulus antara panel kiri dan panel kanan saat masuk tahap verifikasi OTP/2FA.
 - **`AuthStageContext`**: Context + `LayoutGroup` untuk mengoordinasikan stage `default`, `otp`, `two-factor`, dan `verified` antara panel kiri dan kanan.
 
 ---
