@@ -15129,7 +15129,7 @@
       "source_file": "docs/architecture.md",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "docs_architecture_arsitektur_aplikasi_auth_core",
+      "id": "docs_architecture_arsitektur_aplikasi_ten_auth",
       "community": 4,
       "norm_label": "arsitektur aplikasi \u2014 Ten Auth"
     },
@@ -65903,7 +65903,7 @@
       "source_location": "L1",
       "weight": 1.0,
       "source": "docs_architecture",
-      "target": "docs_architecture_arsitektur_aplikasi_auth_core",
+      "target": "docs_architecture_arsitektur_aplikasi_ten_auth",
       "confidence_score": 1.0
     },
     {
@@ -65912,7 +65912,7 @@
       "source_file": "docs/architecture.md",
       "source_location": "L7",
       "weight": 1.0,
-      "source": "docs_architecture_arsitektur_aplikasi_auth_core",
+      "source": "docs_architecture_arsitektur_aplikasi_ten_auth",
       "target": "docs_architecture_1_gambaran_umum_arsitektur",
       "confidence_score": 1.0
     },
@@ -65922,7 +65922,7 @@
       "source_file": "docs/architecture.md",
       "source_location": "L40",
       "weight": 1.0,
-      "source": "docs_architecture_arsitektur_aplikasi_auth_core",
+      "source": "docs_architecture_arsitektur_aplikasi_ten_auth",
       "target": "docs_architecture_2_mode_operasi_hybrid_vite_api_url",
       "confidence_score": 1.0
     },
@@ -65932,7 +65932,7 @@
       "source_file": "docs/architecture.md",
       "source_location": "L54",
       "weight": 1.0,
-      "source": "docs_architecture_arsitektur_aplikasi_auth_core",
+      "source": "docs_architecture_arsitektur_aplikasi_ten_auth",
       "target": "docs_architecture_3_file_based_routing_route_guards",
       "confidence_score": 1.0
     },
@@ -65942,7 +65942,7 @@
       "source_file": "docs/architecture.md",
       "source_location": "L70",
       "weight": 1.0,
-      "source": "docs_architecture_arsitektur_aplikasi_auth_core",
+      "source": "docs_architecture_arsitektur_aplikasi_ten_auth",
       "target": "docs_architecture_4_state_management_src_stores",
       "confidence_score": 1.0
     },
@@ -65952,7 +65952,7 @@
       "source_file": "docs/architecture.md",
       "source_location": "L81",
       "weight": 1.0,
-      "source": "docs_architecture_arsitektur_aplikasi_auth_core",
+      "source": "docs_architecture_arsitektur_aplikasi_ten_auth",
       "target": "docs_architecture_5_sistem_rbac_src_lib_rbac_ts",
       "confidence_score": 1.0
     },
@@ -65962,7 +65962,7 @@
       "source_file": "docs/architecture.md",
       "source_location": "L90",
       "weight": 1.0,
-      "source": "docs_architecture_arsitektur_aplikasi_auth_core",
+      "source": "docs_architecture_arsitektur_aplikasi_ten_auth",
       "target": "docs_architecture_6_kualitas_kode_pengujian",
       "confidence_score": 1.0
     },
