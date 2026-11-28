@@ -163,7 +163,7 @@ export function ApiKeysPage({
       name: "",
       protocol: "saml2",
       domain: "",
-      organizationName: "Auth Core HQ",
+      organizationName: "Ten Auth HQ",
       scimEnabled: false,
     },
   });
@@ -481,7 +481,7 @@ export function ApiKeysPage({
                   </CardTitle>
                   <CardDescription>
                     Aplikasi pihak ketiga dan AI agent client yang terhubung ke
-                    Auth Core.
+                    Ten Auth.
                   </CardDescription>
                 </div>
                 <Button
@@ -745,7 +745,7 @@ export function ApiKeysPage({
               {revealedSecret?.title ?? "Simpan Secret Anda Sekarang"}
             </DialogTitle>
             <DialogDescription>
-              Demi keamanan, Auth Core hanya menyimpan hash dari secret ini.
+              Demi keamanan, Ten Auth hanya menyimpan hash dari secret ini.
             </DialogDescription>
           </DialogHeader>
           <Alert color="warning">

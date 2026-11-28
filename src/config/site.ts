@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: "Auth Core",
+  name: "Ten Auth",
   description:
     "Identity & Access Management Service Console yang configurable secara runtime.",
   version: "1.7.0",

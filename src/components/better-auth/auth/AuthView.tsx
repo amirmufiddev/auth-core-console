@@ -91,7 +91,7 @@ export function AuthView({
         ) : (
           <div className="rounded-xl border border-warning/30 bg-warning-soft/70 p-4 text-center text-xs text-foreground">
             Fitur <span className="font-semibold">Email &amp; Password</span>{" "}
-            sedang dinonaktifkan di Auth Core. Silakan daftar menggunakan metode
+            sedang dinonaktifkan di Ten Auth. Silakan daftar menggunakan metode
             autentikasi lain yang aktif (Passkey atau Social OAuth).
           </div>
         )}
@@ -109,7 +109,7 @@ export function AuthView({
 
         {!emailEnabled && !hasAlternativeProviders && (
           <div className="rounded-xl border border-warning/30 bg-warning-soft/70 p-4 text-center text-xs text-foreground">
-            Tidak ada metode pendaftaran yang aktif di Auth Core.
+            Tidak ada metode pendaftaran yang aktif di Ten Auth.
           </div>
         )}
 
@@ -339,7 +339,7 @@ export function AuthView({
 
         {!hasAnyTab && !hasAlternativeProviders && (
           <div className="rounded-xl border border-warning/30 bg-warning-soft/70 p-4 text-center text-xs text-foreground">
-            Tidak ada metode autentikasi yang aktif di Auth Core. Aktifkan
+            Tidak ada metode autentikasi yang aktif di Ten Auth. Aktifkan
             minimal satu metode login melalui konfigurasi fitur.
           </div>
         )}

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="./public/img/logo/logo.webp" alt="Auth Core Logo" width="84" />
+  <img src="./public/img/logo/logo.webp" alt="Ten Auth Logo" width="84" />
 </p>
 
-<h1 align="center">Auth Core — Centralized IAM &amp; Auth Service Console</h1>
+<h1 align="center">Ten Auth — Centralized IAM &amp; Auth Service Console</h1>
 
 <p align="center">
   Enterprise Identity &amp; Access Management (IAM) Console berbasis <strong>React 19</strong>, <strong>Vite</strong>, <strong>TanStack Router</strong>, <strong>Tailwind CSS v4</strong>, dan <strong>Better Auth</strong> yang sepenuhnya <em>runtime-configurable</em>.
@@ -19,7 +19,7 @@
 
 ## Ringkasan Proyek
 
-**Auth Core** adalah antarmuka konsol administrasi sekaligus library komponen autentikasi mandiri untuk mengelola identitas pengguna, sesi aktif, organisasi multi-tenant, RBAC dinamis, API Key, OAuth 2.1/OIDC, hingga audit trail keamanan.
+**Ten Auth** adalah antarmuka konsol administrasi sekaligus library komponen autentikasi mandiri untuk mengelola identitas pengguna, sesi aktif, organisasi multi-tenant, RBAC dinamis, API Key, OAuth 2.1/OIDC, hingga audit trail keamanan.
 
 Seluruh halaman autentikasi dan manajemen akun menyesuaikan secara otomatis (_reactive feature gating_) terhadap modul keamanan yang diaktifkan melalui halaman **Auth Features** (`/auth-features`) maupun file `.env`.
 
@@ -117,7 +117,7 @@ Buka browser ke URL yang tampil di terminal (umumnya `http://localhost:5173`).
 │   ├── config/
 │   │   ├── better-auth.config.ts  # Katalog 54 fitur, preset, & code snippet generator
 │   │   ├── menus.ts            # Konfigurasi navigasi terpadu (mainNav, modern, classic)
-│   │   └── site.ts             # Metadata aplikasi Auth Core
+│   │   └── site.ts             # Metadata aplikasi Ten Auth
 │   ├── features/               # Halaman modul (dashboard, users, roles, orgs, sessions, dll.)
 │   ├── lib/
 │   │   ├── auth-client.ts      # Instance createAuthClient + 15 plugin client

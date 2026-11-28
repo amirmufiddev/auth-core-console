@@ -97,7 +97,7 @@ export class FeatureDisabledError extends Error {
   constructor(featureId: BetterAuthFeatureId) {
     const def = BETTER_AUTH_FEATURE_MAP[featureId];
     super(
-      `Fitur "${def?.name ?? featureId}" sedang dinonaktifkan di Auth Core.`,
+      `Fitur "${def?.name ?? featureId}" sedang dinonaktifkan di Ten Auth.`,
     );
     this.name = "FeatureDisabledError";
     this.featureId = featureId;
@@ -301,7 +301,10 @@ export const useAuthConfigStore = create<AuthConfigStoreState>((set, get) => ({
     if (isExternalBackendConfigured()) {
       void syncRemoteConfig(next).then((remoteFeatures) => {
         if (remoteFeatures) {
-          const syncedMap = mergeRemoteFeaturesInto(get().features, remoteFeatures);
+          const syncedMap = mergeRemoteFeaturesInto(
+            get().features,
+            remoteFeatures,
+          );
           persistConfig(syncedMap);
           set({ features: syncedMap, syncStatus: "synced" });
         } else {
@@ -359,7 +362,10 @@ export const useAuthConfigStore = create<AuthConfigStoreState>((set, get) => ({
         },
       }).then((remoteFeatures) => {
         if (remoteFeatures) {
-          const syncedMap = mergeRemoteFeaturesInto(get().features, remoteFeatures);
+          const syncedMap = mergeRemoteFeaturesInto(
+            get().features,
+            remoteFeatures,
+          );
           persistConfig(syncedMap);
           set({ features: syncedMap, syncStatus: "synced" });
         } else {
@@ -380,7 +386,10 @@ export const useAuthConfigStore = create<AuthConfigStoreState>((set, get) => ({
     if (isExternalBackendConfigured()) {
       void syncRemoteConfig(next).then((remoteFeatures) => {
         if (remoteFeatures) {
-          const syncedMap = mergeRemoteFeaturesInto(get().features, remoteFeatures);
+          const syncedMap = mergeRemoteFeaturesInto(
+            get().features,
+            remoteFeatures,
+          );
           persistConfig(syncedMap);
           set({ features: syncedMap, syncStatus: "synced" });
         } else {
@@ -401,7 +410,10 @@ export const useAuthConfigStore = create<AuthConfigStoreState>((set, get) => ({
     if (isExternalBackendConfigured()) {
       void syncRemoteConfig(next).then((remoteFeatures) => {
         if (remoteFeatures) {
-          const syncedMap = mergeRemoteFeaturesInto(get().features, remoteFeatures);
+          const syncedMap = mergeRemoteFeaturesInto(
+            get().features,
+            remoteFeatures,
+          );
           persistConfig(syncedMap);
           set({ features: syncedMap, syncStatus: "synced" });
         } else {

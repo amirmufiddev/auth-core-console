@@ -95,7 +95,7 @@ export function DashboardPage() {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-default-900">
-            Auth Core Service Overview
+            Ten Auth Service Overview
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Ringkasan identitas, sesi aktif, dan status modul layanan yang

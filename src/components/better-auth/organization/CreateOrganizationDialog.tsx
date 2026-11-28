@@ -68,7 +68,7 @@ export function CreateOrganizationDialog({
         <DialogHeader>
           <DialogTitle>Buat Organisasi Baru</DialogTitle>
           <DialogDescription>
-            Mendaftarkan tenant multi-organisasi pada Auth Core.
+            Mendaftarkan tenant multi-organisasi pada Ten Auth.
           </DialogDescription>
         </DialogHeader>
 

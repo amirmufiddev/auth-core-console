@@ -1,6 +1,6 @@
 # Fitur, Preset & Konfigurasi Runtime
 
-**Auth Core** mengadopsi pendekatan **Hybrid Configuration**: nilai awal dibaca dari environment variables (`.env`), lalu dapat diubah secara dinamis saat runtime melalui **Feature & Plugin Manager** (`/auth-features`) dan disimpan di `localStorage`.
+**Ten Auth** mengadopsi pendekatan **Hybrid Configuration**: nilai awal dibaca dari environment variables (`.env`), lalu dapat diubah secara dinamis saat runtime melalui **Feature & Plugin Manager** (`/auth-features`) dan disimpan di `localStorage`.
 
 ---
 
@@ -54,7 +54,7 @@ Daftar variabel environment bawaan (lihat [.env.example](../.env.example)):
 ```env
 VITE_API_URL=
 VITE_AUTH_BASE_PATH=/api/auth
-VITE_APP_NAME=Auth Core
+VITE_APP_NAME=Ten Auth
 
 VITE_FEATURE_EMAIL_PASSWORD=true
 VITE_FEATURE_EMAIL_VERIFICATION=true

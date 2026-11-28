@@ -111,7 +111,7 @@ export function UpdateNameCard() {
           Identitas Profil
         </CardTitle>
         <CardDescription>
-          Perbarui nama tampilan dan username unik akun Auth Core Anda.
+          Perbarui nama tampilan dan username unik akun Ten Auth Anda.
         </CardDescription>
       </CardHeader>
       <form

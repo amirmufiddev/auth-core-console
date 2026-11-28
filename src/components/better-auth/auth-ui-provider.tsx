@@ -39,12 +39,12 @@ const DEFAULT_BASE_PATHS: AuthUIBasePaths = {
 };
 
 const DEFAULT_LOCALIZATION: AuthUILocalization = {
-  signInTitle: "Masuk ke Auth Core",
+  signInTitle: "Masuk ke Ten Auth",
   signInDescription:
     "UI autentikasi otomatis menyesuaikan modul keamanan yang aktif.",
-  signUpTitle: "Buat Akun Auth Core",
+  signUpTitle: "Buat Akun Ten Auth",
   signUpDescription:
-    "Registrasi akun baru terhubung dengan kebijakan keamanan Auth Core.",
+    "Registrasi akun baru terhubung dengan kebijakan keamanan Ten Auth.",
   forgotPasswordTitle: "Reset Kata Sandi",
   forgotPasswordDescription:
     "Masukkan email terdaftar untuk menerima tautan pemulihan akun.",

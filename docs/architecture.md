@@ -1,6 +1,6 @@
-# Arsitektur Aplikasi — Auth Core
+# Arsitektur Aplikasi — Ten Auth
 
-Dokumen ini menjelaskan arsitektur teknis **Auth Core**, alur data _Hybrid Mode_ (External API vs Local Mock DB), manajemen state, routing, dan sistem RBAC.
+Dokumen ini menjelaskan arsitektur teknis **Ten Auth**, alur data _Hybrid Mode_ (External API vs Local Mock DB), manajemen state, routing, dan sistem RBAC.
 
 ---
 

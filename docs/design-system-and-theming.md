@@ -1,6 +1,6 @@
 # Design System & Multi-Tone Theming
 
-**Auth Core** menggunakan **Tailwind CSS v4** dengan sistem **Semantic Design Tokens** berlapis (`@theme inline` di [src/index.css](../src/index.css)) sehingga seluruh komponen, chart, sidebar, maupun animasi latar login berubah serentak mengikuti tema pilihan pengguna.
+**Ten Auth** menggunakan **Tailwind CSS v4** dengan sistem **Semantic Design Tokens** berlapis (`@theme inline` di [src/index.css](../src/index.css)) sehingga seluruh komponen, chart, sidebar, maupun animasi latar login berubah serentak mengikuti tema pilihan pengguna.
 
 ---
 

@@ -30,8 +30,7 @@ function RootComponent() {
     const listener = () => syncFromSystem();
     media.addEventListener("change", listener);
 
-    const isSubdomainTenant =
-      resolveTenantFromHostname().mode === "subdomain";
+    const isSubdomainTenant = resolveTenantFromHostname().mode === "subdomain";
     const isPathTenant = window.location.pathname.startsWith("/t/");
     if (!isSubdomainTenant) {
       void hydrateFromRemote();
@@ -63,7 +62,7 @@ function NotFoundComponent() {
         </CardHeader>
         <CardContent className="space-y-4 pt-4">
           <p className="text-sm text-muted-foreground">
-            Route yang Anda akses tidak tersedia di Auth Core Console.
+            Route yang Anda akses tidak tersedia di Ten Auth Console.
           </p>
           <Button color="primary" asChild>
             <Link to="/dashboard">Kembali ke Dashboard</Link>

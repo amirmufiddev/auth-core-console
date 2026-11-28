@@ -57,7 +57,7 @@ export function SignInForm({
     : undefined;
 
   const handleSuccess = async () => {
-    toast.success("Berhasil masuk ke Auth Core.");
+    toast.success("Berhasil masuk ke Ten Auth.");
     navigate(await resolvePostAuthRedirect(redirectTo));
   };
 

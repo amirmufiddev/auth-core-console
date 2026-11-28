@@ -2,7 +2,7 @@ Gunakan skill init-admin-dashboard (opsi React 19 + Vite + TanStack Router) dan 
 
 Kebutuhan project:
 
-- Nama aplikasi: Auth Core
+- Nama aplikasi: Ten Auth
 - Gunakan Better Auth untuk autentikasi & RBAC
 - Implementasi semua fitur yang ada di Better Auth namun configurable (bisa di aktifkan / non aktif) karna kita akan membangun Auth Service
 - Gunakan TanStack Table + React Hook Form + Zod + next-safe-action untuk modul CRUD <mis. Users & Roles>.

@@ -71,11 +71,7 @@ export type BetterAuthFeatureId =
   | "chargebee";
 
 export type FeatureSettingFieldType =
-  | "text"
-  | "number"
-  | "boolean"
-  | "select"
-  | "secret";
+  "text" | "number" | "boolean" | "select" | "secret";
 
 export interface FeatureSettingField {
   key: string;
@@ -116,7 +112,7 @@ export const FEATURE_CATEGORY_META: Record<
   },
   social: {
     label: "Social OAuth",
-    description: "Provider OAuth sosial bawaan Auth Core.",
+    description: "Provider OAuth sosial bawaan Ten Auth.",
   },
   authorization: {
     label: "RBAC & Tenant",
@@ -328,7 +324,7 @@ export const BETTER_AUTH_FEATURES: BetterAuthFeatureDefinition[] = [
       { key: "backupCodeAmount", label: "Backup Code Amount", type: "number" },
     ],
     defaultSettings: {
-      issuer: "Auth Core",
+      issuer: "Ten Auth",
       totpDigits: "6",
       backupCodeAmount: 10,
     },
@@ -359,7 +355,7 @@ export const BETTER_AUTH_FEATURES: BetterAuthFeatureDefinition[] = [
     ],
     defaultSettings: {
       rpID: "localhost",
-      rpName: "Auth Core Identity",
+      rpName: "Ten Auth Identity",
       authenticatorAttachment: "any",
     },
   },
@@ -813,8 +809,7 @@ export const BETTER_AUTH_FEATURES: BetterAuthFeatureDefinition[] = [
     packageName: "better-auth/plugins",
     pluginKey: "organization",
     clientPluginKey: "organizationClient",
-    description:
-      "Workspace di dalam tenant: peran anggota, tim, dan undangan.",
+    description: "Workspace di dalam tenant: peran anggota, tim, dan undangan.",
     defaultEnabled: readEnvBool("VITE_FEATURE_ORGANIZATION", true),
     endpoints: [
       "/api/auth/organization/create",
@@ -911,7 +906,7 @@ export const BETTER_AUTH_FEATURES: BetterAuthFeatureDefinition[] = [
     pluginKey: "oauthProvider",
     clientPluginKey: "oauthProviderClient",
     description:
-      "Jadikan Auth Core sebagai OAuth 2.1 / OpenID Connect IdP bagi aplikasi klien eksternal.",
+      "Jadikan Ten Auth sebagai OAuth 2.1 / OpenID Connect IdP bagi aplikasi klien eksternal.",
     defaultEnabled: readEnvBool("VITE_FEATURE_OAUTH_PROVIDER", true),
     endpoints: [
       "/api/auth/oauth2/authorize",
@@ -1538,7 +1533,7 @@ export function generateBetterAuthServerSnippet(
     ),
     "",
     `export const auth = betterAuth({`,
-    `  appName: "Auth Core",`,
+    `  appName: "Ten Auth",`,
     `  emailAndPassword: { enabled: ${Boolean(config.emailAndPassword?.enabled)} },`,
   ];
 

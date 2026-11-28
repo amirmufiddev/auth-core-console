@@ -45,7 +45,9 @@ export interface DashboardMetrics {
   recentEvents: AuditLogRecord[];
 }
 
-function buildQuery(params: Record<string, string | number | undefined>): string {
+function buildQuery(
+  params: Record<string, string | number | undefined>,
+): string {
   const qs = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {
     if (v !== undefined && v !== "") {
@@ -204,7 +206,7 @@ export async function createUser(input: {
     twoFactorEnabled: input.twoFactorEnabled,
     passkeyCount: 0,
     banned: false,
-    organizationName: input.organizationName || "Auth Core HQ",
+    organizationName: input.organizationName || "Ten Auth HQ",
     lastLoginMethod: "email",
     lastActiveAt: new Date().toISOString(),
     createdAt: new Date().toISOString(),
@@ -654,9 +656,7 @@ export async function inviteOrganizationMember(input: {
 
 export async function updateOrganization(
   organizationId: string,
-  patch: Partial<
-    Pick<OrganizationRecord, "name" | "slug" | "ssoEnabled">
-  >,
+  patch: Partial<Pick<OrganizationRecord, "name" | "slug" | "ssoEnabled">>,
 ): Promise<OrganizationRecord> {
   assertFeatureEnabled("organization");
   if (isExternalBackendConfigured()) {

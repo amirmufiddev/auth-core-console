@@ -231,7 +231,7 @@ export function ApiKeysCard() {
           <div>
             <CardTitle className="text-base font-semibold">API Keys</CardTitle>
             <CardDescription>
-              Plugin API Key sedang dinonaktifkan di konfigurasi Auth Core.
+              Plugin API Key sedang dinonaktifkan di konfigurasi Ten Auth.
             </CardDescription>
           </div>
           <Badge color="warning" variant="soft">

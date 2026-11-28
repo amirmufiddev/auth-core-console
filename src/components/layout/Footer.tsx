@@ -21,7 +21,7 @@ export function Footer() {
           COPYRIGHT &copy; {new Date().getFullYear()} {siteConfig.name}. All
           rights reserved.
         </span>
-        <span>Auth Core Service Console · v{siteConfig.version}</span>
+        <span>Ten Auth Service Console · v{siteConfig.version}</span>
       </div>
     </footer>
   );

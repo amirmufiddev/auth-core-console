@@ -134,7 +134,7 @@ function AuthSplitShell() {
 
           {/* Subtle Brand Footer */}
           <p className="text-center text-[11px] text-muted-foreground">
-            Auth Core Service Console · Enterprise Identity UI
+            Ten Auth Service Console · Enterprise Identity UI
           </p>
         </div>
       </div>

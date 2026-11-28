@@ -24,10 +24,7 @@ export interface EmailOTPFormProps {
   onStepChange?: (step: "request" | "verify" | "verified") => void;
 }
 
-export function EmailOTPForm({
-  redirectTo,
-  onStepChange,
-}: EmailOTPFormProps) {
+export function EmailOTPForm({ redirectTo, onStepChange }: EmailOTPFormProps) {
   const { features, navigate } = useAuthUI();
   const signInWithOtp = useAuthStore((s) => s.signInWithOtp);
   const { setStage } = useAuthStage();
@@ -319,7 +316,7 @@ export function EmailOTPForm({
             <p className="max-w-xs text-sm text-muted-foreground">
               Identitas{" "}
               <span className="font-semibold text-foreground">{target}</span>{" "}
-              telah dikonfirmasi. Mengarahkan ke Auth Core Console...
+              telah dikonfirmasi. Mengarahkan ke Ten Auth Console...
             </p>
           </div>
 

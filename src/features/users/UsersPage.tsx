@@ -104,7 +104,7 @@ export function UsersPage({
   onUpdateSearch,
   listScope = "platform",
   pageTitle = "Users Management",
-  pageDescription = "Modul administrasi akun pengguna berbasis modul Admin Auth Core.",
+  pageDescription = "Modul administrasi akun pengguna berbasis modul Admin Ten Auth.",
 }: UsersPageProps) {
   const queryClient = useQueryClient();
   const isAdminEnabled = useAuthConfigStore((s) => s.isFeatureEnabled("admin"));
@@ -152,7 +152,7 @@ export function UsersPage({
       email: "",
       username: "",
       role: "user",
-      organizationName: "Auth Core HQ",
+      organizationName: "Ten Auth HQ",
       emailVerified: true,
       twoFactorEnabled: false,
     },
@@ -225,7 +225,7 @@ export function UsersPage({
       email: "",
       username: "",
       role: "user",
-      organizationName: "Auth Core HQ",
+      organizationName: "Ten Auth HQ",
       emailVerified: true,
       twoFactorEnabled: false,
     });
@@ -239,7 +239,7 @@ export function UsersPage({
       email: user.email,
       username: user.username ?? "",
       role: user.role,
-      organizationName: user.organizationName ?? "Auth Core HQ",
+      organizationName: user.organizationName ?? "Ten Auth HQ",
       emailVerified: user.emailVerified,
       twoFactorEnabled: user.twoFactorEnabled,
     });
@@ -253,7 +253,9 @@ export function UsersPage({
           <h1 className="text-2xl font-semibold tracking-tight text-default-900">
             {pageTitle}
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">{pageDescription}</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {pageDescription}
+          </p>
         </div>
         <FeatureDisabledCard featureId="admin" />
       </div>
@@ -542,7 +544,7 @@ export function UsersPage({
       <Card>
         <CardHeader className="mb-0 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <CardTitle className="text-base font-semibold">
-            Direktori Pengguna Auth Core
+            Direktori Pengguna Ten Auth
           </CardTitle>
           <div className="flex flex-wrap items-center gap-2">
             <Select
@@ -852,7 +854,7 @@ export function UsersPage({
           <DialogHeader>
             <DialogTitle>Bekukan Akun ({banTarget?.email})</DialogTitle>
             <DialogDescription>
-              User yang dibekukan akan otomatis ditolak oleh sistem Auth Core
+              User yang dibekukan akan otomatis ditolak oleh sistem Ten Auth
               plugin hingga masa berlaku berakhir.
             </DialogDescription>
           </DialogHeader>

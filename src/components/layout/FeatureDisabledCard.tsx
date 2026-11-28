@@ -62,7 +62,7 @@ export function FeatureDisabledCard({
             </AlertTitle>
             <AlertDescription>
               {description ??
-                `Plugin "${def?.name ?? featureId}" saat ini dimatikan pada konfigurasi Auth Core. Endpoint terkait (${def?.endpoints.join(", ")}) diblokir oleh guard service.`}
+                `Plugin "${def?.name ?? featureId}" saat ini dimatikan pada konfigurasi Ten Auth. Endpoint terkait (${def?.endpoints.join(", ")}) diblokir oleh guard service.`}
             </AlertDescription>
           </div>
         </Alert>

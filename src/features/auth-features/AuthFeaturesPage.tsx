@@ -186,8 +186,7 @@ export function AuthFeaturesPage({
     updateFeatureSettings(configuringFeature.id, cleanSettings, {
       secrets:
         Object.keys(secretsToSend).length > 0 ? secretsToSend : undefined,
-      clearSecretKeys:
-        clearSecretKeys.length > 0 ? clearSecretKeys : undefined,
+      clearSecretKeys: clearSecretKeys.length > 0 ? clearSecretKeys : undefined,
     });
     toast.success(`Parameter ${configuringFeature.name} diperbarui.`);
     setConfiguringFeature(null);
@@ -203,10 +202,10 @@ export function AuthFeaturesPage({
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-default-900">
-            Auth Core Feature & Plugin Manager
+            Ten Auth Feature & Plugin Manager
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Aktifkan, nonaktifkan, dan atur parameter setiap fitur Auth Core
+            Aktifkan, nonaktifkan, dan atur parameter setiap fitur Ten Auth
             untuk Auth Service Anda secara real-time.
           </p>
         </div>
@@ -435,7 +434,9 @@ export function AuthFeaturesPage({
 
                 {feature.settingsSchema.some((s) => s.type === "secret") ? (
                   <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                    <span className="text-muted-foreground">Platform Secrets:</span>
+                    <span className="text-muted-foreground">
+                      Platform Secrets:
+                    </span>
                     {feature.settingsSchema
                       .filter((s) => s.type === "secret")
                       .map((s) => {
@@ -449,7 +450,8 @@ export function AuthFeaturesPage({
                             variant="soft"
                             className="text-[10px]"
                           >
-                            {s.key}: {configured ? "Terkonfigurasi" : "Belum diatur"}
+                            {s.key}:{" "}
+                            {configured ? "Terkonfigurasi" : "Belum diatur"}
                           </Badge>
                         );
                       })}
@@ -576,7 +578,9 @@ export function AuthFeaturesPage({
                             </Badge>
                           ) : (
                             <Badge
-                              color={secretsConfigured ? "success" : "secondary"}
+                              color={
+                                secretsConfigured ? "success" : "secondary"
+                              }
                               variant="soft"
                               className="text-[10px]"
                             >
@@ -706,10 +710,10 @@ export function AuthFeaturesPage({
       <Dialog open={exportOpen} onOpenChange={setExportOpen}>
         <DialogContent size="lg">
           <DialogHeader>
-            <DialogTitle>Export Konfigurasi Auth Core</DialogTitle>
+            <DialogTitle>Export Konfigurasi Ten Auth</DialogTitle>
             <DialogDescription>
               Kode berikut digenerate otomatis hanya untuk {activeCount} fitur
-              yang sedang aktif di Auth Core.
+              yang sedang aktif di Ten Auth.
             </DialogDescription>
           </DialogHeader>
 

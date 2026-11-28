@@ -15124,14 +15124,14 @@
       "norm_label": "architecture.md"
     },
     {
-      "label": "Arsitektur Aplikasi \u2014 Auth Core",
+      "label": "Arsitektur Aplikasi \u2014 Ten Auth",
       "file_type": "document",
       "source_file": "docs/architecture.md",
       "source_location": "L1",
       "_origin": "ast",
       "id": "docs_architecture_arsitektur_aplikasi_auth_core",
       "community": 4,
-      "norm_label": "arsitektur aplikasi \u2014 auth core"
+      "norm_label": "arsitektur aplikasi \u2014 Ten Auth"
     },
     {
       "label": "1. Gambaran Umum Arsitektur",

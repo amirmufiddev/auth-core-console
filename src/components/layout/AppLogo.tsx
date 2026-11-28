@@ -31,7 +31,7 @@ export function AppLogo({
     <div className={cn("inline-flex items-center gap-2.5", className)}>
       <img
         src={src}
-        alt="Auth Core Logo"
+        alt="Ten Auth Logo"
         className={cn("shrink-0 object-contain", SIZE_MAP[size])}
       />
       {showText && (

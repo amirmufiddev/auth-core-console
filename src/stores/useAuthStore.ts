@@ -272,7 +272,7 @@ export const useAuthStore = create<AuthStoreState>((set, get) => {
         emailVerified: Boolean(rawUser.emailVerified),
         twoFactorEnabled: Boolean(rawUser.twoFactorEnabled),
         avatarUrl: rawUser.image ?? undefined,
-        organizationName: "Auth Core HQ",
+        organizationName: "Ten Auth HQ",
         linkedProviders: ["email"],
         passkeys: [],
         backupCodes: [],
@@ -336,9 +336,7 @@ export const useAuthStore = create<AuthStoreState>((set, get) => {
         }
 
         const dataObj = res.data as
-          | { twoFactorRedirect?: boolean }
-          | null
-          | undefined;
+          { twoFactorRedirect?: boolean } | null | undefined;
         if (dataObj?.twoFactorRedirect) {
           set({
             pending2FA: {
@@ -701,7 +699,7 @@ export const useAuthStore = create<AuthStoreState>((set, get) => {
         tenantId: null,
         emailVerified: false,
         twoFactorEnabled: false,
-        organizationName: "Auth Core HQ",
+        organizationName: "Ten Auth HQ",
         linkedProviders: ["email"],
         passkeys: [],
         backupCodes: [],
@@ -950,9 +948,7 @@ export const useAuthStore = create<AuthStoreState>((set, get) => {
           throw extractAuthError(res.error, "Gagal mengaktifkan 2FA.");
         }
         const twoFactorData = res.data as
-          | { totpURI?: string; backupCodes?: string[] }
-          | null
-          | undefined;
+          { totpURI?: string; backupCodes?: string[] } | null | undefined;
         const totpUri = twoFactorData?.totpURI ?? "";
         const secretMatch = totpUri.match(/secret=([^&]+)/);
         const secret = secretMatch?.[1] ?? "";
@@ -965,7 +961,7 @@ export const useAuthStore = create<AuthStoreState>((set, get) => {
         throw new Error("Masukkan kata sandi Anda untuk mengaktifkan 2FA.");
       }
       const secret = "JBSWY3DPEHPK3PXP";
-      const totpUri = `otpauth://totp/Auth Core:${encodeURIComponent(current.email)}?secret=${secret}&issuer=Auth Core`;
+      const totpUri = `otpauth://totp/Ten Auth:${encodeURIComponent(current.email)}?secret=${secret}&issuer=Ten Auth`;
       const backupCodes = generateBackupCodesList();
       const nextUser: AuthSessionUser = {
         ...current,
@@ -981,7 +977,7 @@ export const useAuthStore = create<AuthStoreState>((set, get) => {
         target: `user/${current.id}`,
         ipAddress: "127.0.0.1",
         userAgent: navigator.userAgent,
-        metadata: { issuer: "Auth Core" },
+        metadata: { issuer: "Ten Auth" },
       });
       commitUser(nextUser);
       return { totpUri, secret, backupCodes };

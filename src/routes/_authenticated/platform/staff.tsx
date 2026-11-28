@@ -32,7 +32,7 @@ function StaffRouteComponent() {
       onUpdateSearch={handleUpdateSearch}
       listScope="platform"
       pageTitle="Staf platform"
-      pageDescription="Akun operator Auth Core. Pengguna aplikasi pelanggan tidak muncul di daftar ini."
+      pageDescription="Akun operator Ten Auth. Pengguna aplikasi pelanggan tidak muncul di daftar ini."
     />
   );
 }

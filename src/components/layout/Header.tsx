@@ -1,5 +1,10 @@
 import { useState } from "react";
-import { Link, useMatches, useNavigate, useRouterState } from "@tanstack/react-router";
+import {
+  Link,
+  useMatches,
+  useNavigate,
+  useRouterState,
+} from "@tanstack/react-router";
 import {
   Menu,
   Moon,
@@ -58,7 +63,8 @@ function platformRolesFromMatches(
   const platformMatch = matches.find(
     (match) => match.routeId === "/_authenticated/platform",
   );
-  const context = platformMatch?.context as { roles?: ActorRoleGrant[] } | undefined;
+  const context = platformMatch?.context as
+    { roles?: ActorRoleGrant[] } | undefined;
   return context?.roles;
 }
 
@@ -96,8 +102,7 @@ export function Header() {
     (s) => s.toggleSidebarCollapsed,
   );
   const setMobileSidebarOpen = useLayoutStore((s) => s.setMobileSidebarOpen);
-  const isSidebarCollapsed =
-    sidebarCollapsed || sidebarType === "popover";
+  const isSidebarCollapsed = sidebarCollapsed || sidebarType === "popover";
 
   const isExternalApi = isExternalBackendConfigured();
   const homeCrumb = isPlatformShell ? "/platform" : "/dashboard";
@@ -140,10 +145,7 @@ export function Header() {
           </Button>
 
           {navStyle === "horizontal" && (
-            <Link
-              to={homeCrumb}
-              className="hidden items-center gap-2 lg:flex"
-            >
+            <Link to={homeCrumb} className="hidden items-center gap-2 lg:flex">
               <AppLogo showText size="sm" />
             </Link>
           )}
@@ -170,7 +172,7 @@ export function Header() {
           )}
 
           <Breadcrumbs size="sm">
-            <BreadcrumbItem href={homeCrumb}>Auth Core</BreadcrumbItem>
+            <BreadcrumbItem href={homeCrumb}>Ten Auth</BreadcrumbItem>
             <BreadcrumbItem isCurrent>{currentLabel}</BreadcrumbItem>
           </Breadcrumbs>
         </div>
@@ -216,7 +218,7 @@ export function Header() {
             className="hidden items-center gap-1.5 xl:inline-flex"
           >
             <Radio className="h-3 w-3" />
-            {isExternalApi ? "Live Auth Core API" : "Local Hybrid Mode"}
+            {isExternalApi ? "Live Ten Auth API" : "Local Hybrid Mode"}
           </Badge>
 
           <SignedIn>
