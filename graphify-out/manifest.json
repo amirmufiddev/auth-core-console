@@ -30,8 +30,8 @@
     "semantic_hash": ""
   },
   "src/api/feature-tier-service.ts": {
-    "mtime": 1795805363.9282131,
-    "ast_hash": "e5c3d1d9392d1fd11a47921e039ae220",
+    "mtime": 1795976111.7302334,
+    "ast_hash": "d06d1b1ec31d9770d6e7159a7c22fc32",
     "semantic_hash": ""
   },
   "src/api/mock-db.ts": {
@@ -40,8 +40,8 @@
     "semantic_hash": ""
   },
   "src/api/tenant-service.ts": {
-    "mtime": 1795911897.8035789,
-    "ast_hash": "fcd45ee772242afc8168b8ccd6923a70",
+    "mtime": 1795976421.4943478,
+    "ast_hash": "69b88fb03ffbef453227fe453fd687a4",
     "semantic_hash": ""
   },
   "src/components/auth/AnimatedAuthBackground.tsx": {
@@ -525,8 +525,8 @@
     "semantic_hash": ""
   },
   "src/features/admin-billing/AdminBillingPage.tsx": {
-    "mtime": 1795911942.5358875,
-    "ast_hash": "4d55cbfa08dce622f607e8cbfa25cb90",
+    "mtime": 1795976117.042201,
+    "ast_hash": "430c019a5c70012d91957f8e01b0cc2f",
     "semantic_hash": ""
   },
   "src/features/admin-billing/schema.ts": {
@@ -535,8 +535,8 @@
     "semantic_hash": ""
   },
   "src/features/admin-tenants/AdminTenantsPage.tsx": {
-    "mtime": 1795911942.5378876,
-    "ast_hash": "cba22905e05c12996d832cb5cec8eb84",
+    "mtime": 1795976116.584204,
+    "ast_hash": "8d16be8fae425309eed3965bb27116c3",
     "semantic_hash": ""
   },
   "src/features/admin-tenants/schema.ts": {
@@ -545,8 +545,8 @@
     "semantic_hash": ""
   },
   "src/features/admin-tiers/AdminFeatureTierMatrixPage.tsx": {
-    "mtime": 1795911897.819579,
-    "ast_hash": "159980d1143af985ba0ddbd83f3061cd",
+    "mtime": 1795976326.1459281,
+    "ast_hash": "6e12455b6ff890fb78d860df7f0dc6da",
     "semantic_hash": ""
   },
   "src/features/api-keys/ApiKeysPage.tsx": {
@@ -1090,8 +1090,8 @@
     "semantic_hash": ""
   },
   "src/features/portal/PortalTenantOAuthClientsTab.tsx": {
-    "mtime": 1795911897.828579,
-    "ast_hash": "6c21f642f932925dac127c0d88bed40d",
+    "mtime": 1795976418.9223635,
+    "ast_hash": "926a81ed7b657cfd5c06c836fc4c701e",
     "semantic_hash": ""
   },
   "src/features/portal/PortalTenantSettingsTab.tsx": {
@@ -1100,8 +1100,8 @@
     "semantic_hash": ""
   },
   "src/features/portal/PortalTenantSupportActions.tsx": {
-    "mtime": 1795911942.5528877,
-    "ast_hash": "4668c04008ab9430c347ccb3844abc87",
+    "mtime": 1795976117.1032007,
+    "ast_hash": "1ebd4e7033f1a0e25f215c1a975c2ebe",
     "semantic_hash": ""
   },
   "src/lib/tenant-shell.ts": {
@@ -1682,6 +1682,51 @@
   "src/routes/_authenticated/tenants/$tenantId/role-templates.tsx": {
     "mtime": 1795973643.6751246,
     "ast_hash": "dbba96e79eb422ce83eefa2362afb57e",
+    "semantic_hash": ""
+  },
+  "src/api/tier-catalog-local.test.ts": {
+    "mtime": 1795976208.9716415,
+    "ast_hash": "54468d685565c480467087642b09457e",
+    "semantic_hash": ""
+  },
+  "src/api/tier-catalog-local.ts": {
+    "mtime": 1795976212.9676173,
+    "ast_hash": "62446af1018d54ebb79fd7f7209d478d",
+    "semantic_hash": ""
+  },
+  "src/features/admin-tiers/TierCatalogPanel.tsx": {
+    "mtime": 1795976314.3873856,
+    "ast_hash": "0024e875db7147f3693512e4fe054a46",
+    "semantic_hash": ""
+  },
+  "src/features/admin-tiers/TierFormDialog.tsx": {
+    "mtime": 1795976316.9309843,
+    "ast_hash": "2c49b9e53b6ec3cfb07895c6dc00ee16",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/tier-crud-task-5-brief.md": {
+    "mtime": 1795976041.0706637,
+    "ast_hash": "caf6429b02d102f2e535ceae9e84e4ea",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/tier-crud-task-5-report.md": {
+    "mtime": 1795976215.4096024,
+    "ast_hash": "7e4b41b8842d91ee35af84bef42450d0",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/tier-crud-task-6-brief.md": {
+    "mtime": 1795976266.6872902,
+    "ast_hash": "77eff8d55f4fe7327401d99c5fc8479c",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/tier-crud-task-6-report.md": {
+    "mtime": 1795976336.0818677,
+    "ast_hash": "b982a81ec0be45d8d8d873307417daec",
+    "semantic_hash": ""
+  },
+  ".superpowers/sdd/tier-crud-task-7-brief.md": {
+    "mtime": 1795976385.805565,
+    "ast_hash": "95e02345855bf72077f2fd44f9f8c15c",
     "semantic_hash": ""
   }
 }

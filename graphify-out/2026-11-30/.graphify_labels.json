@@ -78,6 +78,9 @@
   "76": "UserAvatar.tsx",
   "77": "useAuthConfigStore",
   "78": "utils.ts",
-  "79": "utils.ts",
+  "79": "breadcrumbs.tsx",
+  "80": "auth-form-feedback.tsx",
+  "81": "auth-ui-provider.tsx",
+  "82": "module-rail.ts",
   "95": "console-session.ts"
 }
