@@ -5,6 +5,7 @@ import {
   Copy,
   Fingerprint,
   KeyRound,
+  Link,
   Link2,
   Plus,
   RefreshCw,
@@ -579,7 +580,7 @@ export function ProvidersCard() {
                 {linkingEnabled && (
                   <Button
                     size="sm"
-                    variant={isLinked ? "outline" : "soft"}
+                    variant={isLinked ? "outline" : ""}
                     color={isLinked ? "destructive" : "primary"}
                     onClick={async () => {
                       try {
@@ -605,7 +606,10 @@ export function ProvidersCard() {
                         Unlink
                       </>
                     ) : (
-                      "Connect"
+                      <>
+                        <Link className="mr-1.5 h-3.5 w-3.5" />
+                        Hubungkan
+                      </>
                     )}
                   </Button>
                 )}
