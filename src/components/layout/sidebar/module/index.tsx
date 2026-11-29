@@ -5,11 +5,12 @@ import { AppLogo } from "@/components/layout/AppLogo";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { cn, isLocationMatch } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { useLayoutStore } from "@/stores/useLayoutStore";
 import type { SidebarMenuItem } from "../types";
 import { ModuleMenuItem } from "./MenuItem";
 import { MenuOverlayPortal } from "./MenuOverlayPortal";
+import { consumeModuleRailSync } from "./module-rail";
 import { ModuleNestedMenus } from "./NestedMenus";
 import { SingleIconMenu } from "./SingleIconMenu";
 
@@ -35,41 +36,23 @@ export function ModuleSidebar({
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [nestedIndex, setNestedIndex] = useState<number | null>(null);
   const [menuOverlay, setMenuOverlay] = useState(false);
+  const [syncedKey, setSyncedKey] = useState<string | null>(null);
 
   useEffect(() => {
-    let foundIndex: number | null = null;
-    let foundNested: number | null = null;
+    const next = consumeModuleRailSync(syncedKey, railItems, pathname);
+    if (!next.apply) return;
 
-    railItems.forEach((item, i) => {
-      if (item.href && isLocationMatch(item.href, pathname)) {
-        foundIndex = i;
-      }
-      item.child?.forEach((child, j) => {
-        if (child.href && isLocationMatch(child.href, pathname)) {
-          foundIndex = i;
-          foundNested = j;
-        }
-        child.child?.forEach((grandChild) => {
-          if (grandChild.href && isLocationMatch(grandChild.href, pathname)) {
-            foundIndex = i;
-            foundNested = j;
-          }
-        });
-      });
-    });
-
-    setActiveIndex(foundIndex);
-    setNestedIndex(foundNested);
-
-    const activeItem = foundIndex !== null ? railItems[foundIndex] : undefined;
-    if (activeItem?.child?.length) {
+    setSyncedKey(next.key);
+    setActiveIndex(next.selection.index);
+    setNestedIndex(next.selection.nestedIndex);
+    if (next.selection.openPanel) {
       setSubmenu(false);
       setCollapsed(false);
     } else {
       setSubmenu(true);
       setCollapsed(true);
     }
-  }, [pathname, railItems, setCollapsed, setSubmenu]);
+  }, [pathname, railItems, setCollapsed, setSubmenu, syncedKey]);
 
   const handleSelectRail = (index: number) => {
     setActiveIndex(index);
