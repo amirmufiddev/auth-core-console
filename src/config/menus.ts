@@ -2,9 +2,11 @@ import {
   Activity,
   AppWindow,
   Building2,
+  CheckSquare,
   CreditCard,
   Globe,
   KeyRound,
+  Layers,
   LayoutDashboard,
   type LucideIcon,
   ScrollText,
@@ -140,9 +142,25 @@ export function tenantNav(tenantId: string): MenuItemProps[] {
       icon: Building2,
     },
     {
-      title: "Role organisasi",
-      href: `/tenants/${tenantId}/roles`,
+      title: "Role & Permission",
       icon: ShieldCheck,
+      child: [
+        {
+          title: "Template",
+          href: `/tenants/${tenantId}/role-templates`,
+          icon: Layers,
+        },
+        {
+          title: "Role organisasi",
+          href: `/tenants/${tenantId}/roles`,
+          icon: CheckSquare,
+        },
+        {
+          title: "Katalog",
+          href: `/tenants/${tenantId}/permission-catalog`,
+          icon: KeyRound,
+        },
+      ],
     },
     {
       title: "Billing",

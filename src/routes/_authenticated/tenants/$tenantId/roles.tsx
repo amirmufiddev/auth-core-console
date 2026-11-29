@@ -6,7 +6,11 @@ function TenantRolesRouteComponent() {
   const { tenant, mode } = TenantRoute.useRouteContext();
   if (!tenant) return null;
   return (
-    <OrganizationRbacPage tenantId={tenant.id} readOnly={mode !== "owner"} />
+    <OrganizationRbacPage
+      tenantId={tenant.id}
+      readOnly={mode !== "owner"}
+      section="roles"
+    />
   );
 }
 

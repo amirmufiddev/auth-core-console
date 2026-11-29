@@ -35,6 +35,7 @@ type TenantSubRoute =
   | "/tenants/$tenantId/oauth-clients"
   | "/tenants/$tenantId/features"
   | "/tenants/$tenantId/roles"
+  | "/tenants/$tenantId/role-templates"
   | "/tenants/$tenantId/api-keys"
   | "/tenants/$tenantId/billing";
 
@@ -56,6 +57,8 @@ function resolveChecklistRoute(
       return "/tenants/$tenantId/features";
     case "/roles":
       return "/tenants/$tenantId/roles";
+    case "/role-templates":
+      return "/tenants/$tenantId/role-templates";
     case "/api-keys":
       return "/tenants/$tenantId/api-keys";
     case "/billing":

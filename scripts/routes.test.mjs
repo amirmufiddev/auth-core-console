@@ -103,6 +103,8 @@ test("tenantNav memasang sepuluh menu di bawah id tenant", () => {
     "/users",
     "/organizations",
     "/roles",
+    "/role-templates",
+    "/permission-catalog",
     "/billing",
     "/account",
   ]) {
@@ -278,6 +280,8 @@ const tenantChildRoutes = [
   "src/routes/_authenticated/tenants/$tenantId/users.tsx",
   "src/routes/_authenticated/tenants/$tenantId/organizations.tsx",
   "src/routes/_authenticated/tenants/$tenantId/roles.tsx",
+  "src/routes/_authenticated/tenants/$tenantId/role-templates.tsx",
+  "src/routes/_authenticated/tenants/$tenantId/permission-catalog.tsx",
   "src/routes/_authenticated/tenants/$tenantId/billing.tsx",
   "src/routes/_authenticated/tenants/$tenantId/account.tsx",
 ];

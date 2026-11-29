@@ -2,7 +2,6 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Check,
-  CheckSquare,
   Copy,
   KeyRound,
   Layers,
@@ -82,8 +81,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-
 function errorMessage(err: unknown, fallback: string): string {
   return err instanceof Error ? err.message : fallback;
 }
@@ -102,25 +99,50 @@ function totalActions(resources: CatalogResource[]): number {
   );
 }
 
+export type OrganizationRbacSection = "templates" | "roles" | "catalog";
+
+const SECTION_META: Record<
+  OrganizationRbacSection,
+  { title: string; description: string; action: string }
+> = {
+  templates: {
+    title: "Template Role",
+    description: "Template izin yang bisa diterapkan ke role organisasi.",
+    action: "Buat Template",
+  },
+  roles: {
+    title: "Role Organisasi",
+    description: "Role yang berlaku di organisasi aplikasi ini.",
+    action: "Buat Role Organisasi",
+  },
+  catalog: {
+    title: "Katalog Permission",
+    description: "Resource dan action yang tersedia untuk organisasi.",
+    action: "Tambah Permission",
+  },
+};
+
 export function OrganizationRbacPage({
   tenantId,
   readOnly,
+  section,
 }: {
   tenantId: string;
   readOnly: boolean;
+  section: OrganizationRbacSection;
 }) {
-  const [tab, setTab] = useState("templates");
   const [createOpen, setCreateOpen] = useState(false);
+  const meta = SECTION_META[section];
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-default-900">
-            Role & Permission Organisasi
+            {meta.title}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Katalog, template, dan role yang berlaku di organisasi aplikasi ini.
+            {meta.description}
             {readOnly
               ? " Mode dukungan hanya membaca. Perubahan dilakukan pemilik aplikasi."
               : null}
@@ -129,56 +151,35 @@ export function OrganizationRbacPage({
         {readOnly ? null : (
           <Button color="primary" onClick={() => setCreateOpen(true)}>
             <Plus className="mr-2 h-4 w-4" />
-            {tab === "catalog"
-              ? "Tambah Permission"
-              : tab === "roles"
-                ? "Buat Role Organisasi"
-                : "Buat Template"}
+            {meta.action}
           </Button>
         )}
       </div>
 
-      <Tabs value={tab} onValueChange={setTab}>
-        <TabsList>
-          <TabsTrigger value="templates">
-            <ShieldCheck className="mr-1.5 h-3.5 w-3.5" />
-            Template
-          </TabsTrigger>
-          <TabsTrigger value="roles">
-            <CheckSquare className="mr-1.5 h-3.5 w-3.5" />
-            Role organisasi
-          </TabsTrigger>
-          <TabsTrigger value="catalog">
-            <KeyRound className="mr-1.5 h-3.5 w-3.5" />
-            Katalog
-          </TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="templates" className="pt-5">
-          <TemplateWorkspace
-            tenantId={tenantId}
-            readOnly={readOnly}
-            createOpen={tab === "templates" && createOpen}
-            onCreateOpenChange={setCreateOpen}
-          />
-        </TabsContent>
-        <TabsContent value="roles" className="pt-5">
-          <OrganizationRoleWorkspace
-            tenantId={tenantId}
-            readOnly={readOnly}
-            createOpen={tab === "roles" && createOpen}
-            onCreateOpenChange={setCreateOpen}
-          />
-        </TabsContent>
-        <TabsContent value="catalog" className="pt-5">
-          <CatalogWorkspace
-            tenantId={tenantId}
-            readOnly={readOnly}
-            createOpen={tab === "catalog" && createOpen}
-            onCreateOpenChange={setCreateOpen}
-          />
-        </TabsContent>
-      </Tabs>
+      {section === "templates" ? (
+        <TemplateWorkspace
+          tenantId={tenantId}
+          readOnly={readOnly}
+          createOpen={createOpen}
+          onCreateOpenChange={setCreateOpen}
+        />
+      ) : null}
+      {section === "roles" ? (
+        <OrganizationRoleWorkspace
+          tenantId={tenantId}
+          readOnly={readOnly}
+          createOpen={createOpen}
+          onCreateOpenChange={setCreateOpen}
+        />
+      ) : null}
+      {section === "catalog" ? (
+        <CatalogWorkspace
+          tenantId={tenantId}
+          readOnly={readOnly}
+          createOpen={createOpen}
+          onCreateOpenChange={setCreateOpen}
+        />
+      ) : null}
     </div>
   );
 }

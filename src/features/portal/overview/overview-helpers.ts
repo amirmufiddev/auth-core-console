@@ -108,7 +108,7 @@ export function computeSetupChecklist(
       description:
         "Siapkan template role RBAC untuk mengelola hak akses organisasi.",
       status: data.rbac.roleTemplateCount > 0 ? "complete" : "incomplete",
-      href: `${basePath}/roles`,
+      href: `${basePath}/role-templates`,
     },
     apiKeyItem,
   ];

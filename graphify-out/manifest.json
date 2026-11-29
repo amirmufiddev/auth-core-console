@@ -15,8 +15,8 @@
     "semantic_hash": ""
   },
   "scripts/routes.test.mjs": {
-    "mtime": 1795931204.609505,
-    "ast_hash": "0074980acce895e643838b059ce2d531",
+    "mtime": 1795973604.8621714,
+    "ast_hash": "2afec898f9bae00de96a8671a75c0794",
     "semantic_hash": ""
   },
   "src/api/auth-service.ts": {
@@ -515,8 +515,8 @@
     "semantic_hash": ""
   },
   "src/config/menus.ts": {
-    "mtime": 1795971236.6432242,
-    "ast_hash": "064e179f38f107e2fa79ff107b20561c",
+    "mtime": 1795973641.5081272,
+    "ast_hash": "9359dae95f26f314f05dc74af7f430ac",
     "semantic_hash": ""
   },
   "src/config/site.ts": {
@@ -715,8 +715,8 @@
     "semantic_hash": ""
   },
   "src/routeTree.gen.ts": {
-    "mtime": 1795923388.433108,
-    "ast_hash": "e71ea1d9dcb88bbace8427001ee0af7a",
+    "mtime": 1795973645.1609294,
+    "ast_hash": "ad970fcce421eeaffcdf4ec92c1361f4",
     "semantic_hash": ""
   },
   "src/routes/__root.tsx": {
@@ -1250,8 +1250,8 @@
     "semantic_hash": ""
   },
   "src/features/organization-rbac/OrganizationRbacPage.tsx": {
-    "mtime": 1795915459.320866,
-    "ast_hash": "711fd1469c8132cce368986a9c073463",
+    "mtime": 1795973638.1311314,
+    "ast_hash": "2095337ce7079d4c1f2cec73b5ab6201",
     "semantic_hash": ""
   },
   "src/features/portal/TenantHome.tsx": {
@@ -1265,8 +1265,8 @@
     "semantic_hash": ""
   },
   "src/routes/_authenticated/tenants/$tenantId/roles.tsx": {
-    "mtime": 1795729623.751303,
-    "ast_hash": "59407d0ded8d9b1fcbf50de729bc0900",
+    "mtime": 1795973642.1241267,
+    "ast_hash": "fa6d8436fcc1e1ed4faebee9dde2f7c6",
     "semantic_hash": ""
   },
   "src/features/portal/billing/PricingPlansMatrix.tsx": {
@@ -1320,8 +1320,8 @@
     "semantic_hash": ""
   },
   "src/features/portal/overview/TenantSetupChecklist.tsx": {
-    "mtime": 1795912080.3728387,
-    "ast_hash": "307e295cc75cfdfaca736967198b955c",
+    "mtime": 1795973646.9381208,
+    "ast_hash": "a2a09527833ca9e929521aa54572fc88",
     "semantic_hash": ""
   },
   "src/features/portal/overview/overview-helpers.test.ts": {
@@ -1330,8 +1330,8 @@
     "semantic_hash": ""
   },
   "src/features/portal/overview/overview-helpers.ts": {
-    "mtime": 1795911942.5588877,
-    "ast_hash": "b577f05225259578c244ad6f00f531c7",
+    "mtime": 1795973645.653172,
+    "ast_hash": "34ff681e4b06f40d59f6ce8fcf6d725e",
     "semantic_hash": ""
   },
   "src/lib/tenant-oauth-search-schema.test.ts": {
@@ -1672,6 +1672,16 @@
   "src/components/layout/sidebar/module/module-rail.ts": {
     "mtime": 1795971916.9882464,
     "ast_hash": "d07dca31df8fe04bb52c17955f871721",
+    "semantic_hash": ""
+  },
+  "src/routes/_authenticated/tenants/$tenantId/permission-catalog.tsx": {
+    "mtime": 1795973645.1065204,
+    "ast_hash": "880290c05038650e3ff7ace19239b47a",
+    "semantic_hash": ""
+  },
+  "src/routes/_authenticated/tenants/$tenantId/role-templates.tsx": {
+    "mtime": 1795973643.6751246,
+    "ast_hash": "dbba96e79eb422ce83eefa2362afb57e",
     "semantic_hash": ""
   }
 }

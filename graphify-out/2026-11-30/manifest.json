@@ -515,8 +515,8 @@
     "semantic_hash": ""
   },
   "src/config/menus.ts": {
-    "mtime": 1795911897.815579,
-    "ast_hash": "f12e0aef20930460c72477d12730c728",
+    "mtime": 1795971236.6432242,
+    "ast_hash": "064e179f38f107e2fa79ff107b20561c",
     "semantic_hash": ""
   },
   "src/config/site.ts": {
@@ -1605,8 +1605,8 @@
     "semantic_hash": ""
   },
   "src/components/layout/sidebar/module/index.tsx": {
-    "mtime": 1795931042.8043773,
-    "ast_hash": "225ac0b0b1852938e6d1403f7d3ae014",
+    "mtime": 1795971924.3581035,
+    "ast_hash": "2de8e0cc8541556d4add863c32d4756c",
     "semantic_hash": ""
   },
   "src/components/layout/sidebar/popover/CollapsedHoverMenu.tsx": {
@@ -1662,6 +1662,16 @@
   "src/stores/useLayoutStore.test.ts": {
     "mtime": 1795930905.6104214,
     "ast_hash": "d56534a7201f50b34c238f5f561e0e74",
+    "semantic_hash": ""
+  },
+  "src/components/layout/sidebar/module/module-rail.test.ts": {
+    "mtime": 1795971901.8354223,
+    "ast_hash": "73b73ddb7e9a326396c921832e234b16",
+    "semantic_hash": ""
+  },
+  "src/components/layout/sidebar/module/module-rail.ts": {
+    "mtime": 1795971916.9882464,
+    "ast_hash": "d07dca31df8fe04bb52c17955f871721",
     "semantic_hash": ""
   }
 }

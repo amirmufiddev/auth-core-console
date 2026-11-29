@@ -63,6 +63,8 @@ import { Route as AuthenticatedTenantsTenantIdBillingRouteImport } from './route
 import { Route as AuthenticatedTenantsTenantIdFeaturesRouteImport } from './routes/_authenticated/tenants/$tenantId/features'
 import { Route as AuthenticatedTenantsTenantIdOauthClientsRouteImport } from './routes/_authenticated/tenants/$tenantId/oauth-clients'
 import { Route as AuthenticatedTenantsTenantIdOrganizationsRouteImport } from './routes/_authenticated/tenants/$tenantId/organizations'
+import { Route as AuthenticatedTenantsTenantIdPermissionCatalogRouteImport } from './routes/_authenticated/tenants/$tenantId/permission-catalog'
+import { Route as AuthenticatedTenantsTenantIdRoleTemplatesRouteImport } from './routes/_authenticated/tenants/$tenantId/role-templates'
 import { Route as AuthenticatedTenantsTenantIdRolesRouteImport } from './routes/_authenticated/tenants/$tenantId/roles'
 import { Route as AuthenticatedTenantsTenantIdSettingsRouteImport } from './routes/_authenticated/tenants/$tenantId/settings'
 import { Route as AuthenticatedTenantsTenantIdUsersRouteImport } from './routes/_authenticated/tenants/$tenantId/users'
@@ -367,6 +369,18 @@ const AuthenticatedTenantsTenantIdOrganizationsRoute =
     path: '/organizations',
     getParentRoute: () => AuthenticatedTenantsTenantIdRouteRoute,
   } as any)
+const AuthenticatedTenantsTenantIdPermissionCatalogRoute =
+  AuthenticatedTenantsTenantIdPermissionCatalogRouteImport.update({
+    id: '/permission-catalog',
+    path: '/permission-catalog',
+    getParentRoute: () => AuthenticatedTenantsTenantIdRouteRoute,
+  } as any)
+const AuthenticatedTenantsTenantIdRoleTemplatesRoute =
+  AuthenticatedTenantsTenantIdRoleTemplatesRouteImport.update({
+    id: '/role-templates',
+    path: '/role-templates',
+    getParentRoute: () => AuthenticatedTenantsTenantIdRouteRoute,
+  } as any)
 const AuthenticatedTenantsTenantIdRolesRoute =
   AuthenticatedTenantsTenantIdRolesRouteImport.update({
     id: '/roles',
@@ -449,6 +463,8 @@ export interface FileRoutesByFullPath {
   '/tenants/$tenantId/features': typeof AuthenticatedTenantsTenantIdFeaturesRoute
   '/tenants/$tenantId/oauth-clients': typeof AuthenticatedTenantsTenantIdOauthClientsRoute
   '/tenants/$tenantId/organizations': typeof AuthenticatedTenantsTenantIdOrganizationsRoute
+  '/tenants/$tenantId/permission-catalog': typeof AuthenticatedTenantsTenantIdPermissionCatalogRoute
+  '/tenants/$tenantId/role-templates': typeof AuthenticatedTenantsTenantIdRoleTemplatesRoute
   '/tenants/$tenantId/roles': typeof AuthenticatedTenantsTenantIdRolesRoute
   '/tenants/$tenantId/settings': typeof AuthenticatedTenantsTenantIdSettingsRoute
   '/tenants/$tenantId/users': typeof AuthenticatedTenantsTenantIdUsersRoute
@@ -504,6 +520,8 @@ export interface FileRoutesByTo {
   '/tenants/$tenantId/features': typeof AuthenticatedTenantsTenantIdFeaturesRoute
   '/tenants/$tenantId/oauth-clients': typeof AuthenticatedTenantsTenantIdOauthClientsRoute
   '/tenants/$tenantId/organizations': typeof AuthenticatedTenantsTenantIdOrganizationsRoute
+  '/tenants/$tenantId/permission-catalog': typeof AuthenticatedTenantsTenantIdPermissionCatalogRoute
+  '/tenants/$tenantId/role-templates': typeof AuthenticatedTenantsTenantIdRoleTemplatesRoute
   '/tenants/$tenantId/roles': typeof AuthenticatedTenantsTenantIdRolesRoute
   '/tenants/$tenantId/settings': typeof AuthenticatedTenantsTenantIdSettingsRoute
   '/tenants/$tenantId/users': typeof AuthenticatedTenantsTenantIdUsersRoute
@@ -566,6 +584,8 @@ export interface FileRoutesById {
   '/_authenticated/tenants/$tenantId/features': typeof AuthenticatedTenantsTenantIdFeaturesRoute
   '/_authenticated/tenants/$tenantId/oauth-clients': typeof AuthenticatedTenantsTenantIdOauthClientsRoute
   '/_authenticated/tenants/$tenantId/organizations': typeof AuthenticatedTenantsTenantIdOrganizationsRoute
+  '/_authenticated/tenants/$tenantId/permission-catalog': typeof AuthenticatedTenantsTenantIdPermissionCatalogRoute
+  '/_authenticated/tenants/$tenantId/role-templates': typeof AuthenticatedTenantsTenantIdRoleTemplatesRoute
   '/_authenticated/tenants/$tenantId/roles': typeof AuthenticatedTenantsTenantIdRolesRoute
   '/_authenticated/tenants/$tenantId/settings': typeof AuthenticatedTenantsTenantIdSettingsRoute
   '/_authenticated/tenants/$tenantId/users': typeof AuthenticatedTenantsTenantIdUsersRoute
@@ -627,6 +647,8 @@ export interface FileRouteTypes {
     | '/tenants/$tenantId/features'
     | '/tenants/$tenantId/oauth-clients'
     | '/tenants/$tenantId/organizations'
+    | '/tenants/$tenantId/permission-catalog'
+    | '/tenants/$tenantId/role-templates'
     | '/tenants/$tenantId/roles'
     | '/tenants/$tenantId/settings'
     | '/tenants/$tenantId/users'
@@ -682,6 +704,8 @@ export interface FileRouteTypes {
     | '/tenants/$tenantId/features'
     | '/tenants/$tenantId/oauth-clients'
     | '/tenants/$tenantId/organizations'
+    | '/tenants/$tenantId/permission-catalog'
+    | '/tenants/$tenantId/role-templates'
     | '/tenants/$tenantId/roles'
     | '/tenants/$tenantId/settings'
     | '/tenants/$tenantId/users'
@@ -743,6 +767,8 @@ export interface FileRouteTypes {
     | '/_authenticated/tenants/$tenantId/features'
     | '/_authenticated/tenants/$tenantId/oauth-clients'
     | '/_authenticated/tenants/$tenantId/organizations'
+    | '/_authenticated/tenants/$tenantId/permission-catalog'
+    | '/_authenticated/tenants/$tenantId/role-templates'
     | '/_authenticated/tenants/$tenantId/roles'
     | '/_authenticated/tenants/$tenantId/settings'
     | '/_authenticated/tenants/$tenantId/users'
@@ -1146,6 +1172,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTenantsTenantIdOrganizationsRouteImport
       parentRoute: typeof AuthenticatedTenantsTenantIdRouteRoute
     }
+    '/_authenticated/tenants/$tenantId/permission-catalog': {
+      id: '/_authenticated/tenants/$tenantId/permission-catalog'
+      path: '/permission-catalog'
+      fullPath: '/tenants/$tenantId/permission-catalog'
+      preLoaderRoute: typeof AuthenticatedTenantsTenantIdPermissionCatalogRouteImport
+      parentRoute: typeof AuthenticatedTenantsTenantIdRouteRoute
+    }
+    '/_authenticated/tenants/$tenantId/role-templates': {
+      id: '/_authenticated/tenants/$tenantId/role-templates'
+      path: '/role-templates'
+      fullPath: '/tenants/$tenantId/role-templates'
+      preLoaderRoute: typeof AuthenticatedTenantsTenantIdRoleTemplatesRouteImport
+      parentRoute: typeof AuthenticatedTenantsTenantIdRouteRoute
+    }
     '/_authenticated/tenants/$tenantId/roles': {
       id: '/_authenticated/tenants/$tenantId/roles'
       path: '/roles'
@@ -1267,6 +1307,8 @@ interface AuthenticatedTenantsTenantIdRouteRouteChildren {
   AuthenticatedTenantsTenantIdFeaturesRoute: typeof AuthenticatedTenantsTenantIdFeaturesRoute
   AuthenticatedTenantsTenantIdOauthClientsRoute: typeof AuthenticatedTenantsTenantIdOauthClientsRoute
   AuthenticatedTenantsTenantIdOrganizationsRoute: typeof AuthenticatedTenantsTenantIdOrganizationsRoute
+  AuthenticatedTenantsTenantIdPermissionCatalogRoute: typeof AuthenticatedTenantsTenantIdPermissionCatalogRoute
+  AuthenticatedTenantsTenantIdRoleTemplatesRoute: typeof AuthenticatedTenantsTenantIdRoleTemplatesRoute
   AuthenticatedTenantsTenantIdRolesRoute: typeof AuthenticatedTenantsTenantIdRolesRoute
   AuthenticatedTenantsTenantIdSettingsRoute: typeof AuthenticatedTenantsTenantIdSettingsRoute
   AuthenticatedTenantsTenantIdUsersRoute: typeof AuthenticatedTenantsTenantIdUsersRoute
@@ -1287,6 +1329,10 @@ const AuthenticatedTenantsTenantIdRouteRouteChildren: AuthenticatedTenantsTenant
       AuthenticatedTenantsTenantIdOauthClientsRoute,
     AuthenticatedTenantsTenantIdOrganizationsRoute:
       AuthenticatedTenantsTenantIdOrganizationsRoute,
+    AuthenticatedTenantsTenantIdPermissionCatalogRoute:
+      AuthenticatedTenantsTenantIdPermissionCatalogRoute,
+    AuthenticatedTenantsTenantIdRoleTemplatesRoute:
+      AuthenticatedTenantsTenantIdRoleTemplatesRoute,
     AuthenticatedTenantsTenantIdRolesRoute:
       AuthenticatedTenantsTenantIdRolesRoute,
     AuthenticatedTenantsTenantIdSettingsRoute:
