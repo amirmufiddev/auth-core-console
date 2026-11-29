@@ -271,9 +271,6 @@ export function listTenantTierOptions(): TenantTierOption[] {
   }));
 }
 
-export const FREE_TIER_ID = "tier_free";
-export const FREE_TIER_MAX_OAUTH_CLIENTS = 1;
-
 export const RESERVED_TENANT_SLUGS = new Set([
   "admin",
   "api",

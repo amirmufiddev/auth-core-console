@@ -6,16 +6,16 @@ import { Check, CheckCircle2, Copy, Download, Plus, Trash2 } from "lucide-react"
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import {
-  FREE_TIER_ID,
-  FREE_TIER_MAX_OAUTH_CLIENTS,
   type PortalOAuthClientRecord,
   createTenantOAuthClient,
   deleteTenantOAuthClient,
   getMyTenant,
+  getTenantOverview,
   getTierLabel,
   type TenantRecord,
   listTenantOAuthClients,
 } from "@/api/tenant-service";
+import type { TenantShellMode } from "@/lib/console-shell";
 import {
   type CreatePortalOAuthClientValues,
   createPortalOAuthClientSchema,
@@ -66,9 +66,11 @@ import { Textarea } from "@/components/ui/textarea";
 export function PortalTenantOAuthClientsTab({
   tenantId,
   tenant: tenantProp,
+  mode = "owner",
 }: {
   tenantId: string;
   tenant?: TenantRecord;
+  mode?: TenantShellMode;
 }) {
   const queryClient = useQueryClient();
 
@@ -145,6 +147,13 @@ export function PortalTenantOAuthClientsTab({
       }),
   });
 
+  const overviewQuery = useQuery({
+    queryKey: ["portal-tenant-overview", tenantId, mode],
+    queryFn: () => getTenantOverview(tenantId, mode),
+  });
+  const maxOAuthClients = overviewQuery.data?.quotas.maxOAuthClients ?? null;
+  const quotaApplies = typeof maxOAuthClients === "number";
+
   const oauthQuotaQuery = useQuery({
     queryKey: ["portal-tenant-oauth-quota", tenantId],
     queryFn: () =>
@@ -152,7 +161,7 @@ export function PortalTenantOAuthClientsTab({
         page: 0,
         pageSize: 1,
       }),
-    enabled: (tenantProp ?? tenantQuery.data)?.tierId === FREE_TIER_ID,
+    enabled: quotaApplies,
   });
 
   const oauthForm = useForm<CreatePortalOAuthClientValues>({
@@ -346,29 +355,29 @@ export function PortalTenantOAuthClientsTab({
   const tenant = tenantProp ?? tenantQuery.data;
   if (!tenant) return null;
 
-  const isFreeTier = tenant.tierId === FREE_TIER_ID;
   const oauthTotal = oauthQuery.data?.total ?? 0;
-  const quotaLoading = isFreeTier && oauthQuotaQuery.isLoading;
-  const unfilteredOAuthTotal = isFreeTier
+  const quotaLoading = quotaApplies && oauthQuotaQuery.isLoading;
+  const unfilteredOAuthTotal = quotaApplies
     ? (oauthQuotaQuery.data?.total ?? (oauthPaging.search ? 0 : oauthTotal))
     : oauthTotal;
   const quotaReached =
-    isFreeTier &&
-    (quotaLoading || unfilteredOAuthTotal >= FREE_TIER_MAX_OAUTH_CLIENTS);
+    quotaApplies &&
+    (quotaLoading || unfilteredOAuthTotal >= maxOAuthClients);
+
+  const tierLabel = getTierLabel(tenant.tierId);
 
   return (
   <div className="space-y-4">
-      {isFreeTier && (
+      {quotaApplies && (
         <Alert color="info" variant="soft">
           <AlertTitle className="text-sm">
-            Kuota Tier {getTierLabel(tenant.tierId)}
+            Kuota Tier {tierLabel}
           </AlertTitle>
           <AlertDescription className="text-xs">
-            Tier Free mengizinkan maksimal {FREE_TIER_MAX_OAUTH_CLIENTS} OAuth
-            client per aplikasi (saat ini:{" "}
-            {quotaLoading ? "..." : unfilteredOAuthTotal}/
-            {FREE_TIER_MAX_OAUTH_CLIENTS}). Hubungi operator untuk upgrade ke
-            Basic/Business jika membutuhkan multi-client.
+            Tier {tierLabel} mengizinkan maksimal {maxOAuthClients} OAuth client
+            per aplikasi (saat ini:{" "}
+            {quotaLoading ? "..." : unfilteredOAuthTotal}/{maxOAuthClients}).
+            Hubungi operator untuk upgrade paket jika membutuhkan multi-client.
           </AlertDescription>
         </Alert>
       )}
