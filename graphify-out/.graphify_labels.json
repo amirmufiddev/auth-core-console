@@ -59,7 +59,6 @@
   "57": "main.tsx",
   "58": "accordion.tsx",
   "59": "tree.tsx",
-  "60": "rating.tsx",
   "61": "affix.tsx",
   "62": "task-2-console-shell-brief.md",
   "63": "task-3-console-shell-brief.md",
@@ -85,6 +84,5 @@
   "83": "schema.ts",
   "84": "account.tsx",
   "85": "cleave.tsx",
-  "86": "console-session.ts",
-  "87": "onboarding.tsx"
+  "86": "console-session.ts"
 }

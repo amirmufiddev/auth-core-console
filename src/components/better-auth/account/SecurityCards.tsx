@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   AlertTriangle,
@@ -54,18 +54,20 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { firstUnmetPasswordRequirement } from "@/components/ui/password-requirements";
 
+const newPasswordField = z.string().superRefine((password, ctx) => {
+  const message = firstUnmetPasswordRequirement(password);
+  if (message) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message,
+    });
+  }
+});
+
 const changePasswordSchema = z
   .object({
     currentPassword: z.string().min(4, "Kata sandi saat ini wajib diisi"),
-    newPassword: z.string().superRefine((password, ctx) => {
-      const message = firstUnmetPasswordRequirement(password);
-      if (message) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message,
-        });
-      }
-    }),
+    newPassword: newPasswordField,
     confirmPassword: z.string().min(1, "Konfirmasi kata sandi wajib diisi"),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
@@ -73,10 +75,27 @@ const changePasswordSchema = z
     path: ["confirmPassword"],
   });
 
+const createCredentialSchema = z
+  .object({
+    newPassword: newPasswordField,
+    confirmPassword: z.string().min(1, "Konfirmasi kata sandi wajib diisi"),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Konfirmasi kata sandi tidak cocok",
+    path: ["confirmPassword"],
+  });
+
+type CredentialCardState = "loading" | "ready" | "missing" | "error";
+
 export function ChangePasswordCard() {
   const { features } = useAuthUI();
   const changePassword = useAuthStore((s) => s.changePassword);
+  const setPassword = useAuthStore((s) => s.setPassword);
+  const hasCredentialAccount = useAuthStore((s) => s.hasCredentialAccount);
   const hibpEnabled = Boolean(features.haveIBeenPwned?.enabled);
+  const emailPasswordEnabled = Boolean(features.emailAndPassword?.enabled);
+  const [credentialState, setCredentialState] =
+    useState<CredentialCardState>("loading");
 
   const form = useForm<z.infer<typeof changePasswordSchema>>({
     resolver: zodResolver(changePasswordSchema),
@@ -86,9 +105,150 @@ export function ChangePasswordCard() {
       confirmPassword: "",
     },
   });
+  const createForm = useForm<z.infer<typeof createCredentialSchema>>({
+    resolver: zodResolver(createCredentialSchema),
+    defaultValues: {
+      newPassword: "",
+      confirmPassword: "",
+    },
+  });
 
-  if (!features.emailAndPassword?.enabled) {
+  useEffect(() => {
+    if (!emailPasswordEnabled) return;
+    let cancelled = false;
+    void hasCredentialAccount()
+      .then((hasCredential) => {
+        if (!cancelled) {
+          setCredentialState(hasCredential ? "ready" : "missing");
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setCredentialState("error");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [emailPasswordEnabled, hasCredentialAccount]);
+
+  if (!emailPasswordEnabled) {
     return null;
+  }
+
+  if (credentialState === "loading" || credentialState === "error") {
+    return (
+      <Card>
+        <CardHeader className="mb-0">
+          <CardTitle className="text-base font-semibold">
+            Akun Kredensial
+          </CardTitle>
+          <CardDescription>
+            {credentialState === "loading"
+              ? "Memeriksa apakah akun ini sudah punya kata sandi."
+              : "Status akun kredensial belum bisa dicek."}
+          </CardDescription>
+        </CardHeader>
+        {credentialState === "error" && (
+          <CardFooter className="justify-end border-t border-border pt-4">
+            <Button
+              type="button"
+              size="sm"
+              color="primary"
+              onClick={() => {
+                setCredentialState("loading");
+                void hasCredentialAccount()
+                  .then((hasCredential) => {
+                    setCredentialState(hasCredential ? "ready" : "missing");
+                  })
+                  .catch(() => setCredentialState("error"));
+              }}
+            >
+              <RefreshCw className="mr-1.5 h-3.5 w-3.5" />
+              Muat Ulang
+            </Button>
+          </CardFooter>
+        )}
+      </Card>
+    );
+  }
+
+  if (credentialState === "missing") {
+    return (
+      <Card>
+        <CardHeader className="mb-0">
+          <CardTitle className="text-base font-semibold">
+            Buat Akun Kredensial
+          </CardTitle>
+          <CardDescription>
+            Akun ini belum punya kata sandi. Buat akun kredensial dulu supaya
+            Anda bisa masuk dengan email dan kata sandi.
+          </CardDescription>
+        </CardHeader>
+        <form
+          onSubmit={createForm.handleSubmit(async (vals) => {
+            try {
+              await setPassword({ newPassword: vals.newPassword });
+              createForm.reset();
+              setCredentialState("ready");
+              toast.success(
+                "Akun kredensial berhasil dibuat. Anda sekarang bisa masuk dengan email dan kata sandi.",
+              );
+            } catch (err) {
+              const message =
+                err instanceof Error
+                  ? err.message
+                  : "Gagal membuat akun kredensial.";
+              if (message.includes("sudah diatur")) {
+                setCredentialState("ready");
+              }
+              toast.error(message);
+            }
+          })}
+        >
+          <CardContent className="space-y-4 pt-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <Label htmlFor="ba-create-pass">Kata Sandi</Label>
+                <PasswordInput
+                  id="ba-create-pass"
+                  autoComplete="new-password"
+                  showRequirements
+                  {...createForm.register("newPassword")}
+                />
+                {createForm.formState.errors.newPassword && (
+                  <p className="text-xs text-destructive">
+                    {createForm.formState.errors.newPassword.message}
+                  </p>
+                )}
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="ba-create-conf">Konfirmasi Kata Sandi</Label>
+                <PasswordInput
+                  id="ba-create-conf"
+                  autoComplete="new-password"
+                  {...createForm.register("confirmPassword")}
+                />
+                {createForm.formState.errors.confirmPassword && (
+                  <p className="text-xs text-destructive">
+                    {createForm.formState.errors.confirmPassword.message}
+                  </p>
+                )}
+              </div>
+            </div>
+            {hibpEnabled && (
+              <p className="text-[11px] text-muted-foreground">
+                Dilindungi pengecekan kebocoran kata sandi Have I Been Pwned.
+              </p>
+            )}
+          </CardContent>
+          <CardFooter className="justify-end border-t border-border pt-4">
+            <Button type="submit" size="sm" color="primary">
+              <KeyRound className="mr-1.5 h-3.5 w-3.5" />
+              Buat Akun Kredensial
+            </Button>
+          </CardFooter>
+        </form>
+      </Card>
+    );
   }
 
   return (

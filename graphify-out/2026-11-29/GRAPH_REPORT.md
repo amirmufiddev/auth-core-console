@@ -1,7 +1,7 @@
 # Graph Report - ten-auth-console  (2026-11-29)
 
 ## Corpus Check
-- 275 files · ~135,718 words
+- 275 files · ~135,787 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -195,7 +195,7 @@ Nodes (20): AdminFeatureRecord, adminListFeatures(), adminListTiers(), AdminTier
 
 ### Community 17 - "schema.ts"
 Cohesion: 0.07
-Nodes (42): PlatformShell(), NotFoundState(), UnauthorizedState(), TenantShell(), AdminTenantsPageProps, adminCreateTenantSchema, AdminCreateTenantValues, AdminTenantsSearchParams (+34 more)
+Nodes (43): PlatformShell(), NotFoundState(), UnauthorizedState(), TenantShell(), AdminTenantsPageProps, adminCreateTenantSchema, AdminCreateTenantValues, AdminTenantsSearchParams (+35 more)
 
 ### Community 18 - "components.json"
 Cohesion: 0.08
@@ -211,7 +211,7 @@ Nodes (11): ACTOR_PERMISSIONS_QUERY_KEY, ConsoleSidebar(), platformRolesFromMatc
 
 ### Community 21 - "console-shell.ts"
 Cohesion: 0.12
-Nodes (27): AuthUserRecord, listMyTenants(), resolveAuthenticatedHome(), resolvePostAuthRedirect(), ConsoleActor, ConsoleMenuItem, filterNav(), isPlatformActor() (+19 more)
+Nodes (26): AuthUserRecord, listMyTenants(), resolveAuthenticatedHome(), resolvePostAuthRedirect(), ConsoleActor, ConsoleMenuItem, filterNav(), isPlatformActor() (+18 more)
 
 ### Community 22 - "auth-ui-provider.tsx"
 Cohesion: 0.16

@@ -1,13 +1,18 @@
 # Graph Report - ten-auth-console  (2026-11-29)
 
 ## Corpus Check
-- 275 files · ~135,787 words
+- 275 files · ~136,371 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1647 nodes · 5176 edges · 88 communities (79 shown, 9 thin omitted)
+- 1650 nodes · 5179 edges · 86 communities (78 shown, 8 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 68 edges (avg confidence: 0.62)
 - Token cost: 0 input · 0 output
+
+## Graph Freshness
+- Built from commit: `7fccaf4c`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - [[_COMMUNITY_PortalTenantDetailPage.tsx|PortalTenantDetailPage.tsx]]
@@ -70,7 +75,6 @@
 - [[_COMMUNITY_main.tsx|main.tsx]]
 - [[_COMMUNITY_accordion.tsx|accordion.tsx]]
 - [[_COMMUNITY_tree.tsx|tree.tsx]]
-- [[_COMMUNITY_rating.tsx|rating.tsx]]
 - [[_COMMUNITY_affix.tsx|affix.tsx]]
 - [[_COMMUNITY_task-2-console-shell-brief|task-2-console-shell-brief.md]]
 - [[_COMMUNITY_task-3-console-shell-brief|task-3-console-shell-brief.md]]
@@ -92,7 +96,6 @@
 - [[_COMMUNITY_account.tsx|account.tsx]]
 - [[_COMMUNITY_cleave.tsx|cleave.tsx]]
 - [[_COMMUNITY_console-session.ts|console-session.ts]]
-- [[_COMMUNITY_onboarding.tsx|onboarding.tsx]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `cn()` - 110 edges
@@ -123,19 +126,19 @@
 - 1-file cycle: `src/components/ui/input-otp.tsx -> src/components/ui/input-otp.tsx`
 - 2-file cycle: `src/api/feature-tier-service.ts -> src/api/tenant-service.ts -> src/api/feature-tier-service.ts`
 
-## Communities (88 total, 9 thin omitted)
+## Communities (86 total, 8 thin omitted)
 
 ### Community 0 - "PortalTenantDetailPage.tsx"
-Cohesion: 0.14
-Nodes (21): BillingRecordStatus, getTierLabel(), TenantRecord, Can(), OwnerOnly(), usePlatformRoles(), buildLoginUrl(), getTenantInitials() (+13 more)
+Cohesion: 0.10
+Nodes (25): TenantOverviewData, Badge(), BadgeProps, badgeVariants, circleVariants, CircularProgress, CircularProgressProps, Progress (+17 more)
 
 ### Community 1 - "isExternalBackendConfigured"
-Cohesion: 0.10
-Nodes (41): TenantOverviewData, avatarSchema, changeEmailSchema, profileSchema, Alert, AlertDescription, AlertProps, AlertTitle (+33 more)
+Cohesion: 0.14
+Nodes (26): avatarSchema, changeEmailSchema, profileSchema, Alert, AlertDescription, AlertProps, AlertTitle, alertVariants (+18 more)
 
 ### Community 2 - "routeTree.gen.ts"
 Cohesion: 0.02
-Nodes (110): Route, Route, Route, Route, Route, Route, Route, Route (+102 more)
+Nodes (107): Route, Route, Route, Route, Route, Route, Route, Route (+99 more)
 
 ### Community 3 - "dependencies"
 Cohesion: 0.03
@@ -146,32 +149,32 @@ Cohesion: 0.04
 Nodes (42): 1. Gambaran Umum Arsitektur, 2. Mode Operasi Hybrid (`VITE_API_URL`), 3. File-Based Routing & Route Guards, 4. State Management (`src/stores/`), 5. Sistem RBAC (`src/lib/rbac.ts`), 6. Kualitas Kode & Pengujian, Arsitektur Aplikasi — Ten Auth, 1. Provider & Guards (+34 more)
 
 ### Community 5 - "mock-db.ts"
-Cohesion: 0.15
-Nodes (18): KEY_SCOPES, Checkbox, CheckboxProps, checkboxVariants, DatePicker(), Switch, SwitchProps, switchVariants (+10 more)
+Cohesion: 0.18
+Nodes (16): KEY_SCOPES, Checkbox, CheckboxProps, checkboxVariants, Label, labelVariants, ApiKeysPageProps, AVAILABLE_API_SCOPES (+8 more)
 
 ### Community 6 - "useAuthConfigStore.ts"
-Cohesion: 0.07
-Nodes (39): TenantFeatureConfigView, UpdateTenantFeatureConfigPayload, BETTER_AUTH_FEATURE_MAP, BETTER_AUTH_FEATURES, BetterAuthFeatureDefinition, buildDefaultFeatureConfigMap(), buildPresetFeatureConfigMap(), ConfigPresetId (+31 more)
+Cohesion: 0.06
+Nodes (40): TenantFeatureConfigView, UpdateTenantFeatureConfigPayload, BETTER_AUTH_FEATURE_MAP, BETTER_AUTH_FEATURES, BetterAuthFeatureDefinition, buildDefaultFeatureConfigMap(), buildPresetFeatureConfigMap(), ConfigPresetId (+32 more)
 
 ### Community 7 - "cn"
-Cohesion: 0.12
-Nodes (24): Autocomplete, AutocompleteContext, AutocompleteContextValue, AutocompleteItem, AutocompleteItemProps, AutocompleteProps, Command(), CommandDialog() (+16 more)
+Cohesion: 0.14
+Nodes (20): Autocomplete, AutocompleteContext, AutocompleteContextValue, AutocompleteItem, AutocompleteItemProps, AutocompleteProps, Command(), CommandDialog() (+12 more)
 
 ### Community 8 - "tenant-context.ts"
 Cohesion: 0.06
-Nodes (66): getApiBaseUrl(), unwrapApiEnvelope(), AuthView(), AcceptInvitationPage(), ConsentPage(), RegisterEmailForm(), RegisterEmailFormProps, buildRegisterSchema() (+58 more)
+Nodes (62): getApiBaseUrl(), unwrapApiEnvelope(), AuthView(), AcceptInvitationPage(), ConsentPage(), resolveEmailPasswordBounds(), BaseTenantPageProps, buildTenantRoutePath() (+54 more)
 
 ### Community 9 - "index.ts"
-Cohesion: 0.18
-Nodes (27): ACCOUNT_NAV_ITEMS, AccountView(), AccountViewProps, AccountViewTab, ChangeEmailCard(), UpdateAvatarCard(), UpdateNameCard(), ChangePasswordCard() (+19 more)
+Cohesion: 0.17
+Nodes (29): ACCOUNT_NAV_ITEMS, AccountView(), AccountViewProps, AccountViewTab, ChangeEmailCard(), UpdateAvatarCard(), UpdateNameCard(), ChangePasswordCard() (+21 more)
 
 ### Community 10 - "utils.ts"
-Cohesion: 0.11
-Nodes (46): PaginatedResult, apiRequest(), adminCreateBillingRecord(), adminCreateTenant(), adminListBillingRecords(), adminListTenants(), adminListTenantUsers(), adminUpdateTenantStatus() (+38 more)
+Cohesion: 0.10
+Nodes (47): PaginatedResult, isExternalBackendConfigured(), getPortalTenantFeatures(), updatePortalTenantFeature(), adminCreateBillingRecord(), adminCreateTenant(), adminListBillingRecords(), adminListTenants() (+39 more)
 
 ### Community 11 - "AuthView.tsx"
-Cohesion: 0.16
-Nodes (13): SignInFormProps, forgotPasswordSchema, ForgotPasswordValues, loginEmailSchema, LoginEmailValues, magicLinkSchema, MagicLinkValues, otpLoginSchema (+5 more)
+Cohesion: 0.15
+Nodes (14): ForgotPasswordForm(), SignInFormProps, forgotPasswordSchema, ForgotPasswordValues, loginEmailSchema, LoginEmailValues, magicLinkSchema, MagicLinkValues (+6 more)
 
 ### Community 12 - "TenantAuthPages.tsx"
 Cohesion: 0.10
@@ -182,40 +185,40 @@ Cohesion: 0.12
 Nodes (23): Toast, ToastAction, ToastClose, ToastDescription, ToastProps, ToastTitle, toastVariants, ToastViewport (+15 more)
 
 ### Community 14 - "ThemePreferencesCard.tsx"
-Cohesion: 0.20
-Nodes (15): DataTableProps, Skeleton(), Table, TableBody, TableCaption, TableCell, TableFooter, TableHead (+7 more)
+Cohesion: 0.18
+Nodes (17): DataTableProps, Skeleton(), Table, TableBody, TableCaption, TableCell, TableFooter, TableHead (+9 more)
 
 ### Community 15 - "compilerOptions"
 Cohesion: 0.10
 Nodes (30): ApiKeyRecord, AuditCategory, AuditSeverity, buildInitialApiKeys(), buildInitialAuditLogs(), buildInitialOAuthClients(), buildInitialOrganizations(), buildInitialRoles() (+22 more)
 
 ### Community 16 - "sanitizeRelativeRedirect"
-Cohesion: 0.11
-Nodes (20): AdminFeatureRecord, adminListFeatures(), adminListTiers(), AdminTierRecord, adminUpdateFeatureStatus(), adminUpdateTierFeatures(), adminUpdateTierPricing(), AuthFeatureAvailableSetting (+12 more)
+Cohesion: 0.09
+Nodes (27): AdminFeatureRecord, adminListFeatures(), adminListTiers(), AdminTierRecord, adminUpdateFeatureStatus(), adminUpdateTierFeatures(), adminUpdateTierPricing(), AuthFeatureAvailableSetting (+19 more)
 
 ### Community 17 - "schema.ts"
-Cohesion: 0.07
-Nodes (43): PlatformShell(), NotFoundState(), UnauthorizedState(), TenantShell(), AdminTenantsPageProps, adminCreateTenantSchema, AdminCreateTenantValues, AdminTenantsSearchParams (+35 more)
+Cohesion: 0.06
+Nodes (43): PlatformShell(), UnauthorizedState(), AdminTenantsPageProps, adminCreateTenantSchema, AdminCreateTenantValues, AdminTenantsSearchParams, adminTenantsSearchSchema, AuditLogsPageProps (+35 more)
 
 ### Community 18 - "components.json"
 Cohesion: 0.08
 Nodes (23): compilerOptions, allowImportingTsExtensions, baseUrl, isolatedModules, jsx, lib, module, moduleDetection (+15 more)
 
 ### Community 19 - "schema.ts"
-Cohesion: 0.19
-Nodes (43): banOrUnbanUser(), buildQuery(), cancelOrganizationInvitation(), createApiKey(), createOAuthClient(), createOrganization(), createRole(), createSsoProvider() (+35 more)
+Cohesion: 0.16
+Nodes (46): AuditLogPage, banOrUnbanUser(), buildQuery(), cancelOrganizationInvitation(), createApiKey(), createOAuthClient(), createOrganization(), createRole() (+38 more)
 
 ### Community 20 - "ProfileCards.tsx"
-Cohesion: 0.25
-Nodes (11): ACTOR_PERMISSIONS_QUERY_KEY, ConsoleSidebar(), platformRolesFromMatches(), tenantIdFromPath(), MenuItemProps, menusConfig, ownerPortalNav, platformNav (+3 more)
+Cohesion: 0.27
+Nodes (10): ACTOR_PERMISSIONS_QUERY_KEY, ConsoleSidebar(), platformRolesFromMatches(), tenantIdFromPath(), MenuItemProps, ownerPortalNav, platformNav, tenantNav() (+2 more)
 
 ### Community 21 - "console-shell.ts"
 Cohesion: 0.12
 Nodes (26): AuthUserRecord, listMyTenants(), resolveAuthenticatedHome(), resolvePostAuthRedirect(), ConsoleActor, ConsoleMenuItem, filterNav(), isPlatformActor() (+18 more)
 
 ### Community 22 - "auth-ui-provider.tsx"
-Cohesion: 0.16
-Nodes (16): AuthViewProps, AuthViewType, ForgotPasswordForm(), PasskeyButton(), ProviderButtons(), SOCIAL_PROVIDER_CATALOG, FeatureDisabledCardProps, Separator (+8 more)
+Cohesion: 0.18
+Nodes (15): AuthViewProps, AuthViewType, PasskeyButton(), ProviderButtons(), SOCIAL_PROVIDER_CATALOG, FeatureDisabledCardProps, Separator, BetterAuthFeatureId (+7 more)
 
 ### Community 23 - "useThemeStore.ts"
 Cohesion: 0.11
@@ -234,12 +237,12 @@ Cohesion: 0.18
 Nodes (15): input-otp, AuthMascot(), AuthMascotProps, AuthStage, AuthStageContext, AuthStageContextValue, AuthStageProvider(), useAuthStage() (+7 more)
 
 ### Community 27 - "_auth.tsx"
-Cohesion: 0.17
-Nodes (13): AnimatedAuthBackground(), AppLogo(), AppLogoProps, SIZE_MAP, SonnToaster(), TenantAuthLayout(), TenantAuthLayoutProps, AuthSplitShell() (+5 more)
+Cohesion: 0.13
+Nodes (16): AnimatedAuthBackground(), AuthUIProvider(), AppLogo(), AppLogoProps, SIZE_MAP, SonnToaster(), TenantAuthLayout(), TenantAuthLayoutProps (+8 more)
 
 ### Community 28 - "Task 2 Report: Fungsi murni shell console"
-Cohesion: 0.17
-Nodes (13): ensureActorPermissions(), fetchActorPermissions(), ApiRequestError, adminGetTenant(), TenantHome(), resolveTenantMode(), isTenantNotFoundError(), loadTenantShell() (+5 more)
+Cohesion: 0.21
+Nodes (11): ensureActorPermissions(), fetchActorPermissions(), ApiRequestError, adminGetTenant(), resolveTenantMode(), isTenantNotFoundError(), loadTenantShell(), queryClient (+3 more)
 
 ### Community 29 - "devDependencies"
 Cohesion: 0.14
@@ -258,36 +261,36 @@ Cohesion: 0.18
 Nodes (9): calcTextRenderedRect(), generateSvg(), Default, MultilineText, MultilineTextWithLineHeight, WatermarkStoryProps, Watermark(), WatermarkProps (+1 more)
 
 ### Community 33 - "_authenticated.tsx"
-Cohesion: 0.31
+Cohesion: 0.32
 Nodes (4): Footer(), ImpersonationBanner(), siteConfig, Route
 
 ### Community 34 - "carousel.tsx"
-Cohesion: 0.18
-Nodes (9): Carousel, CarouselApi, CarouselContent, CarouselContext, CarouselContextProps, CarouselItem, CarouselNext, CarouselPrevious (+1 more)
+Cohesion: 0.17
+Nodes (10): ButtonProps, Carousel, CarouselApi, CarouselContent, CarouselContext, CarouselContextProps, CarouselItem, CarouselNext (+2 more)
 
 ### Community 35 - "menubar.tsx"
 Cohesion: 0.17
 Nodes (11): Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarLabel, MenubarRadioItem, MenubarSeparator, MenubarShortcut() (+3 more)
 
 ### Community 36 - "schema.ts"
-Cohesion: 0.17
-Nodes (14): isValidOAuthRedirectUri(), slugifyTenantName(), PortalTenantsPageProps, createPortalApiKeySchema, CreatePortalApiKeyValues, createPortalOAuthClientSchema, CreatePortalOAuthClientValues, createPortalTenantSchema (+6 more)
+Cohesion: 0.12
+Nodes (17): createMyTenant(), isValidOAuthRedirectUri(), PlatformOnboardingPage(), PortalTenantsPage(), PortalTenantsPageProps, createPortalApiKeySchema, CreatePortalApiKeyValues, createPortalOAuthClientSchema (+9 more)
 
 ### Community 37 - "schema.ts"
-Cohesion: 0.13
-Nodes (16): OrganizationView(), SheetContent, SheetContentProps, SheetDescription, SheetFooter(), SheetHeader(), SheetOverlay, SheetTitle (+8 more)
+Cohesion: 0.15
+Nodes (16): OrganizationView(), FeatureDisabledCard(), DataTable(), SheetContent, SheetDescription, SheetFooter(), SheetTitle, AuditLogsPage() (+8 more)
 
 ### Community 38 - "AppSidebar.tsx"
 Cohesion: 0.18
-Nodes (14): UserAvatar(), UserButtonLink, UserButtonProps, tenantIdFromPath(), WorkspaceSwitcher(), DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem (+6 more)
+Nodes (15): CreateOrganizationDialog(), OrganizationSwitcherProps, UserButtonLink, UserButtonProps, tenantIdFromPath(), WorkspaceSwitcher(), DropdownMenuCheckboxItem, DropdownMenuContent (+7 more)
 
 ### Community 39 - "schema.ts"
-Cohesion: 0.11
-Nodes (27): OrganizationRecord, CreateOrganizationDialogProps, OrganizationSettingsCards(), OrganizationViewProps, Button, DatePickerProps, DateRangePicker(), DateRangePickerProps (+19 more)
+Cohesion: 0.10
+Nodes (42): OrganizationRecord, BillingRecordStatus, formatCurrency(), getTierLabel(), slugifyTenantName(), TENANT_TIER_OPTIONS, TenantRecord, TenantStatus (+34 more)
 
 ### Community 40 - "schema.ts"
-Cohesion: 0.20
-Nodes (10): COLOR_SCHEME_OPTIONS, FOOTER_TYPE_OPTIONS, NAV_LAYOUT_OPTIONS, NAVBAR_TYPE_OPTIONS, RADIUS_OPTIONS, SIDEBAR_TYPE_OPTIONS, RadioGroup, RadioGroupItem (+2 more)
+Cohesion: 0.11
+Nodes (17): COLOR_SCHEME_OPTIONS, FOOTER_TYPE_OPTIONS, NAV_LAYOUT_OPTIONS, NAVBAR_TYPE_OPTIONS, RADIUS_OPTIONS, SIDEBAR_TYPE_OPTIONS, RadioGroup, RadioGroupItem (+9 more)
 
 ### Community 41 - "form.tsx"
 Cohesion: 0.20
@@ -310,8 +313,8 @@ Cohesion: 0.29
 Nodes (6): 1. ATURAN WAJIB: Gunakan Komponen yang Sudah Ada di `src/components/ui`, 2. Kepatuhan Design System (`DESIGN.MD`), 3. Konvensi React 19, Vite, TanStack Router, & Menu, 4. Checklist Verifikasi Sebelum Selesai, Daftar Komponen Tersedia di `src/components/ui/`, Learned User Preferences
 
 ### Community 46 - "admin-billing.tsx"
-Cohesion: 0.16
-Nodes (34): TENANT_TIER_OPTIONS, TenantStatus, changePasswordSchema, updateOrgSchema, FeatureDisabledCard(), AlertDialogAction, AlertDialogCancel, AlertDialogContent (+26 more)
+Cohesion: 0.14
+Nodes (29): changePasswordSchema, createCredentialSchema, CredentialCardState, newPasswordField, updateOrgSchema, OwnerOnly(), AlertDialogAction, AlertDialogCancel (+21 more)
 
 ### Community 47 - "scripts"
 Cohesion: 0.25
@@ -338,8 +341,8 @@ Cohesion: 0.29
 Nodes (5): extractPlatformNavHrefs(), extractSection(), platformRoutes, ROOT, tenantChildRoutes
 
 ### Community 53 - "progress.tsx"
-Cohesion: 0.33
-Nodes (5): circleVariants, CircularProgress, CircularProgressProps, ProgressProps, progressVariants
+Cohesion: 0.50
+Nodes (5): RegisterEmailForm(), RegisterEmailFormProps, buildRegisterSchema(), RegisterFormValues, RegisterSchemaOptions
 
 ### Community 54 - "package.json"
 Cohesion: 0.33
@@ -354,44 +357,40 @@ Cohesion: 0.33
 Nodes (5): Changes, Concerns, Status, Task 7 Report — Console permission gates, Verification
 
 ### Community 57 - "main.tsx"
-Cohesion: 0.23
-Nodes (12): getPublicPricingPlans(), PublicPricingTier, BillingCycle, formatCurrency(), computeAnnualSavingsPercent(), computeMonthlyEquivalent(), computePlanTransition(), formatTierPriceLabel() (+4 more)
+Cohesion: 0.31
+Nodes (6): Can(), usePlatformRoles(), DatePicker(), InputProps, TimePicker, TimePickerProps
 
 ### Community 58 - "accordion.tsx"
-Cohesion: 0.67
-Nodes (3): buttonVariants, Calendar(), CalendarProps
+Cohesion: 0.20
+Nodes (10): buttonVariants, Calendar(), CalendarProps, DatePickerProps, DateRangePicker(), DateRangePickerProps, CustomPopover(), Popover() (+2 more)
 
 ### Community 59 - "tree.tsx"
 Cohesion: 0.40
 Nodes (3): TreeNode(), TreeNodeData, TreeNodeProps
 
-### Community 60 - "rating.tsx"
-Cohesion: 0.67
-Nodes (3): AuditLogPage, DashboardMetrics, AuditLogRecord
-
 ### Community 70 - "account.tsx"
-Cohesion: 0.06
-Nodes (15): OrganizationRbacPage(), PortalTenantApiKeysTab(), PortalTenantBillingTab(), PortalTenantOAuthClientsTab(), PortalTenantOrgsTab(), PortalTenantUsersTab(), Route, Route (+7 more)
+Cohesion: 0.07
+Nodes (18): NotFoundState(), TenantShell(), OrganizationRbacPage(), PortalTenantApiKeysTab(), PortalTenantBillingTab(), PortalTenantOAuthClientsTab(), PortalTenantOrgsTab(), PortalTenantUsersTab() (+10 more)
 
 ### Community 72 - "toggle.tsx"
 Cohesion: 0.50
 Nodes (3): Toggle, ToggleProps, toggleVariants
 
 ### Community 75 - "useThemeStore.ts"
-Cohesion: 0.10
-Nodes (17): ColorThemeDefinition, ColorThemeId, DEFAULT_PREFS, FooterType, getSystemTheme(), initialPrefs, initialResolved, initialTheme (+9 more)
+Cohesion: 0.13
+Nodes (13): ColorThemeDefinition, ColorThemeId, DEFAULT_PREFS, getSystemTheme(), initialPrefs, initialResolved, initialTheme, LEGACY_THEME_MAP (+5 more)
 
 ### Community 76 - "UserAvatar.tsx"
-Cohesion: 0.17
-Nodes (12): CreateOrganizationDialog(), OrganizationLogo(), OrganizationLogoProps, SIZE_CLASSES, OrganizationSwitcherProps, SIZE_CLASSES, UserAvatarProps, Avatar (+4 more)
+Cohesion: 0.20
+Nodes (11): OrganizationLogo(), OrganizationLogoProps, SIZE_CLASSES, SIZE_CLASSES, UserAvatar(), UserAvatarProps, Avatar, AvatarFallback (+3 more)
 
 ### Community 77 - "useAuthConfigStore"
-Cohesion: 0.14
-Nodes (13): AppSidebar(), SidebarMenuContent(), ScrollArea, ScrollBar, DashboardPage(), OrganizationsPage(), isLocationMatch(), RootComponent() (+5 more)
+Cohesion: 0.16
+Nodes (11): AppSidebar(), SidebarMenuContent(), ScrollArea, ScrollBar, SheetContentProps, SheetHeader(), SheetOverlay, sheetVariants (+3 more)
 
 ### Community 78 - "utils.ts"
-Cohesion: 0.24
-Nodes (10): AuthUIBasePaths, AuthUIContext, AuthUIContextValue, AuthUILocalization, AuthUIProvider(), AuthUIProviderProps, DEFAULT_BASE_PATHS, DEFAULT_LOCALIZATION (+2 more)
+Cohesion: 0.27
+Nodes (9): AuthUIBasePaths, AuthUIContext, AuthUIContextValue, AuthUILocalization, AuthUIProviderProps, DEFAULT_BASE_PATHS, DEFAULT_LOCALIZATION, FeatureConfigMap (+1 more)
 
 ### Community 79 - "Header.tsx"
 Cohesion: 0.24
@@ -414,32 +413,32 @@ Cohesion: 0.50
 Nodes (3): Rating, RatingProps, ratingVariants
 
 ### Community 84 - "account.tsx"
-Cohesion: 0.22
-Nodes (9): AdminBillingPage(), AdminBillingPageProps, defaultPeriodDates(), AdminBillingSearchParams, adminBillingSearchSchema, adminCreateBillingSchema, AdminCreateBillingValues, BillingRouteComponent() (+1 more)
+Cohesion: 0.28
+Nodes (7): AdminBillingPageProps, AdminBillingSearchParams, adminBillingSearchSchema, adminCreateBillingSchema, AdminCreateBillingValues, BillingRouteComponent(), Route
 
 ### Community 86 - "console-session.ts"
 Cohesion: 0.47
 Nodes (4): ensureConsoleSessionUser(), shouldHydrateConsoleSession(), Route, AuthSessionUser
 
 ## Knowledge Gaps
-- **578 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+573 more)
+- **581 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+576 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `cn()` connect `cn` to `isExternalBackendConfigured`, `mock-db.ts`, `index.ts`, `TenantAuthPages.tsx`, `use-toast.ts`, `ThemePreferencesCard.tsx`, `auth-ui-provider.tsx`, `EmailOTPForm.tsx`, `_auth.tsx`, `timeline.tsx`, `_authenticated.tsx`, `carousel.tsx`, `menubar.tsx`, `schema.ts`, `AppSidebar.tsx`, `schema.ts`, `schema.ts`, `form.tsx`, `slider.tsx`, `steps.tsx`, `admin-billing.tsx`, `drawer.tsx`, `navigation-menu.tsx`, `progress.tsx`, `accordion.tsx`, `tree.tsx`, `toggle.tsx`, `UserAvatar.tsx`, `useAuthConfigStore`, `Header.tsx`, `pagination.tsx`, `input-group.tsx`, `kbd.tsx`, `schema.ts`, `cleave.tsx`?**
-  _High betweenness centrality (0.102) - this node is a cross-community bridge._
+- **Why does `cn()` connect `cn` to `PortalTenantDetailPage.tsx`, `isExternalBackendConfigured`, `mock-db.ts`, `index.ts`, `TenantAuthPages.tsx`, `use-toast.ts`, `ThemePreferencesCard.tsx`, `auth-ui-provider.tsx`, `EmailOTPForm.tsx`, `_auth.tsx`, `timeline.tsx`, `_authenticated.tsx`, `carousel.tsx`, `menubar.tsx`, `schema.ts`, `AppSidebar.tsx`, `schema.ts`, `schema.ts`, `form.tsx`, `slider.tsx`, `steps.tsx`, `admin-billing.tsx`, `drawer.tsx`, `navigation-menu.tsx`, `main.tsx`, `accordion.tsx`, `tree.tsx`, `toggle.tsx`, `UserAvatar.tsx`, `useAuthConfigStore`, `Header.tsx`, `pagination.tsx`, `input-group.tsx`, `kbd.tsx`, `schema.ts`, `cleave.tsx`?**
+  _High betweenness centrality (0.111) - this node is a cross-community bridge._
 - **Why does `dependencies` connect `dependencies` to `EmailOTPForm.tsx`, `package.json`?**
   _High betweenness centrality (0.096) - this node is a cross-community bridge._
 - **Why does `sonner` connect `dependencies` to `schema.ts`?**
-  _High betweenness centrality (0.074) - this node is a cross-community bridge._
+  _High betweenness centrality (0.073) - this node is a cross-community bridge._
 - **What connects `$schema`, `style`, `rsc` to the rest of the system?**
-  _578 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _581 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `PortalTenantDetailPage.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.1396011396011396 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09878048780487805 - nodes in this community are weakly interconnected._
 - **Should `isExternalBackendConfigured` be split into smaller, more focused modules?**
-  _Cohesion score 0.09979879275653923 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.14030612244897958 - nodes in this community are weakly interconnected._
 - **Should `routeTree.gen.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.02129032258064516 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.02154179650453868 - nodes in this community are weakly interconnected._

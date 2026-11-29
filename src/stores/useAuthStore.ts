@@ -180,6 +180,8 @@ interface AuthStoreState {
     currentPassword: string;
     newPassword: string;
   }) => Promise<void>;
+  hasCredentialAccount: () => Promise<boolean>;
+  setPassword: (input: { newPassword: string }) => Promise<void>;
   enableTwoFactor: (
     password: string,
   ) => Promise<{ totpUri: string; secret: string; backupCodes: string[] }>;
@@ -934,6 +936,65 @@ export const useAuthStore = create<AuthStoreState>((set, get) => {
         ipAddress: "127.0.0.1",
         userAgent: navigator.userAgent,
         metadata: { changed: true },
+      });
+    },
+
+    hasCredentialAccount: async () => {
+      const current = get().user;
+      if (!current) return false;
+
+      if (!isExternalBackendConfigured()) {
+        const providers = current.linkedProviders ?? [];
+        if (
+          providers.includes("email") ||
+          providers.includes("credential")
+        ) {
+          return true;
+        }
+        const method = get().lastLoginMethod;
+        return method === "email" || method === "username";
+      }
+
+      const res = await authClient.listAccounts();
+      if (res.error) {
+        throw extractAuthError(res.error, "Gagal memeriksa akun kredensial.");
+      }
+      const accounts = (res.data ?? []) as Array<{ providerId?: string }>;
+      return accounts.some((account) => account.providerId === "credential");
+    },
+
+    setPassword: async ({ newPassword }) => {
+      assertFeatureEnabled("emailAndPassword");
+      const current = get().user;
+      if (!current) throw new Error("Sesi login diperlukan.");
+
+      if (isExternalBackendConfigured()) {
+        const res = await authClient.$fetch("/set-password", {
+          method: "POST",
+          body: { newPassword },
+        });
+        if (res.error) {
+          throw extractAuthError(res.error, "Gagal membuat akun kredensial.");
+        }
+      } else {
+        appendAuditLog({
+          event: "user.credential_account_created",
+          category: "auth",
+          severity: "warning",
+          actorEmail: current.email,
+          actorRole: current.role,
+          target: `user/${current.id}`,
+          ipAddress: "127.0.0.1",
+          userAgent: navigator.userAgent,
+          metadata: { providerId: "credential" },
+        });
+      }
+
+      const providers = new Set(current.linkedProviders ?? []);
+      providers.add("email");
+      commitUser({
+        ...current,
+        linkedProviders: [...providers],
       });
     },
 
