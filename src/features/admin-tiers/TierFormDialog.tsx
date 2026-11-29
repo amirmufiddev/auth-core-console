@@ -35,7 +35,7 @@ export function TierFormDialog(props: {
   const [code, setCode] = useState("");
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
-  const [sortOrder, setSortOrder] = useState("0");
+  const [sortOrder, setSortOrder] = useState("");
   const [monthlyPrice, setMonthlyPrice] = useState("0");
   const [yearlyPrice, setYearlyPrice] = useState("0");
   const [currency, setCurrency] = useState("IDR");
@@ -67,7 +67,7 @@ export function TierFormDialog(props: {
       setCode("");
       setName("");
       setDescription("");
-      setSortOrder("0");
+      setSortOrder("");
       setMonthlyPrice("0");
       setYearlyPrice("0");
       setCurrency("IDR");
@@ -132,12 +132,9 @@ export function TierFormDialog(props: {
       rawQuota === ""
         ? null
         : Math.max(1, Number.parseInt(rawQuota, 10) || 1);
-    const order = Math.max(0, Number.parseInt(sortOrder || "0", 10) || 0);
-
-    return {
+    const base = {
       name: name.trim(),
       description: description.trim() || null,
-      sortOrder: order,
       isDefault,
       monthlyPrice: monthly,
       yearlyPrice: yearly,
@@ -147,6 +144,14 @@ export function TierFormDialog(props: {
       isPopular,
       isCustomPrice,
     };
+
+    const trimmedOrder = sortOrder.trim();
+    if (mode === "edit" || trimmedOrder !== "") {
+      const order = Math.max(0, Number.parseInt(trimmedOrder || "0", 10) || 0);
+      return { ...base, sortOrder: order };
+    }
+
+    return base;
   };
 
   return (

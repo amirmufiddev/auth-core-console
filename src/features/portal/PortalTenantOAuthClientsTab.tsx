@@ -11,11 +11,11 @@ import {
   deleteTenantOAuthClient,
   getMyTenant,
   getTenantOverview,
-  getTierLabel,
   type TenantRecord,
   listTenantOAuthClients,
 } from "@/api/tenant-service";
 import type { TenantShellMode } from "@/lib/console-shell";
+import { useTierLabel } from "@/hooks/use-tenant-tier-options";
 import {
   type CreatePortalOAuthClientValues,
   createPortalOAuthClientSchema,
@@ -364,7 +364,7 @@ export function PortalTenantOAuthClientsTab({
     quotaApplies &&
     (quotaLoading || unfilteredOAuthTotal >= maxOAuthClients);
 
-  const tierLabel = getTierLabel(tenant.tierId);
+  const tierLabel = useTierLabel(tenant.tierId);
 
   return (
   <div className="space-y-4">

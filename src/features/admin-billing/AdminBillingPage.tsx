@@ -14,7 +14,6 @@ import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import {
   type BillingRecord,
-  listTenantTierOptions,
   adminCreateBillingRecord,
   adminListBillingRecords,
   adminListTenants,
@@ -26,6 +25,7 @@ import {
   type AdminCreateBillingValues,
   adminCreateBillingSchema,
 } from "@/features/admin-billing/schema";
+import { useTenantTierOptions } from "@/hooks/use-tenant-tier-options";
 import {
   BillingRecordStatusBadge,
   TenantTierBadge,
@@ -73,6 +73,7 @@ export function AdminBillingPage({
 }: AdminBillingPageProps) {
   const queryClient = useQueryClient();
   const [createOpen, setCreateOpen] = useState(false);
+  const { data: tierOptions } = useTenantTierOptions();
 
   const billingQuery = useQuery({
     queryKey: ["admin-billing", searchParams],
@@ -370,7 +371,7 @@ export function AdminBillingPage({
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Semua Tier</SelectItem>
-                {listTenantTierOptions().map((tier) => (
+                {tierOptions.map((tier) => (
                   <SelectItem key={tier.id} value={tier.id}>
                     {tier.name}
                   </SelectItem>
@@ -479,7 +480,7 @@ export function AdminBillingPage({
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        {listTenantTierOptions().map((tier) => (
+                        {tierOptions.map((tier) => (
                           <SelectItem key={tier.id} value={tier.id}>
                             {tier.name}
                           </SelectItem>

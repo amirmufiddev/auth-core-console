@@ -2,8 +2,8 @@ import {
   type BillingRecordStatus,
   type TenantBillingStatus,
   type TenantStatus,
-  getTierLabel,
 } from "@/api/tenant-service";
+import { useTierLabel } from "@/hooks/use-tenant-tier-options";
 import { Badge } from "@/components/ui/badge";
 
 function BadgePrefix({ prefix }: { prefix?: string }) {
@@ -98,10 +98,11 @@ export function TenantTierBadge({
   tierId: string;
   prefix?: string;
 }) {
+  const tierLabel = useTierLabel(tierId);
   return (
     <Badge color={TIER_COLORS[tierId] ?? "secondary"} variant="soft">
       <BadgePrefix prefix={prefix} />
-      {getTierLabel(tierId)}
+      {tierLabel}
     </Badge>
   );
 }

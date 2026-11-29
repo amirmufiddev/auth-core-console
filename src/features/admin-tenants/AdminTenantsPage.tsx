@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
@@ -18,7 +18,6 @@ import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { listUsers } from "@/api/auth-service";
 import {
-  listTenantTierOptions,
   type TenantRecord,
   type TenantStatus,
   adminCreateTenant,
@@ -36,6 +35,10 @@ import {
   adminChangeTierSchema,
   adminCreateTenantSchema,
 } from "@/features/admin-tenants/schema";
+import {
+  useDefaultTenantTierId,
+  useTenantTierOptions,
+} from "@/hooks/use-tenant-tier-options";
 import {
   TenantBillingStatusBadge,
   TenantStatusBadge,
@@ -119,6 +122,29 @@ export function AdminTenantsPage({
     enabled: createOpen,
   });
 
+  const { data: tierOptions } = useTenantTierOptions();
+  const defaultTierId = useDefaultTenantTierId();
+
+  const createForm = useForm<AdminCreateTenantValues>({
+    resolver: zodResolver(adminCreateTenantSchema),
+    defaultValues: {
+      name: "",
+      slug: "",
+      ownerUserId: currentUser?.id ?? "",
+      tierId: defaultTierId,
+      billingStatus: "active",
+    },
+  });
+
+  useEffect(() => {
+    if (!defaultTierId || tierOptions.length === 0) return;
+    const tierIds = new Set(tierOptions.map((tier) => tier.id));
+    const current = createForm.getValues("tierId");
+    if (!tierIds.has(current)) {
+      createForm.setValue("tierId", defaultTierId);
+    }
+  }, [defaultTierId, tierOptions, createForm]);
+
   const ownerOptions = (() => {
     const items = ownerCandidatesQuery.data?.items ?? [];
     if (currentUser && !items.some((u) => u.id === currentUser.id)) {
@@ -134,21 +160,10 @@ export function AdminTenantsPage({
     return items;
   })();
 
-  const createForm = useForm<AdminCreateTenantValues>({
-    resolver: zodResolver(adminCreateTenantSchema),
-    defaultValues: {
-      name: "",
-      slug: "",
-      ownerUserId: currentUser?.id ?? "",
-      tierId: "tier_free",
-      billingStatus: "active",
-    },
-  });
-
   const tierForm = useForm<AdminChangeTierValues>({
     resolver: zodResolver(adminChangeTierSchema),
     defaultValues: {
-      tierId: "tier_free",
+      tierId: defaultTierId,
     },
   });
 
@@ -163,7 +178,7 @@ export function AdminTenantsPage({
         name: "",
         slug: "",
         ownerUserId: currentUser?.id ?? "",
-        tierId: "tier_free",
+        tierId: defaultTierId,
         billingStatus: "active",
       });
     },
@@ -227,7 +242,7 @@ export function AdminTenantsPage({
       name: "",
       slug: "",
       ownerUserId: currentUser?.id ?? "",
-      tierId: "tier_free",
+      tierId: defaultTierId,
       billingStatus: "active",
     });
     setCreateOpen(true);
@@ -489,7 +504,7 @@ export function AdminTenantsPage({
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Semua Tier</SelectItem>
-                {listTenantTierOptions().map((tier) => (
+                {tierOptions.map((tier) => (
                   <SelectItem key={tier.id} value={tier.id}>
                     {tier.name}
                   </SelectItem>
@@ -610,7 +625,7 @@ export function AdminTenantsPage({
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        {listTenantTierOptions().map((tier) => (
+                        {tierOptions.map((tier) => (
                           <SelectItem key={tier.id} value={tier.id}>
                             {tier.name}
                           </SelectItem>
@@ -702,7 +717,7 @@ export function AdminTenantsPage({
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      {listTenantTierOptions().map((tier) => (
+                      {tierOptions.map((tier) => (
                         <SelectItem key={tier.id} value={tier.id}>
                           {tier.name} — {tier.description}
                         </SelectItem>

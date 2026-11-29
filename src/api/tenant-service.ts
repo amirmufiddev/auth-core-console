@@ -340,8 +340,12 @@ export function isValidOAuthRedirectUri(uri: string): boolean {
   return Boolean(parsed.host || (parsed.pathname && parsed.pathname !== "/"));
 }
 
-export function getTierLabel(tierId: string): string {
-  return listTenantTierOptions().find((item) => item.id === tierId)?.name ?? tierId;
+export function getTierLabel(
+  tierId: string,
+  options?: TenantTierOption[],
+): string {
+  const catalog = options ?? listTenantTierOptions();
+  return catalog.find((item) => item.id === tierId)?.name ?? tierId;
 }
 
 export function formatCurrency(amount: number, currency = "IDR"): string {
