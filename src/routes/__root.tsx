@@ -10,7 +10,7 @@ import { authClient } from "@/lib/auth-client";
 import { resolveTenantFromHostname } from "@/lib/tenant-context";
 import { useThemeStore } from "@/stores/useThemeStore";
 import { useAuthConfigStore } from "@/stores/useAuthConfigStore";
-import { useAuthStore } from "@/stores/useAuthStore";
+import { ensureConsoleSessionUser } from "@/lib/console-session";
 import { AuthUIProvider } from "@/components/better-auth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -23,7 +23,6 @@ export interface RouterContext {
 function RootComponent() {
   const syncFromSystem = useThemeStore((s) => s.syncFromSystem);
   const hydrateFromRemote = useAuthConfigStore((s) => s.hydrateFromRemote);
-  const hydrateSession = useAuthStore((s) => s.hydrateSession);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
@@ -31,16 +30,12 @@ function RootComponent() {
     media.addEventListener("change", listener);
 
     const isSubdomainTenant = resolveTenantFromHostname().mode === "subdomain";
-    const isPathTenant = window.location.pathname.startsWith("/t/");
     if (!isSubdomainTenant) {
       void hydrateFromRemote();
     }
-    if (!isSubdomainTenant && !isPathTenant) {
-      void hydrateSession();
-    }
 
     return () => media.removeEventListener("change", listener);
-  }, [syncFromSystem, hydrateFromRemote, hydrateSession]);
+  }, [syncFromSystem, hydrateFromRemote]);
 
   return (
     <AuthUIProvider authClient={authClient}>
@@ -74,6 +69,9 @@ function NotFoundComponent() {
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
+  beforeLoad: async () => {
+    await ensureConsoleSessionUser();
+  },
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
 });

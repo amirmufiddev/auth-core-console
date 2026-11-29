@@ -2,6 +2,7 @@ import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
 import { CheckCircle2, Moon, Sun } from "lucide-react";
 import { BETTER_AUTH_FEATURES } from "@/config/better-auth.config";
 import { resolveAuthenticatedHome } from "@/lib/console-home";
+import { ensureConsoleSessionUser } from "@/lib/console-session";
 import { resolveTenantFromHostname } from "@/lib/tenant-context";
 import { cn } from "@/lib/utils";
 import { useAuthConfigStore } from "@/stores/useAuthConfigStore";
@@ -155,7 +156,8 @@ export const Route = createFileRoute("/_auth")({
     ) {
       return;
     }
-    const user = useAuthStore.getState().user;
+    const user =
+      useAuthStore.getState().user ?? (await ensureConsoleSessionUser());
     if (user) {
       throw redirect({ href: await resolveAuthenticatedHome() });
     }

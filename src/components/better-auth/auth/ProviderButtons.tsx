@@ -116,6 +116,10 @@ export function ProviderButtons({
   const handleSocial = async (provider: string, id: BetterAuthFeatureId) => {
     try {
       await signInWithSocial(provider, id, redirectTo);
+      // OAuth browser redirect: session belum ada di tab ini — jangan panggil portal API.
+      if (!useAuthStore.getState().user) {
+        return;
+      }
       toast.success(`Berhasil masuk via ${provider}.`);
       navigate(await resolvePostAuthRedirect(redirectTo));
     } catch (err) {

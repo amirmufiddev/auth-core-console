@@ -1,5 +1,5 @@
 import { Outlet, createFileRoute, redirect, useRouterState } from "@tanstack/react-router";
-import { isExternalBackendConfigured } from "@/api/client";
+import { ensureConsoleSessionUser } from "@/lib/console-session";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { ConsoleSidebar } from "@/components/layout/ConsoleSidebar";
 import { Footer } from "@/components/layout/Footer";
@@ -31,10 +31,8 @@ function AuthenticatedLayout() {
 
 export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async ({ location }) => {
-    let user = useAuthStore.getState().user;
-    if (!user && isExternalBackendConfigured()) {
-      user = await useAuthStore.getState().hydrateSession();
-    }
+    const user =
+      useAuthStore.getState().user ?? (await ensureConsoleSessionUser());
     if (!user) {
       throw redirect({
         to: "/login",

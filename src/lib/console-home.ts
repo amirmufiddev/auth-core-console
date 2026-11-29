@@ -13,7 +13,11 @@ import { sanitizeRelativeRedirect } from "@/lib/tenant-context";
 import { useAuthStore } from "@/stores/useAuthStore";
 
 export async function resolveAuthenticatedHome(): Promise<string> {
-  const actor = toConsoleActor(useAuthStore.getState().user);
+  const user = useAuthStore.getState().user;
+  if (!user) {
+    return "/login";
+  }
+  const actor = toConsoleActor(user);
   if (isPlatformActor(actor)) return "/platform";
   const page = await listMyTenants({ page: 0, pageSize: 2 });
   return resolveConsoleHome({
@@ -28,7 +32,11 @@ export async function resolvePostAuthRedirect(
   if (redirectTo?.trim()) {
     return sanitizeRelativeRedirect(redirectTo);
   }
-  const actor = toConsoleActor(useAuthStore.getState().user);
+  const user = useAuthStore.getState().user;
+  if (!user) {
+    return "/login";
+  }
+  const actor = toConsoleActor(user);
   if (needsOwnerOnboarding(actor)) {
     const page = await listMyTenants({ page: 0, pageSize: 1 });
     if (shouldRedirectToOwnerOnboarding(actor, page.total)) {
