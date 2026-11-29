@@ -90,13 +90,13 @@
     "semantic_hash": ""
   },
   "src/components/better-auth/auth/AuthView.tsx": {
-    "mtime": 1795916044.4610682,
-    "ast_hash": "532b7937b8f5339026c8cb0c8698f4b3",
+    "mtime": 1795922443.014014,
+    "ast_hash": "0e1f71fac363ea77afad69e49f79867b",
     "semantic_hash": ""
   },
   "src/components/better-auth/auth/EmailOTPForm.tsx": {
-    "mtime": 1795904951.4129817,
-    "ast_hash": "75fa8885f376ae9a44480f8613f3db49",
+    "mtime": 1795922424.1618724,
+    "ast_hash": "a62da5045e74e81bb9d6ef94ea85c70a",
     "semantic_hash": ""
   },
   "src/components/better-auth/auth/ForgotPasswordForm.tsx": {
@@ -105,28 +105,28 @@
     "semantic_hash": ""
   },
   "src/components/better-auth/auth/MagicLinkForm.tsx": {
-    "mtime": 1795903849.3303273,
-    "ast_hash": "8ee316f53a2e29ac9eb2d5af42ad8086",
+    "mtime": 1795922421.820855,
+    "ast_hash": "2c009ebb7824aaab792da425210350e7",
     "semantic_hash": ""
   },
   "src/components/better-auth/auth/PasskeyButton.tsx": {
-    "mtime": 1795729623.7297091,
-    "ast_hash": "ad598f7a17965339cab9f7c70960026a",
+    "mtime": 1795922395.6876588,
+    "ast_hash": "44050bdede8471a9f068b51e4060d43f",
     "semantic_hash": ""
   },
   "src/components/better-auth/auth/ProviderButtons.tsx": {
-    "mtime": 1795915755.3459132,
-    "ast_hash": "8fb7e8717fbd685ed40d1c7b47222ea9",
+    "mtime": 1795922394.4636497,
+    "ast_hash": "0b11e6b1b65c10d455006fb17084580f",
     "semantic_hash": ""
   },
   "src/components/better-auth/auth/SignInForm.tsx": {
-    "mtime": 1795916300.430683,
-    "ast_hash": "729c8ddaf60f327a9f2e79c0be4d881e",
+    "mtime": 1795923585.9835808,
+    "ast_hash": "2b5cae1bf8b51a7319eab4dd6316da5a",
     "semantic_hash": ""
   },
   "src/components/better-auth/auth/SignUpForm.tsx": {
-    "mtime": 1795729623.730362,
-    "ast_hash": "f7a00db1b3a3c2b193586dbc958bb2c8",
+    "mtime": 1795922392.8146372,
+    "ast_hash": "1b4d4ffd31ffb4fb74afdc0e303f977f",
     "semantic_hash": ""
   },
   "src/components/better-auth/auth/TwoFactorForm.tsx": {
@@ -235,7 +235,7 @@
     "semantic_hash": ""
   },
   "src/components/ui/alert.tsx": {
-    "mtime": 1795452403.8928454,
+    "mtime": 1795922597.1701708,
     "ast_hash": "5b901bb1e929af9cf617cb8bb6f1b73a",
     "semantic_hash": ""
   },
@@ -525,8 +525,8 @@
     "semantic_hash": ""
   },
   "src/config/better-auth.config.ts": {
-    "mtime": 1795911897.8148158,
-    "ast_hash": "6c91f370036167778d0aca67012b3d1c",
+    "mtime": 1795923358.7578852,
+    "ast_hash": "94f581c92eb48861d0f0686cc939ed25",
     "semantic_hash": ""
   },
   "src/config/menus.ts": {
@@ -625,8 +625,8 @@
     "semantic_hash": ""
   },
   "src/features/portal/PortalTenantApiKeysTab.tsx": {
-    "mtime": 1795912157.9633741,
-    "ast_hash": "3ba2450790d84a76c6dfd952a76ae1aa",
+    "mtime": 1795921845.9885342,
+    "ast_hash": "723aeef6f155b1143ebe056bd2466f2f",
     "semantic_hash": ""
   },
   "src/features/portal/PortalTenantFeaturesTab.tsx": {
@@ -680,8 +680,8 @@
     "semantic_hash": ""
   },
   "src/features/tenant-auth/TenantAuthPages.tsx": {
-    "mtime": 1795916307.6997333,
-    "ast_hash": "aea07dfaf6cbe1baf417af2aae1d509c",
+    "mtime": 1795923508.786011,
+    "ast_hash": "d9ea42e7205b9267366b83d324120264",
     "semantic_hash": ""
   },
   "src/features/users/UsersPage.tsx": {
@@ -730,8 +730,8 @@
     "semantic_hash": ""
   },
   "src/routeTree.gen.ts": {
-    "mtime": 1795811966.7439237,
-    "ast_hash": "e97fcc8f437fabc624830522586f17fe",
+    "mtime": 1795923388.433108,
+    "ast_hash": "e71ea1d9dcb88bbace8427001ee0af7a",
     "semantic_hash": ""
   },
   "src/routes/__root.tsx": {
@@ -740,8 +740,8 @@
     "semantic_hash": ""
   },
   "src/routes/_auth.tsx": {
-    "mtime": 1795912643.015473,
-    "ast_hash": "e544200e65a9fcc2c9af236e234b1ed7",
+    "mtime": 1795923411.2662792,
+    "ast_hash": "a8ab4209c7c0b200f6dd2068f0aca997",
     "semantic_hash": ""
   },
   "src/routes/_auth/auth/accept-invitation.$invitationId.tsx": {
@@ -780,8 +780,8 @@
     "semantic_hash": ""
   },
   "src/routes/_authenticated.tsx": {
-    "mtime": 1795912643.262723,
-    "ast_hash": "7cbec48e24b8baf407c35e08e484946e",
+    "mtime": 1795923416.0763154,
+    "ast_hash": "77723fdd4c6c73d00f2d8b2132997dda",
     "semantic_hash": ""
   },
   "src/routes/_authenticated/account.tsx": {
@@ -1180,8 +1180,8 @@
     "semantic_hash": ""
   },
   "src/lib/console-home.ts": {
-    "mtime": 1795912482.7396152,
-    "ast_hash": "606cfafc249cd19e8eaed1825fa6e267",
+    "mtime": 1795923406.455243,
+    "ast_hash": "1263eeaf59cb50c780fea04ca8c5b1d7",
     "semantic_hash": ""
   },
   ".superpowers/sdd/task-5-console-shell-report.md": {
@@ -1402,6 +1402,36 @@
   "src/lib/linked-account.ts": {
     "mtime": 1795921574.1854947,
     "ast_hash": "d60244fe698792468a3becc2109184a6",
+    "semantic_hash": ""
+  },
+  "src/components/better-auth/auth/auth-form-feedback.tsx": {
+    "mtime": 1795922955.440859,
+    "ast_hash": "7a707f38f5e94485818833bb95d2ba1b",
+    "semantic_hash": ""
+  },
+  "src/features/auth/PlatformVerifyEmailPage.tsx": {
+    "mtime": 1795923508.3450077,
+    "ast_hash": "40a120dbdbd72de3dbbce3964b3af885",
+    "semantic_hash": ""
+  },
+  "src/features/auth/VerifyEmailPanel.tsx": {
+    "mtime": 1795923506.6269948,
+    "ast_hash": "d1676c1326d65858a02f0cbe40c63e59",
+    "semantic_hash": ""
+  },
+  "src/lib/email-verification.ts": {
+    "mtime": 1795923366.018101,
+    "ast_hash": "55b1b15dae5e2103f9aa48b17b6d6cde",
+    "semantic_hash": ""
+  },
+  "src/routes/_auth/verify-email.tsx": {
+    "mtime": 1795923386.1764722,
+    "ast_hash": "b619e21915ad8980a054e66618448478",
+    "semantic_hash": ""
+  },
+  "src/routes/t/$tenantSlug/verify-email.tsx": {
+    "mtime": 1795923388.338624,
+    "ast_hash": "db1e342a674f17e784955952e004cb9c",
     "semantic_hash": ""
   }
 }

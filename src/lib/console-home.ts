@@ -1,5 +1,9 @@
 import { listMyTenants } from "@/api/tenant-service";
 import {
+  buildVerifyEmailHref,
+  isEmailVerificationRequired,
+} from "@/lib/email-verification";
+import {
   isPlatformActor,
   resolveConsoleHome,
   toConsoleActor,
@@ -10,6 +14,7 @@ import {
   shouldRedirectToOwnerOnboarding,
 } from "@/lib/owner-onboarding";
 import { sanitizeRelativeRedirect } from "@/lib/tenant-context";
+import { useAuthConfigStore } from "@/stores/useAuthConfigStore";
 import { useAuthStore } from "@/stores/useAuthStore";
 
 export async function resolveAuthenticatedHome(): Promise<string> {
@@ -29,10 +34,23 @@ export async function resolveAuthenticatedHome(): Promise<string> {
 export async function resolvePostAuthRedirect(
   redirectTo?: string,
 ): Promise<string> {
+  const user = useAuthStore.getState().user;
+  if (
+    user &&
+    user.emailVerified === false &&
+    isEmailVerificationRequired(useAuthConfigStore.getState().features)
+  ) {
+    return buildVerifyEmailHref({
+      pathname: "/verify-email",
+      email: user.email,
+      redirectTo: redirectTo?.trim()
+        ? sanitizeRelativeRedirect(redirectTo)
+        : undefined,
+    });
+  }
   if (redirectTo?.trim()) {
     return sanitizeRelativeRedirect(redirectTo);
   }
-  const user = useAuthStore.getState().user;
   if (!user) {
     return "/login";
   }

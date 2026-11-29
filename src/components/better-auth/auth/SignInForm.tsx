@@ -18,6 +18,10 @@ import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import { useAuthFormFeedback } from "@/components/better-auth/auth/auth-form-feedback";
+import {
+  buildVerifyEmailHref,
+  isUnverifiedEmailMessage,
+} from "@/lib/email-verification";
 
 export interface SignInFormProps {
   redirectTo?: string;
@@ -89,7 +93,18 @@ export function SignInForm({
       }
       await handleSuccess();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Login gagal.");
+      const message = err instanceof Error ? err.message : "Login gagal.";
+      if (isUnverifiedEmailMessage(message)) {
+        navigate(
+          buildVerifyEmailHref({
+            pathname: "/verify-email",
+            email: vals.identifier.includes("@") ? vals.identifier : undefined,
+            redirectTo: safeRedirect,
+          }),
+        );
+        return;
+      }
+      setError(message);
     }
   };
 
@@ -202,7 +217,19 @@ export function SignInForm({
                   }
                   await handleSuccess();
                 } catch (err) {
-                  setError(err instanceof Error ? err.message : "Login gagal.");
+                  const message =
+                    err instanceof Error ? err.message : "Login gagal.";
+                  if (isUnverifiedEmailMessage(message)) {
+                    navigate(
+                      buildVerifyEmailHref({
+                        pathname: "/verify-email",
+                        email: "admin@tenauth.io",
+                        redirectTo: safeRedirect,
+                      }),
+                    );
+                    return;
+                  }
+                  setError(message);
                 }
               }}
             >

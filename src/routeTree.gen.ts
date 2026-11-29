@@ -18,6 +18,7 @@ import { Route as AuthForgotPasswordRouteImport } from './routes/_auth/forgot-pa
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
 import { Route as AuthRegisterRouteImport } from './routes/_auth/register'
 import { Route as AuthVerify2faRouteImport } from './routes/_auth/verify-2fa'
+import { Route as AuthVerifyEmailRouteImport } from './routes/_auth/verify-email'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminBillingRouteImport } from './routes/_authenticated/admin-billing'
 import { Route as AuthenticatedAdminTenantsRouteImport } from './routes/_authenticated/admin-tenants'
@@ -52,6 +53,7 @@ import { Route as TTenantSlugConsentRouteImport } from './routes/t/$tenantSlug/c
 import { Route as TTenantSlugLoginRouteImport } from './routes/t/$tenantSlug/login'
 import { Route as TTenantSlugRegisterRouteImport } from './routes/t/$tenantSlug/register'
 import { Route as TTenantSlugVerify2faRouteImport } from './routes/t/$tenantSlug/verify-2fa'
+import { Route as TTenantSlugVerifyEmailRouteImport } from './routes/t/$tenantSlug/verify-email'
 import { Route as AuthAuthAcceptInvitationIndexRouteImport } from './routes/_auth/auth/accept-invitation.index'
 import { Route as AuthAuthAcceptInvitationInvitationIdRouteImport } from './routes/_auth/auth/accept-invitation.$invitationId'
 import { Route as AuthenticatedTenantsTenantIdIndexRouteImport } from './routes/_authenticated/tenants/$tenantId/index'
@@ -108,6 +110,11 @@ const AuthRegisterRoute = AuthRegisterRouteImport.update({
 const AuthVerify2faRoute = AuthVerify2faRouteImport.update({
   id: '/verify-2fa',
   path: '/verify-2fa',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthVerifyEmailRoute = AuthVerifyEmailRouteImport.update({
+  id: '/verify-email',
+  path: '/verify-email',
   getParentRoute: () => AuthRoute,
 } as any)
 const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
@@ -301,6 +308,11 @@ const TTenantSlugVerify2faRoute = TTenantSlugVerify2faRouteImport.update({
   path: '/t/$tenantSlug/verify-2fa',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TTenantSlugVerifyEmailRoute = TTenantSlugVerifyEmailRouteImport.update({
+  id: '/t/$tenantSlug/verify-email',
+  path: '/t/$tenantSlug/verify-email',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthAuthAcceptInvitationIndexRoute =
   AuthAuthAcceptInvitationIndexRouteImport.update({
     id: '/',
@@ -395,6 +407,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof AuthLoginRoute
   '/register': typeof AuthRegisterRoute
   '/verify-2fa': typeof AuthVerify2faRoute
+  '/verify-email': typeof AuthVerifyEmailRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin-billing': typeof AuthenticatedAdminBillingRoute
   '/admin-tenants': typeof AuthenticatedAdminTenantsRoute
@@ -426,6 +439,7 @@ export interface FileRoutesByFullPath {
   '/t/$tenantSlug/login': typeof TTenantSlugLoginRoute
   '/t/$tenantSlug/register': typeof TTenantSlugRegisterRoute
   '/t/$tenantSlug/verify-2fa': typeof TTenantSlugVerify2faRoute
+  '/t/$tenantSlug/verify-email': typeof TTenantSlugVerifyEmailRoute
   '/platform/': typeof AuthenticatedPlatformIndexRoute
   '/tenants/': typeof AuthenticatedTenantsIndexRoute
   '/auth/accept-invitation/$invitationId': typeof AuthAuthAcceptInvitationInvitationIdRoute
@@ -451,6 +465,7 @@ export interface FileRoutesByTo {
   '/login': typeof AuthLoginRoute
   '/register': typeof AuthRegisterRoute
   '/verify-2fa': typeof AuthVerify2faRoute
+  '/verify-email': typeof AuthVerifyEmailRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin-billing': typeof AuthenticatedAdminBillingRoute
   '/admin-tenants': typeof AuthenticatedAdminTenantsRoute
@@ -479,6 +494,7 @@ export interface FileRoutesByTo {
   '/t/$tenantSlug/login': typeof TTenantSlugLoginRoute
   '/t/$tenantSlug/register': typeof TTenantSlugRegisterRoute
   '/t/$tenantSlug/verify-2fa': typeof TTenantSlugVerify2faRoute
+  '/t/$tenantSlug/verify-email': typeof TTenantSlugVerifyEmailRoute
   '/platform': typeof AuthenticatedPlatformIndexRoute
   '/tenants': typeof AuthenticatedTenantsIndexRoute
   '/auth/accept-invitation/$invitationId': typeof AuthAuthAcceptInvitationInvitationIdRoute
@@ -508,6 +524,7 @@ export interface FileRoutesById {
   '/_auth/login': typeof AuthLoginRoute
   '/_auth/register': typeof AuthRegisterRoute
   '/_auth/verify-2fa': typeof AuthVerify2faRoute
+  '/_auth/verify-email': typeof AuthVerifyEmailRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin-billing': typeof AuthenticatedAdminBillingRoute
   '/_authenticated/admin-tenants': typeof AuthenticatedAdminTenantsRoute
@@ -539,6 +556,7 @@ export interface FileRoutesById {
   '/t/$tenantSlug/login': typeof TTenantSlugLoginRoute
   '/t/$tenantSlug/register': typeof TTenantSlugRegisterRoute
   '/t/$tenantSlug/verify-2fa': typeof TTenantSlugVerify2faRoute
+  '/t/$tenantSlug/verify-email': typeof TTenantSlugVerifyEmailRoute
   '/_authenticated/platform/': typeof AuthenticatedPlatformIndexRoute
   '/_authenticated/tenants/': typeof AuthenticatedTenantsIndexRoute
   '/_auth/auth/accept-invitation/$invitationId': typeof AuthAuthAcceptInvitationInvitationIdRoute
@@ -567,6 +585,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/verify-2fa'
+    | '/verify-email'
     | '/account'
     | '/admin-billing'
     | '/admin-tenants'
@@ -598,6 +617,7 @@ export interface FileRouteTypes {
     | '/t/$tenantSlug/login'
     | '/t/$tenantSlug/register'
     | '/t/$tenantSlug/verify-2fa'
+    | '/t/$tenantSlug/verify-email'
     | '/platform/'
     | '/tenants/'
     | '/auth/accept-invitation/$invitationId'
@@ -623,6 +643,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/verify-2fa'
+    | '/verify-email'
     | '/account'
     | '/admin-billing'
     | '/admin-tenants'
@@ -651,6 +672,7 @@ export interface FileRouteTypes {
     | '/t/$tenantSlug/login'
     | '/t/$tenantSlug/register'
     | '/t/$tenantSlug/verify-2fa'
+    | '/t/$tenantSlug/verify-email'
     | '/platform'
     | '/tenants'
     | '/auth/accept-invitation/$invitationId'
@@ -679,6 +701,7 @@ export interface FileRouteTypes {
     | '/_auth/login'
     | '/_auth/register'
     | '/_auth/verify-2fa'
+    | '/_auth/verify-email'
     | '/_authenticated/account'
     | '/_authenticated/admin-billing'
     | '/_authenticated/admin-tenants'
@@ -710,6 +733,7 @@ export interface FileRouteTypes {
     | '/t/$tenantSlug/login'
     | '/t/$tenantSlug/register'
     | '/t/$tenantSlug/verify-2fa'
+    | '/t/$tenantSlug/verify-email'
     | '/_authenticated/platform/'
     | '/_authenticated/tenants/'
     | '/_auth/auth/accept-invitation/$invitationId'
@@ -739,6 +763,7 @@ export interface RootRouteChildren {
   TTenantSlugLoginRoute: typeof TTenantSlugLoginRoute
   TTenantSlugRegisterRoute: typeof TTenantSlugRegisterRoute
   TTenantSlugVerify2faRoute: typeof TTenantSlugVerify2faRoute
+  TTenantSlugVerifyEmailRoute: typeof TTenantSlugVerifyEmailRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -804,6 +829,13 @@ declare module '@tanstack/react-router' {
       path: '/verify-2fa'
       fullPath: '/verify-2fa'
       preLoaderRoute: typeof AuthVerify2faRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/verify-email': {
+      id: '/_auth/verify-email'
+      path: '/verify-email'
+      fullPath: '/verify-email'
+      preLoaderRoute: typeof AuthVerifyEmailRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_authenticated/account': {
@@ -1044,6 +1076,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TTenantSlugVerify2faRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/t/$tenantSlug/verify-email': {
+      id: '/t/$tenantSlug/verify-email'
+      path: '/t/$tenantSlug/verify-email'
+      fullPath: '/t/$tenantSlug/verify-email'
+      preLoaderRoute: typeof TTenantSlugVerifyEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_auth/auth/accept-invitation/': {
       id: '/_auth/auth/accept-invitation/'
       path: '/'
@@ -1168,6 +1207,7 @@ interface AuthRouteChildren {
   AuthLoginRoute: typeof AuthLoginRoute
   AuthRegisterRoute: typeof AuthRegisterRoute
   AuthVerify2faRoute: typeof AuthVerify2faRoute
+  AuthVerifyEmailRoute: typeof AuthVerifyEmailRoute
   AuthAuthAcceptInvitationRoute: typeof AuthAuthAcceptInvitationRouteWithChildren
 }
 
@@ -1177,6 +1217,7 @@ const AuthRouteChildren: AuthRouteChildren = {
   AuthLoginRoute: AuthLoginRoute,
   AuthRegisterRoute: AuthRegisterRoute,
   AuthVerify2faRoute: AuthVerify2faRoute,
+  AuthVerifyEmailRoute: AuthVerifyEmailRoute,
   AuthAuthAcceptInvitationRoute: AuthAuthAcceptInvitationRouteWithChildren,
 }
 
@@ -1332,6 +1373,7 @@ const rootRouteChildren: RootRouteChildren = {
   TTenantSlugLoginRoute: TTenantSlugLoginRoute,
   TTenantSlugRegisterRoute: TTenantSlugRegisterRoute,
   TTenantSlugVerify2faRoute: TTenantSlugVerify2faRoute,
+  TTenantSlugVerifyEmailRoute: TTenantSlugVerifyEmailRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

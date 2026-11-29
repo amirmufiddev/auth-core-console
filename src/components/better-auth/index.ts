@@ -31,6 +31,7 @@ export {
 export { SignInForm } from "./auth/SignInForm";
 export { SignUpForm } from "./auth/SignUpForm";
 export { TwoFactorForm } from "./auth/TwoFactorForm";
+export { VerifyEmailForm } from "./auth/VerifyEmailForm";
 
 export { UserAvatar, type UserAvatarProps } from "./user/UserAvatar";
 export {

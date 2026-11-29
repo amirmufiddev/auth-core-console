@@ -171,7 +171,7 @@ export const BETTER_AUTH_FEATURES: BetterAuthFeatureDefinition[] = [
       },
       {
         key: "requireEmailVerification",
-        label: "Require Email Verification",
+        label: "Wajib verifikasi email setelah login",
         type: "boolean",
       },
     ],
@@ -200,11 +200,19 @@ export const BETTER_AUTH_FEATURES: BetterAuthFeatureDefinition[] = [
         type: "boolean",
       },
       { key: "expiresIn", label: "Token TTL (detik)", type: "number" },
+      {
+        key: "resendCooldownSeconds",
+        label: "Waktu tunggu resend (detik)",
+        type: "number",
+        description:
+          "Jeda minimum sebelum email verifikasi yang sama boleh dikirim ulang. Isi 0 untuk menonaktifkan jeda.",
+      },
     ],
     defaultSettings: {
       sendOnSignUp: true,
       autoSignInAfterVerification: true,
       expiresIn: 3600,
+      resendCooldownSeconds: 60,
     },
   },
   {

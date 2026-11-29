@@ -51,6 +51,17 @@ import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TenantAuthLayout } from "./TenantAuthLayout";
 import {
+  isEmailVerificationRequired,
+  isUnverifiedEmailMessage,
+  readResendCooldownRemaining,
+  resolveResendCooldownSeconds,
+} from "@/lib/email-verification";
+import {
+  VerifyEmailPanel,
+  type VerifyEmailFeedback,
+} from "@/features/auth/VerifyEmailPanel";
+import { useResendCooldown } from "@/features/auth/use-resend-cooldown";
+import {
   AuthFormFeedbackAlert,
   type AuthFormFeedbackState,
 } from "@/components/better-auth/auth/auth-form-feedback";
@@ -61,11 +72,19 @@ interface BaseTenantPageProps {
   redirectTo?: string;
   embedded?: boolean;
   invitationId?: string;
+  email?: string;
+  autoCheck?: boolean;
 }
 
 function buildTenantRoutePath(
   context: TenantContextInfo,
-  page: "login" | "register" | "verify-2fa" | "consent" | "accept-invitation",
+  page:
+    | "login"
+    | "register"
+    | "verify-2fa"
+    | "verify-email"
+    | "consent"
+    | "accept-invitation",
 ): string {
   if (context.mode === "path" && context.tenantSlug) {
     return `/t/${encodeURIComponent(context.tenantSlug)}/${page}`;
@@ -81,6 +100,7 @@ interface TenantSessionSnapshot {
     id: string;
     name?: string | null;
     email: string;
+    emailVerified?: boolean;
     tenantId?: string | null;
   };
   session?: {
@@ -293,6 +313,7 @@ export function TenantLoginPage({
   const [submitting, setSubmitting] = useState(false);
   const [resumingOAuth, setResumingOAuth] = useState(false);
   const oauthResumeAttempted = useRef(false);
+  const verifyRedirectAttempted = useRef(false);
 
   const emailEnabled = isTenantFeatureActive(config, "emailAndPassword");
   const emailOtpEnabled = isTenantFeatureActive(config, "emailOTP");
@@ -318,8 +339,32 @@ export function TenantLoginPage({
 
   const isOAuthFlow = hasActiveOAuthAuthorizeQuery();
 
+  const mustVerifyEmail =
+    isEmailVerificationRequired(config?.features) &&
+    activeSession?.user.emailVerified === false;
+
+  function openVerifyEmail(targetEmail: string) {
+    const pathname = buildTenantRoutePath(context, "verify-email");
+    void navigate({
+      to: pathname as never,
+      search: {
+        email: targetEmail,
+        ...(redirectTo
+          ? { redirect: sanitizeRelativeRedirect(redirectTo) }
+          : {}),
+      } as never,
+    });
+  }
+
   useEffect(() => {
-    if (loading || error || !activeSession || !isOAuthFlow) return;
+    if (loading || error || !mustVerifyEmail || !activeSession) return;
+    if (verifyRedirectAttempted.current) return;
+    verifyRedirectAttempted.current = true;
+    openVerifyEmail(activeSession.user.email);
+  }, [loading, error, mustVerifyEmail, activeSession, context, navigate, redirectTo]);
+
+  useEffect(() => {
+    if (loading || error || !activeSession || !isOAuthFlow || mustVerifyEmail) return;
     if (oauthResumeAttempted.current) return;
     oauthResumeAttempted.current = true;
     let cancelled = false;
@@ -336,7 +381,7 @@ export function TenantLoginPage({
     return () => {
       cancelled = true;
     };
-  }, [loading, error, activeSession, isOAuthFlow, tenantClient]);
+  }, [loading, error, activeSession, isOAuthFlow, mustVerifyEmail, tenantClient]);
 
   const clearFormFeedback = () => setFormFeedback(null);
   const setFormError = (message: string) =>
@@ -354,13 +399,19 @@ export function TenantLoginPage({
         password,
       });
       if (res.error) {
-        setFormError(res.error.message || "Email atau kata sandi salah.");
+        const message = res.error.message || "Email atau kata sandi salah.";
+        if (isUnverifiedEmailMessage(message)) {
+          openVerifyEmail(email.trim());
+          return;
+        }
+        setFormError(message);
         return;
       }
       const data = res.data as {
         twoFactorRedirect?: boolean;
         redirect?: boolean;
         url?: string;
+        user?: { email?: string; emailVerified?: boolean };
       } | null;
       if (data?.twoFactorRedirect) {
         const verifyPath = buildTenantRoutePath(context, "verify-2fa");
@@ -371,6 +422,14 @@ export function TenantLoginPage({
             : {}) as never,
         });
         return;
+      }
+      if (isEmailVerificationRequired(config?.features)) {
+        const sessionRes = await tenantClient.getSession();
+        const sessionUser = sessionRes.data?.user;
+        if (sessionUser && sessionUser.emailVerified === false) {
+          openVerifyEmail(sessionUser.email || email.trim());
+          return;
+        }
       }
       if (data?.url) {
         navigateAfterAuth(redirectTo, data.url);
@@ -924,7 +983,26 @@ export function TenantRegisterPage({
       setFormError(res.error.message || "Gagal mendaftarkan akun.");
       return;
     }
-    const data = res.data as { url?: string } | null;
+    const data = res.data as {
+      url?: string;
+      user?: { email?: string; emailVerified?: boolean };
+    } | null;
+    if (
+      isEmailVerificationRequired(config?.features) &&
+      data?.user?.emailVerified === false
+    ) {
+      const pathname = buildTenantRoutePath(context, "verify-email");
+      void navigate({
+        to: pathname as never,
+        search: {
+          email: data.user.email || vals.email.trim(),
+          ...(redirectTo
+            ? { redirect: sanitizeRelativeRedirect(redirectTo) }
+            : {}),
+        } as never,
+      });
+      return;
+    }
     if (data?.url || (redirectTo && redirectTo.trim().length > 0)) {
       navigateAfterAuth(redirectTo, data?.url);
       return;
@@ -1082,6 +1160,175 @@ export function TenantRegisterPage({
           </div>
         )}
       </>
+    ),
+  });
+}
+
+export function TenantVerifyEmailPage({
+  tenantSlug,
+  mode = "path",
+  redirectTo,
+  embedded = false,
+  email,
+  autoCheck = false,
+}: BaseTenantPageProps) {
+  const navigate = useNavigate();
+  const {
+    context,
+    tenantClient,
+    config,
+    loading,
+    error,
+    reload,
+  } = useTenantAuthSetup(tenantSlug, mode);
+  const cooldownSeconds = resolveResendCooldownSeconds(config?.features);
+  const resendCooldown = useResendCooldown();
+  const [feedback, setFeedback] = useState<VerifyEmailFeedback | null>(null);
+  const [sending, setSending] = useState(false);
+  const [checking, setChecking] = useState(false);
+  const [sessionEmail, setSessionEmail] = useState(email?.trim() ?? "");
+  const resolvedEmail = sessionEmail || email?.trim() || "";
+  const autoCheckStarted = useRef(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void tenantClient.getSession().then((res) => {
+      if (cancelled) return;
+      const nextEmail = res.data?.user?.email?.trim();
+      if (nextEmail) setSessionEmail(nextEmail);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [tenantClient]);
+
+  const continueAfterVerified = useCallback(async () => {
+    const sessionRes = await tenantClient.getSession();
+    const sessionUser = sessionRes.data?.user;
+    if (!sessionUser?.emailVerified) {
+      setFeedback({
+        tone: "info",
+        message:
+          "Email belum terverifikasi. Buka tautan di email, lalu coba lagi.",
+      });
+      return;
+    }
+    if (hasActiveOAuthAuthorizeQuery()) {
+      const url = await resumeOAuthAuthorization(tenantClient, "postLogin");
+      if (url) {
+        navigateAfterAuth(undefined, url);
+        return;
+      }
+    }
+    if (redirectTo && redirectTo.trim().length > 0) {
+      navigateAfterAuth(redirectTo);
+      return;
+    }
+    void navigate({
+      to: buildTenantRoutePath(context, "login") as never,
+    });
+  }, [context, navigate, redirectTo, tenantClient]);
+
+  useEffect(() => {
+    if (!autoCheck || autoCheckStarted.current) return;
+    autoCheckStarted.current = true;
+    void continueAfterVerified();
+  }, [autoCheck, continueAfterVerified]);
+
+  async function handleResend() {
+    if (!resolvedEmail) {
+      setFeedback({
+        tone: "destructive",
+        message: "Alamat email tidak ditemukan. Masuk kembali untuk mengirim ulang.",
+      });
+      return;
+    }
+    setSending(true);
+    setFeedback(null);
+    try {
+      const callbackURL = new URL(
+        buildTenantRoutePath(context, "verify-email"),
+        window.location.origin,
+      );
+      callbackURL.searchParams.set("checked", "1");
+      callbackURL.searchParams.set("email", resolvedEmail);
+      if (redirectTo) callbackURL.searchParams.set("redirect", redirectTo);
+      const current = new URLSearchParams(window.location.search);
+      for (const [key, value] of current.entries()) {
+        if (!callbackURL.searchParams.has(key)) {
+          callbackURL.searchParams.append(key, value);
+        }
+      }
+      const res = await tenantClient.sendVerificationEmail({
+        email: resolvedEmail,
+        callbackURL: callbackURL.toString(),
+      });
+      if (res.error) {
+        const message = res.error.message || "Gagal mengirim email verifikasi.";
+        const remaining = readResendCooldownRemaining(message);
+        if (remaining) resendCooldown.start(remaining);
+        setFeedback({
+          tone: "destructive",
+          message,
+        });
+        return;
+      }
+      resendCooldown.start(cooldownSeconds);
+      setFeedback({
+        tone: "success",
+        message: `Tautan verifikasi dikirim ke ${resolvedEmail}.`,
+      });
+    } catch (err) {
+      setFeedback({
+        tone: "destructive",
+        message:
+          err instanceof Error
+            ? err.message
+            : "Gagal mengirim email verifikasi.",
+      });
+    } finally {
+      setSending(false);
+    }
+  }
+
+  const verificationEnabled = isTenantFeatureActive(config, "emailVerification");
+
+  return renderTenantShell({
+    embedded,
+    tenantSlug,
+    title: "Verifikasi Email",
+    subtitle: "Selesaikan verifikasi email sebelum melanjutkan.",
+    children: loading || error ? (
+      <TenantConfigState loading={loading} error={error} onRetry={reload} />
+    ) : !verificationEnabled ? (
+      <Alert color="warning" variant="soft">
+        <ShieldAlert className="h-4 w-4" />
+        <AlertTitle className="text-sm">Verifikasi Email Tidak Aktif</AlertTitle>
+        <AlertDescription className="text-xs">
+          Aplikasi ini tidak mewajibkan verifikasi email.
+        </AlertDescription>
+      </Alert>
+    ) : (
+      <VerifyEmailPanel
+        email={resolvedEmail}
+        showHeading={false}
+        feedback={feedback}
+        sending={sending}
+        checking={checking}
+        cooldownRemaining={resendCooldown.remaining}
+        onResend={() => void handleResend()}
+        onContinue={() => {
+          setChecking(true);
+          void continueAfterVerified().finally(() => setChecking(false));
+        }}
+        onUseAnotherAccount={() => {
+          void tenantClient.signOut().finally(() => {
+            void navigate({
+              to: buildTenantRoutePath(context, "login") as never,
+            });
+          });
+        }}
+      />
     ),
   });
 }

@@ -24,6 +24,8 @@ export interface AuthUILocalization {
   forgotPasswordDescription: string;
   twoFactorTitle: string;
   twoFactorDescription: string;
+  verifyEmailTitle: string;
+  verifyEmailDescription: string;
   signOutLabel: string;
   accountSettingsLabel: string;
 }
@@ -51,6 +53,9 @@ const DEFAULT_LOCALIZATION: AuthUILocalization = {
   twoFactorTitle: "Verifikasi Two-Factor (2FA)",
   twoFactorDescription:
     "Masukkan kode TOTP 6 digit atau backup recovery code Anda.",
+  verifyEmailTitle: "Verifikasi Email",
+  verifyEmailDescription:
+    "Akun berhasil masuk. Verifikasi alamat email sebelum melanjutkan.",
   signOutLabel: "Keluar",
   accountSettingsLabel: "Account Settings",
 };

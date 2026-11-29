@@ -2,6 +2,7 @@ import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
 import { CheckCircle2, Moon, Sun } from "lucide-react";
 import { BETTER_AUTH_FEATURES } from "@/config/better-auth.config";
 import { resolveAuthenticatedHome } from "@/lib/console-home";
+import { isEmailVerificationRequired } from "@/lib/email-verification";
 import { ensureConsoleSessionUser } from "@/lib/console-session";
 import { resolveTenantFromHostname } from "@/lib/tenant-context";
 import { cn } from "@/lib/utils";
@@ -159,7 +160,22 @@ export const Route = createFileRoute("/_auth")({
     const user =
       useAuthStore.getState().user ?? (await ensureConsoleSessionUser());
     if (user) {
-      throw redirect({ href: await resolveAuthenticatedHome() });
+      const mustVerify =
+        user.emailVerified === false &&
+        isEmailVerificationRequired(useAuthConfigStore.getState().features);
+      const onVerifyEmail = location.pathname === "/verify-email";
+      if (mustVerify && !onVerifyEmail) {
+        throw redirect({
+          to: "/verify-email",
+          search: {
+            email: user.email,
+            redirect: `${location.pathname}${location.searchStr}`,
+          },
+        });
+      }
+      if (!mustVerify) {
+        throw redirect({ href: await resolveAuthenticatedHome() });
+      }
     }
   },
   component: AuthLayoutComponent,
