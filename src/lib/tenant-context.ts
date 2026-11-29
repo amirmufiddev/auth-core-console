@@ -298,14 +298,30 @@ export function resolveOAuthAwareReturnTo(redirectTo?: string): string | undefin
   return trimmed ? sanitizeRelativeRedirect(trimmed) : undefined;
 }
 
-export function oauthAuthorizeSearchFromWindow(
+export type OAuthAuthorizeSearchValue = string | string[];
+
+export type OAuthAuthorizeSearch = Record<string, OAuthAuthorizeSearchValue>;
+
+/**
+ * Query OAuth yang ditandatangani memakai `ba_param` berulang.
+ * Nilai terakhir tidak boleh menimpa nilai sebelumnya, karena signature
+ * dihitung dari seluruh nama parameter.
+ */
+export function oauthAuthorizeSearchFromRaw(
+  search: string,
   extra?: Record<string, string | undefined>,
-): Record<string, string> {
-  const merged: Record<string, string> = {};
-  if (typeof window !== "undefined") {
-    for (const [key, value] of new URLSearchParams(window.location.search)) {
-      merged[key] = value;
-    }
+): OAuthAuthorizeSearch {
+  const grouped = new Map<string, string[]>();
+  const raw = search.startsWith("?") ? search.slice(1) : search;
+  for (const [key, value] of new URLSearchParams(raw)) {
+    const current = grouped.get(key);
+    if (current) current.push(value);
+    else grouped.set(key, [value]);
+  }
+
+  const merged: OAuthAuthorizeSearch = {};
+  for (const [key, values] of grouped) {
+    merged[key] = values.length === 1 ? values[0] : values;
   }
   if (extra) {
     for (const [key, value] of Object.entries(extra)) {
@@ -313,6 +329,13 @@ export function oauthAuthorizeSearchFromWindow(
     }
   }
   return merged;
+}
+
+export function oauthAuthorizeSearchFromWindow(
+  extra?: Record<string, string | undefined>,
+): OAuthAuthorizeSearch {
+  const raw = typeof window !== "undefined" ? window.location.search : "";
+  return oauthAuthorizeSearchFromRaw(raw, extra);
 }
 
 export function sanitizeOAuthRedirectUrl(value?: string): string | null {

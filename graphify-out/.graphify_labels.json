@@ -52,6 +52,7 @@
   "50": "compilerOptions",
   "51": "AGENT.md",
   "52": "routes.test.mjs",
+  "53": "audit.tsx",
   "54": "package.json",
   "55": "AuthView",
   "56": "Task 7 Report — Console permission gates",
@@ -82,12 +83,8 @@
   "81": "input-group.tsx",
   "82": "kbd.tsx",
   "83": "schema.ts",
-  "85": "cleave.tsx",
-  "86": "console-session.ts",
-  "89": "Header.tsx",
+  "84": "ChangePortalTenantPlanResult",
   "90": "login.tsx",
-  "91": "RegisterEmailForm.tsx",
-  "93": "schema.ts",
   "94": "schema.ts",
   "95": "console-session.ts"
 }
