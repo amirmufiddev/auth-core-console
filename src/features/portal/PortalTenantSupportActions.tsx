@@ -6,7 +6,7 @@ import { Ban, CheckCircle2, Layers } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import {
-  TENANT_TIER_OPTIONS,
+  listTenantTierOptions,
   type TenantRecord,
   type TenantStatus,
   adminUpdateTenantStatus,
@@ -177,7 +177,7 @@ export function PortalTenantSupportActions({
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      {TENANT_TIER_OPTIONS.map((tier) => (
+                      {listTenantTierOptions().map((tier) => (
                         <SelectItem key={tier.id} value={tier.id}>
                           {tier.name} — {tier.description}
                         </SelectItem>

@@ -1,5 +1,12 @@
 import { apiRequest, isExternalBackendConfigured } from "@/api/client";
-import { TENANT_TIER_OPTIONS, getMyTenant } from "@/api/tenant-service";
+import { getMyTenant } from "@/api/tenant-service";
+import {
+  createLocalTier,
+  deleteLocalTier,
+  listLocalTiers,
+  updateLocalTier,
+  type CreateLocalTierInput,
+} from "@/api/tier-catalog-local";
 import { BETTER_AUTH_FEATURES } from "@/config/better-auth.config";
 
 export type AuthFeatureStatus = "active" | "disabled" | "coming_soon";
@@ -80,6 +87,8 @@ export interface PublicPricingCatalog {
 export interface UpdateTierPricingPayload {
   name?: string;
   description?: string | null;
+  sortOrder?: number;
+  isDefault?: boolean;
   monthlyPrice?: number;
   yearlyPrice?: number;
   currency?: string;
@@ -88,6 +97,8 @@ export interface UpdateTierPricingPayload {
   maxOAuthClients?: number | null;
   ctaLabel?: string | null;
 }
+
+export type CreateTierPayload = CreateLocalTierInput;
 
 export interface TenantFeatureConfigView {
   featureId: string;
@@ -132,100 +143,6 @@ const localFeatures: AdminFeatureRecord[] = BETTER_AUTH_FEATURES.map((f) => ({
   updatedAt: new Date().toISOString(),
 }));
 
-const LOCAL_TIER_PRICING_DEFAULTS: Record<
-  string,
-  Pick<
-    AdminTierRecord,
-    | "monthlyPrice"
-    | "yearlyPrice"
-    | "currency"
-    | "isPopular"
-    | "isCustomPrice"
-    | "maxOAuthClients"
-    | "ctaLabel"
-  >
-> = {
-  tier_free: {
-    monthlyPrice: 0,
-    yearlyPrice: 0,
-    currency: "IDR",
-    isPopular: false,
-    isCustomPrice: false,
-    maxOAuthClients: 1,
-    ctaLabel: "Mulai Gratis",
-  },
-  tier_basic: {
-    monthlyPrice: 199000,
-    yearlyPrice: 1910000,
-    currency: "IDR",
-    isPopular: false,
-    isCustomPrice: false,
-    maxOAuthClients: null,
-    ctaLabel: "Pilih Basic",
-  },
-  tier_business: {
-    monthlyPrice: 499000,
-    yearlyPrice: 4790000,
-    currency: "IDR",
-    isPopular: true,
-    isCustomPrice: false,
-    maxOAuthClients: null,
-    ctaLabel: "Pilih Business",
-  },
-  tier_enterprise: {
-    monthlyPrice: 0,
-    yearlyPrice: 0,
-    currency: "IDR",
-    isPopular: false,
-    isCustomPrice: true,
-    maxOAuthClients: null,
-    ctaLabel: "Hubungi Sales",
-  },
-};
-
-const localTiers: AdminTierRecord[] = TENANT_TIER_OPTIONS.map((t, idx) => {
-  const defaultCodes =
-    t.id === "tier_free"
-      ? ["emailAndPassword", "emailVerification", "sessionManagement", "rateLimit"]
-      : t.id === "tier_basic"
-        ? [
-            "emailAndPassword",
-            "emailVerification",
-            "sessionManagement",
-            "rateLimit",
-            "twoFactor",
-            "magicLink",
-            "emailOTP",
-            "apiKey",
-            "socialGoogle",
-            "socialGithub",
-          ]
-        : BETTER_AUTH_FEATURES.map((f) => f.id);
-  const pricing = LOCAL_TIER_PRICING_DEFAULTS[t.id] ?? {
-    monthlyPrice: 0,
-    yearlyPrice: 0,
-    currency: "IDR",
-    isPopular: false,
-    isCustomPrice: false,
-    maxOAuthClients: null,
-    ctaLabel: `Pilih ${t.name}`,
-  };
-
-  return {
-    id: t.id,
-    code: t.id.replace(/^tier_/, ""),
-    name: t.name,
-    description: t.description,
-    sortOrder: idx,
-    isDefault: t.id === "tier_free",
-    ...pricing,
-    featureIds: [...defaultCodes],
-    featureCodes: [...defaultCodes],
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  };
-});
-
 const localTenantConfigs = new Map<string, Map<string, TenantFeatureConfigView>>();
 
 export async function adminListFeatures(): Promise<AdminFeatureRecord[]> {
@@ -263,11 +180,31 @@ export async function adminListTiers(): Promise<AdminTierRecord[]> {
   if (isExternalBackendConfigured()) {
     return apiRequest<AdminTierRecord[]>("/api/admin/tiers");
   }
-  return localTiers.map((t) => ({
-    ...t,
-    featureIds: [...t.featureIds],
-    featureCodes: [...t.featureCodes],
-  }));
+  return listLocalTiers();
+}
+
+export async function adminCreateTier(
+  payload: CreateTierPayload,
+): Promise<{ tier: AdminTierRecord; catalogVersion: number }> {
+  if (isExternalBackendConfigured()) {
+    return apiRequest("/api/admin/tiers", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  }
+  return { tier: createLocalTier(payload), catalogVersion: Date.now() };
+}
+
+export async function adminDeleteTier(
+  tierId: string,
+): Promise<{ deleted: true; tierId: string; catalogVersion: number }> {
+  if (isExternalBackendConfigured()) {
+    return apiRequest(`/api/admin/tiers/${encodeURIComponent(tierId)}`, {
+      method: "DELETE",
+    });
+  }
+  deleteLocalTier(tierId);
+  return { deleted: true, tierId, catalogVersion: Date.now() };
 }
 
 export async function adminUpdateTierFeatures(
@@ -284,13 +221,10 @@ export async function adminUpdateTierFeatures(
       body: JSON.stringify({ features }),
     });
   }
-  const tier = localTiers.find((t) => t.id === tierId);
-  if (!tier) {
-    throw new Error(`Tier '${tierId}' tidak ditemukan.`);
-  }
-  tier.featureIds = [...features];
-  tier.featureCodes = [...features];
-  tier.updatedAt = new Date().toISOString();
+  updateLocalTier(tierId, {
+    featureIds: [...features],
+    featureCodes: [...features],
+  });
   return { tierId, featureIds: [...features], catalogVersion: Date.now() };
 }
 
@@ -307,40 +241,8 @@ export async function adminUpdateTierPricing(
       },
     );
   }
-  const tier = localTiers.find((t) => t.id === tierId);
-  if (!tier) {
-    throw new Error(`Tier '${tierId}' tidak ditemukan.`);
-  }
-  const now = new Date().toISOString();
-  if (payload.isPopular === true) {
-    for (const item of localTiers) {
-      if (item.id !== tierId && item.isPopular) {
-        item.isPopular = false;
-        item.updatedAt = now;
-      }
-    }
-  }
-  if (payload.name !== undefined) tier.name = payload.name;
-  if (payload.description !== undefined) tier.description = payload.description;
-  if (payload.monthlyPrice !== undefined) tier.monthlyPrice = payload.monthlyPrice;
-  if (payload.yearlyPrice !== undefined) tier.yearlyPrice = payload.yearlyPrice;
-  if (payload.currency !== undefined) tier.currency = payload.currency;
-  if (payload.isPopular !== undefined) tier.isPopular = payload.isPopular;
-  if (payload.isCustomPrice !== undefined) tier.isCustomPrice = payload.isCustomPrice;
-  if (payload.maxOAuthClients !== undefined) {
-    tier.maxOAuthClients = payload.maxOAuthClients;
-  }
-  if (payload.ctaLabel !== undefined) tier.ctaLabel = payload.ctaLabel;
-  tier.updatedAt = now;
-
-  return {
-    tier: {
-      ...tier,
-      featureIds: [...tier.featureIds],
-      featureCodes: [...tier.featureCodes],
-    },
-    catalogVersion: Date.now(),
-  };
+  const tier = updateLocalTier(tierId, payload);
+  return { tier, catalogVersion: Date.now() };
 }
 
 export async function getPublicPricingPlans(): Promise<PublicPricingCatalog> {
@@ -348,7 +250,7 @@ export async function getPublicPricingPlans(): Promise<PublicPricingCatalog> {
     return apiRequest<PublicPricingCatalog>("/api/public/pricing-plans");
   }
   return {
-    tiers: [...localTiers]
+    tiers: listLocalTiers()
       .sort((a, b) => a.sortOrder - b.sortOrder)
       .map((t) => ({
         code: t.code,
@@ -391,8 +293,8 @@ export async function getPortalTenantFeatures(
   } catch {
     // fallback to default free tier when tenant record is unavailable
   }
-  const activeTier =
-    localTiers.find((t) => t.id === tenantTierId) ?? localTiers[0];
+  const tiers = listLocalTiers();
+  const activeTier = tiers.find((t) => t.id === tenantTierId) ?? tiers[0];
 
   let map = localTenantConfigs.get(tenantId);
   if (!map) {

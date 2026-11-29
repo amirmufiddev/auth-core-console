@@ -14,7 +14,7 @@ import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import {
   type BillingRecord,
-  TENANT_TIER_OPTIONS,
+  listTenantTierOptions,
   adminCreateBillingRecord,
   adminListBillingRecords,
   adminListTenants,
@@ -370,7 +370,7 @@ export function AdminBillingPage({
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Semua Tier</SelectItem>
-                {TENANT_TIER_OPTIONS.map((tier) => (
+                {listTenantTierOptions().map((tier) => (
                   <SelectItem key={tier.id} value={tier.id}>
                     {tier.name}
                   </SelectItem>
@@ -479,7 +479,7 @@ export function AdminBillingPage({
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        {TENANT_TIER_OPTIONS.map((tier) => (
+                        {listTenantTierOptions().map((tier) => (
                           <SelectItem key={tier.id} value={tier.id}>
                             {tier.name}
                           </SelectItem>

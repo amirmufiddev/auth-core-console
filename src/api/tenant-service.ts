@@ -5,6 +5,11 @@ import {
   isExternalBackendConfigured,
 } from "@/api/client";
 import type { TenantFeatureConfigView } from "@/api/feature-tier-service";
+import {
+  getLocalDefaultTierId,
+  getLocalTierMaxOAuthClients,
+  listLocalTiers,
+} from "@/api/tier-catalog-local";
 import type { TenantShellMode } from "@/lib/console-shell";
 
 export type TenantStatus = "active" | "suspended";
@@ -258,28 +263,13 @@ export interface TenantTierOption {
   description: string;
 }
 
-export const TENANT_TIER_OPTIONS: TenantTierOption[] = [
-  {
-    id: "tier_free",
-    name: "Free",
-    description: "Autentikasi inti & maksimal 1 OAuth client.",
-  },
-  {
-    id: "tier_basic",
-    name: "Basic",
-    description: "2FA, magic link, email OTP, API key & social dasar.",
-  },
-  {
-    id: "tier_business",
-    name: "Business",
-    description: "Semua social provider, passkey, SIWE & multi OAuth client.",
-  },
-  {
-    id: "tier_enterprise",
-    name: "Enterprise",
-    description: "SSO, SCIM, MCP, Agent Auth & kapabilitas penuh.",
-  },
-];
+export function listTenantTierOptions(): TenantTierOption[] {
+  return listLocalTiers().map((tier) => ({
+    id: tier.id,
+    name: tier.name,
+    description: tier.description ?? "",
+  }));
+}
 
 export const FREE_TIER_ID = "tier_free";
 export const FREE_TIER_MAX_OAUTH_CLIENTS = 1;
@@ -354,7 +344,7 @@ export function isValidOAuthRedirectUri(uri: string): boolean {
 }
 
 export function getTierLabel(tierId: string): string {
-  return TENANT_TIER_OPTIONS.find((item) => item.id === tierId)?.name ?? tierId;
+  return listTenantTierOptions().find((item) => item.id === tierId)?.name ?? tierId;
 }
 
 export function formatCurrency(amount: number, currency = "IDR"): string {
@@ -857,8 +847,7 @@ export async function getTenantOverview(
   return {
     tenant,
     quotas: {
-      maxOAuthClients:
-        tenant.tierId === FREE_TIER_ID ? FREE_TIER_MAX_OAUTH_CLIENTS : null,
+      maxOAuthClients: getLocalTierMaxOAuthClients(tenant.tierId),
       apiKeyAllowed: apiKeyFeature?.allowedInTier ?? false,
       apiKeyEnabled: apiKeyFeature?.enabled ?? false,
     },
@@ -982,7 +971,7 @@ export async function createMyTenant(input: {
     name: input.name.trim(),
     slug,
     ownerUserId: "usr_01",
-    tierId: FREE_TIER_ID,
+    tierId: getLocalDefaultTierId(),
     status: "active",
     billingStatus: "active",
     configVersion: 1,
@@ -1076,12 +1065,13 @@ export async function createTenantOAuthClient(
   const existingCount = db.oauthClients.filter(
     (c) => c.tenantId === tenantId,
   ).length;
+  const oauthLimit = getLocalTierMaxOAuthClients(tenant.tierId);
   if (
-    tenant.tierId === FREE_TIER_ID &&
-    existingCount >= FREE_TIER_MAX_OAUTH_CLIENTS
+    typeof oauthLimit === "number" &&
+    existingCount >= oauthLimit
   ) {
     throw new Error(
-      "Tier Free hanya mengizinkan maksimal 1 OAuth client per aplikasi.",
+      `Paket ini mengizinkan maksimal ${oauthLimit} OAuth client per aplikasi.`,
     );
   }
 
@@ -1613,7 +1603,7 @@ export async function adminCreateTenant(input: {
     name: input.name.trim(),
     slug,
     ownerUserId: input.ownerUserId.trim(),
-    tierId: input.tierId || FREE_TIER_ID,
+    tierId: input.tierId || getLocalDefaultTierId(),
     status: "active",
     billingStatus: input.billingStatus ?? "active",
     configVersion: 1,

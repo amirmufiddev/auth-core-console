@@ -18,7 +18,7 @@ import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { listUsers } from "@/api/auth-service";
 import {
-  TENANT_TIER_OPTIONS,
+  listTenantTierOptions,
   type TenantRecord,
   type TenantStatus,
   adminCreateTenant,
@@ -489,7 +489,7 @@ export function AdminTenantsPage({
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Semua Tier</SelectItem>
-                {TENANT_TIER_OPTIONS.map((tier) => (
+                {listTenantTierOptions().map((tier) => (
                   <SelectItem key={tier.id} value={tier.id}>
                     {tier.name}
                   </SelectItem>
@@ -610,7 +610,7 @@ export function AdminTenantsPage({
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        {TENANT_TIER_OPTIONS.map((tier) => (
+                        {listTenantTierOptions().map((tier) => (
                           <SelectItem key={tier.id} value={tier.id}>
                             {tier.name}
                           </SelectItem>
@@ -702,7 +702,7 @@ export function AdminTenantsPage({
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      {TENANT_TIER_OPTIONS.map((tier) => (
+                      {listTenantTierOptions().map((tier) => (
                         <SelectItem key={tier.id} value={tier.id}>
                           {tier.name} — {tier.description}
                         </SelectItem>
