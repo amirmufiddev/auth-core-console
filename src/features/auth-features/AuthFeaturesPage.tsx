@@ -40,6 +40,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -590,9 +591,8 @@ export function AuthFeaturesPage({
                             </Badge>
                           )}
                         </div>
-                        <Input
+                        <PasswordInput
                           id={`cfg-${field.key}`}
-                          type="password"
                           autoComplete="new-password"
                           placeholder={
                             secretsConfigured

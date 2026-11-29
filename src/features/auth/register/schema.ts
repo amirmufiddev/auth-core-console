@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { FeatureConfigMap } from "@/config/better-auth.config";
+import { firstUnmetPasswordRequirement } from "@/components/ui/password-requirements";
 
 export interface RegisterSchemaOptions {
   minPasswordLength?: number;
@@ -27,8 +28,18 @@ export function buildRegisterSchema(options?: RegisterSchemaOptions) {
     username: z.string().optional(),
     password: z
       .string()
-      .min(min, `Kata sandi minimal ${min} karakter`)
-      .max(max, `Kata sandi maksimal ${max} karakter`),
+      .superRefine((password, ctx) => {
+        const message = firstUnmetPasswordRequirement(password, {
+          minLength: min,
+          maxLength: max,
+        });
+        if (message) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message,
+          });
+        }
+      }),
   });
 }
 

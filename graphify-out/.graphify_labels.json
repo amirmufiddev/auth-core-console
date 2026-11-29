@@ -84,5 +84,7 @@
   "82": "kbd.tsx",
   "83": "schema.ts",
   "84": "account.tsx",
-  "85": "cleave.tsx"
+  "85": "cleave.tsx",
+  "86": "console-session.ts",
+  "87": "onboarding.tsx"
 }

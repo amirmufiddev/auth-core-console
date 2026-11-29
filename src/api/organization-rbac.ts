@@ -15,6 +15,13 @@ export interface CatalogPermission {
   resource: string;
   action: string;
   displayName: string;
+  system?: boolean;
+}
+
+export function canDeleteOrganizationPermission(permission: {
+  system?: boolean;
+}): boolean {
+  return permission.system !== true;
 }
 
 export interface OrganizationCatalog {

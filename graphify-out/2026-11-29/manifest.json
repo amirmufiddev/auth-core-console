@@ -735,13 +735,13 @@
     "semantic_hash": ""
   },
   "src/routes/__root.tsx": {
-    "mtime": 1795903701.3715606,
-    "ast_hash": "26b0d736aef4709c581510b9b118c90f",
+    "mtime": 1795912640.6147046,
+    "ast_hash": "4ea9d6774c594fed2271a72b6baab73e",
     "semantic_hash": ""
   },
   "src/routes/_auth.tsx": {
-    "mtime": 1795911919.4967284,
-    "ast_hash": "6048540d91a6e5724c579fad49a69bf2",
+    "mtime": 1795912643.015473,
+    "ast_hash": "e544200e65a9fcc2c9af236e234b1ed7",
     "semantic_hash": ""
   },
   "src/routes/_auth/auth/accept-invitation.$invitationId.tsx": {
@@ -780,8 +780,8 @@
     "semantic_hash": ""
   },
   "src/routes/_authenticated.tsx": {
-    "mtime": 1795729623.7469113,
-    "ast_hash": "baf286e2134e6b529771243d0d9749c2",
+    "mtime": 1795912643.262723,
+    "ast_hash": "7cbec48e24b8baf407c35e08e484946e",
     "semantic_hash": ""
   },
   "src/routes/_authenticated/account.tsx": {
@@ -850,8 +850,8 @@
     "semantic_hash": ""
   },
   "src/routes/index.tsx": {
-    "mtime": 1795729623.7530394,
-    "ast_hash": "603aeb1efeec17b366dd18ccfdf54326",
+    "mtime": 1795912642.980721,
+    "ast_hash": "9e7399d2447f1c02da8f9c136cc37f32",
     "semantic_hash": ""
   },
   "src/routes/t/$tenantSlug/accept-invitation.$invitationId.tsx": {
@@ -1382,6 +1382,11 @@
   "src/routes/pricing.tsx": {
     "mtime": 1795805560.8230498,
     "ast_hash": "173744e50f57dbd43396b6cc284e8c99",
+    "semantic_hash": ""
+  },
+  "src/lib/console-session.ts": {
+    "mtime": 1795912640.0087006,
+    "ast_hash": "4678e83121e4264d626e357f63d1a042",
     "semantic_hash": ""
   }
 }

@@ -48,14 +48,24 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { firstUnmetPasswordRequirement } from "@/components/ui/password-requirements";
 
 const changePasswordSchema = z
   .object({
     currentPassword: z.string().min(4, "Kata sandi saat ini wajib diisi"),
-    newPassword: z.string().min(8, "Kata sandi baru minimal 8 karakter"),
-    confirmPassword: z.string().min(8, "Konfirmasi kata sandi wajib diisi"),
+    newPassword: z.string().superRefine((password, ctx) => {
+      const message = firstUnmetPasswordRequirement(password);
+      if (message) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message,
+        });
+      }
+    }),
+    confirmPassword: z.string().min(1, "Konfirmasi kata sandi wajib diisi"),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
     message: "Konfirmasi kata sandi tidak cocok",
@@ -109,9 +119,9 @@ export function ChangePasswordCard() {
         <CardContent className="space-y-4 pt-4">
           <div className="space-y-1.5">
             <Label htmlFor="ba-cur-pass">Kata Sandi Saat Ini</Label>
-            <Input
+            <PasswordInput
               id="ba-cur-pass"
-              type="password"
+              autoComplete="current-password"
               {...form.register("currentPassword")}
             />
             {form.formState.errors.currentPassword && (
@@ -123,9 +133,10 @@ export function ChangePasswordCard() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label htmlFor="ba-new-pass">Kata Sandi Baru</Label>
-              <Input
+              <PasswordInput
                 id="ba-new-pass"
-                type="password"
+                autoComplete="new-password"
+                showRequirements
                 {...form.register("newPassword")}
               />
               {form.formState.errors.newPassword && (
@@ -136,9 +147,9 @@ export function ChangePasswordCard() {
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="ba-conf-pass">Konfirmasi Kata Sandi Baru</Label>
-              <Input
+              <PasswordInput
                 id="ba-conf-pass"
-                type="password"
+                autoComplete="new-password"
                 {...form.register("confirmPassword")}
               />
               {form.formState.errors.confirmPassword && (
@@ -311,9 +322,9 @@ export function TwoFactorCard() {
           </DialogHeader>
           <div className="space-y-2">
             <Label htmlFor="ba-2fa-pwd">Kata Sandi</Label>
-            <Input
+            <PasswordInput
               id="ba-2fa-pwd"
-              type="password"
+              autoComplete="current-password"
               value={passwordInput}
               onChange={(e) => setPasswordInput(e.target.value)}
             />

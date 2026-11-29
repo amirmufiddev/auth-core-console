@@ -3,6 +3,8 @@ import { Loader2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
+import { buildPasswordRequirements } from "@/components/ui/password-requirements";
 import { Label } from "@/components/ui/label";
 import {
   buildRegisterSchema,
@@ -39,6 +41,8 @@ export function RegisterEmailForm({
   });
 
   const minLen = schemaOptions?.minPasswordLength ?? 8;
+  const maxLen = schemaOptions?.maxPasswordLength ?? 128;
+  const passwordRequirements = buildPasswordRequirements(minLen, maxLen);
   const resolvedPlaceholder =
     passwordPlaceholder ?? `Minimal ${minLen} karakter`;
 
@@ -95,11 +99,12 @@ export function RegisterEmailForm({
 
       <div className="space-y-1.5">
         <Label htmlFor={`${idPrefix}-password`}>Kata Sandi</Label>
-        <Input
+        <PasswordInput
           id={`${idPrefix}-password`}
-          type="password"
           autoComplete="new-password"
           placeholder={resolvedPlaceholder}
+          showRequirements
+          requirements={passwordRequirements}
           {...form.register("password")}
         />
         {form.formState.errors.password && (

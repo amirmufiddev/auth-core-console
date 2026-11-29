@@ -1,6 +1,7 @@
 import { Icon } from "@iconify/react";
 import { Sparkles, UserCheck, Wallet } from "lucide-react";
 import { type BetterAuthFeatureId } from "@/config/better-auth.config";
+import { cn } from "@/lib/utils";
 import { resolvePostAuthRedirect } from "@/lib/console-home";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useAuthUI } from "@/components/better-auth/auth-ui-provider";
@@ -88,11 +89,7 @@ export const SOCIAL_PROVIDER_CATALOG: Array<{
   },
 ];
 
-export function ProviderButtons({
-  redirectTo,
-}: {
-  redirectTo?: string;
-}) {
+export function ProviderButtons({ redirectTo }: { redirectTo?: string }) {
   const { features, navigate } = useAuthUI();
   const signInWithSocial = useAuthStore((s) => s.signInWithSocial);
   const signInAnonymous = useAuthStore((s) => s.signInAnonymous);
@@ -130,20 +127,36 @@ export function ProviderButtons({
   return (
     <div className="grid grid-cols-1 gap-2">
       {activeSocials.length > 0 && (
-        <div className="grid grid-cols-1 gap-2">
-          {activeSocials.map((social) => (
-            <Button
-              key={social.id}
-              type="button"
-              className="h-11 w-full rounded-lg border-border bg-card text-default-700 hover:bg-default-200 hover:text-default-700"
-              color="secondary"
-              variant="outline"
-              onClick={() => void handleSocial(social.provider, social.id)}
-            >
-              <Icon icon={social.icon} className="mr-2 h-6 w-6 shrink-0" />
-              Sign in with {social.label}
-            </Button>
-          ))}
+        <div
+          className={cn(
+            "grid gap-2",
+            activeSocials.length === 1 ? "grid-cols-1" : "grid-cols-2",
+          )}
+        >
+          {activeSocials.map((social, index) => {
+            const isLoneLastRow =
+              activeSocials.length > 1 &&
+              activeSocials.length % 2 === 1 &&
+              index === activeSocials.length - 1;
+
+            return (
+              <Button
+                key={social.id}
+                type="button"
+                className={cn(
+                  "h-11 w-full rounded-lg border-border bg-card text-default-700 hover:bg-default-200 hover:text-default-700",
+                  isLoneLastRow &&
+                    "col-span-2 w-[calc(50%-0.25rem)] justify-self-center",
+                )}
+                color="secondary"
+                variant="outline"
+                onClick={() => void handleSocial(social.provider, social.id)}
+              >
+                <Icon icon={social.icon} className="mr-2 h-6 w-6 shrink-0" />
+                Sign in with {social.label}
+              </Button>
+            );
+          })}
         </div>
       )}
 

@@ -45,6 +45,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -605,9 +606,8 @@ export function TenantLoginPage({
                     </div>
                     <div className="space-y-1.5">
                       <Label htmlFor="tenant-login-password">Kata Sandi</Label>
-                      <Input
+                      <PasswordInput
                         id="tenant-login-password"
-                        type="password"
                         required
                         autoComplete="current-password"
                         placeholder="••••••••"

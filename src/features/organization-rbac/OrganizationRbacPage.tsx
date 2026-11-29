@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import {
+  canDeleteOrganizationPermission,
   createOrganizationPermission,
   createOrganizationRole,
   createOrganizationRoleTemplate,
@@ -1039,18 +1040,20 @@ function CatalogWorkspace({
                               >
                                 <Pencil className="h-3.5 w-3.5" />
                               </Button>
-                              <Button
-                                type="button"
-                                size="icon"
-                                variant="ghost"
-                                color="destructive"
-                                className="h-7 w-7"
-                                onClick={() => setDeleteId(permission.id)}
-                                aria-label={`Hapus ${permission.code}`}
-                                title="Hapus permission"
-                              >
-                                <Trash2 className="h-3.5 w-3.5" />
-                              </Button>
+                              {canDeleteOrganizationPermission(permission) ? (
+                                <Button
+                                  type="button"
+                                  size="icon"
+                                  variant="ghost"
+                                  color="destructive"
+                                  className="h-7 w-7"
+                                  onClick={() => setDeleteId(permission.id)}
+                                  aria-label={`Hapus ${permission.code}`}
+                                  title="Hapus permission"
+                                >
+                                  <Trash2 className="h-3.5 w-3.5" />
+                                </Button>
+                              ) : null}
                             </div>
                           )}
                         </div>

@@ -39,8 +39,7 @@ export interface TenantRegisterAlternativesProps {
 }
 
 export type RegisterAlternativeMethodsProps =
-  | PlatformRegisterAlternativesProps
-  | TenantRegisterAlternativesProps;
+  PlatformRegisterAlternativesProps | TenantRegisterAlternativesProps;
 
 function platformHasAlternatives(props: PlatformRegisterAlternativesProps) {
   return (
@@ -60,7 +59,7 @@ export function RegisterAlternativeMethods(
     if (!showAlternatives) return null;
 
     return (
-      <div className="space-y-2">
+      <div className="space-y-5">
         {props.emailEnabled && (
           <div className="relative flex items-center justify-center">
             <Separator />
@@ -69,8 +68,10 @@ export function RegisterAlternativeMethods(
             </span>
           </div>
         )}
-        <PasskeyButton redirectTo={props.redirectTo} />
-        <ProviderButtons redirectTo={props.redirectTo} />
+        <div className="space-y-2">
+          <PasskeyButton redirectTo={props.redirectTo} />
+          <ProviderButtons redirectTo={props.redirectTo} />
+        </div>
       </div>
     );
   }

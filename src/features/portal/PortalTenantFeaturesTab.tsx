@@ -5,8 +5,6 @@ import {
   AlertTriangle,
   ArrowUpRight,
   CheckCircle2,
-  Eye,
-  EyeOff,
   KeyRound,
   Loader2,
   Lock,
@@ -45,6 +43,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -87,9 +86,6 @@ export function PortalTenantFeaturesTab({
     Record<string, string | number | boolean>
   >({});
   const [draftSecrets, setDraftSecrets] = useState<Record<string, string>>({});
-  const [revealedSecrets, setRevealedSecrets] = useState<
-    Record<string, boolean>
-  >({});
   const [clearSecretKeys, setClearSecretKeys] = useState<string[]>([]);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
@@ -215,7 +211,6 @@ export function PortalTenantFeaturesTab({
       }
     }
     setDraftSecrets(emptySecrets);
-    setRevealedSecrets({});
     setClearSecretKeys([]);
     setFieldErrors({});
   };
@@ -801,8 +796,6 @@ export function PortalTenantFeaturesTab({
                           Boolean(
                             configuringFeature.secretsConfigured[field.key],
                           ) && !markedForClear;
-                        const isRevealed = Boolean(revealedSecrets[field.key]);
-
                         return (
                           <div
                             key={field.key}
@@ -859,53 +852,29 @@ export function PortalTenantFeaturesTab({
                               )}
                             </div>
 
-                            <div className="relative">
-                              <Input
-                                id={`tenant-sec-${field.key}`}
-                                type={isRevealed ? "text" : "password"}
-                                autoComplete="new-password"
-                                className="pr-9 text-xs"
-                                placeholder={
-                                  isConfigured
-                                    ? "•••••••• (kosongkan untuk mempertahankan)"
-                                    : "Masukkan secret baru..."
+                            <PasswordInput
+                              id={`tenant-sec-${field.key}`}
+                              autoComplete="new-password"
+                              className="text-xs"
+                              placeholder={
+                                isConfigured
+                                  ? "•••••••• (kosongkan untuk mempertahankan)"
+                                  : "Masukkan secret baru..."
+                              }
+                              value={draftSecrets[field.key] ?? ""}
+                              onChange={(e) => {
+                                const nextVal = e.target.value;
+                                setDraftSecrets((prev) => ({
+                                  ...prev,
+                                  [field.key]: nextVal,
+                                }));
+                                if (nextVal.length > 0 && markedForClear) {
+                                  setClearSecretKeys((prev) =>
+                                    prev.filter((k) => k !== field.key),
+                                  );
                                 }
-                                value={draftSecrets[field.key] ?? ""}
-                                onChange={(e) => {
-                                  const nextVal = e.target.value;
-                                  setDraftSecrets((prev) => ({
-                                    ...prev,
-                                    [field.key]: nextVal,
-                                  }));
-                                  if (nextVal.length > 0 && markedForClear) {
-                                    setClearSecretKeys((prev) =>
-                                      prev.filter((k) => k !== field.key),
-                                    );
-                                  }
-                                }}
-                              />
-                              <button
-                                type="button"
-                                aria-label={
-                                  isRevealed
-                                    ? `Sembunyikan ${field.label}`
-                                    : `Lihat ${field.label}`
-                                }
-                                onClick={() =>
-                                  setRevealedSecrets((prev) => ({
-                                    ...prev,
-                                    [field.key]: !prev[field.key],
-                                  }))
-                                }
-                                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                              >
-                                {isRevealed ? (
-                                  <EyeOff className="h-3.5 w-3.5" />
-                                ) : (
-                                  <Eye className="h-3.5 w-3.5" />
-                                )}
-                              </button>
-                            </div>
+                              }}
+                            />
 
                             <div className="flex items-center justify-between gap-2">
                               <p className="text-[11px] text-muted-foreground">

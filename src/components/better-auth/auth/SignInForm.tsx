@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "@tanstack/react-router";
-import { Eye, EyeOff, KeyRound, ShieldCheck } from "lucide-react";
+import { KeyRound, ShieldCheck } from "lucide-react";
 import { useForm } from "react-hook-form";
 import {
   type LoginEmailValues,
@@ -15,6 +15,7 @@ import { useAuthUI } from "@/components/better-auth/auth-ui-provider";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 
@@ -29,7 +30,6 @@ export function SignInForm({
 }: SignInFormProps) {
   const { features, basePaths, navigate } = useAuthUI();
   const signInWithEmail = useAuthStore((s) => s.signInWithEmail);
-  const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
 
   const emailEnabled = Boolean(features.emailAndPassword?.enabled);
@@ -127,31 +127,11 @@ export function SignInForm({
           >
             Kata Sandi
           </Label>
-          <div className="relative">
-            <Input
-              id="ba-signin-pass"
-              type={showPassword ? "text" : "password"}
-              className="h-11 rounded-lg border-border/60 bg-surface-subtle pr-10 focus-visible:bg-card"
-              {...form.register("password")}
-            />
-            <Button
-              type="button"
-              variant="ghost"
-              color="secondary"
-              size="icon"
-              onClick={() => setShowPassword((prev) => !prev)}
-              aria-label={
-                showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"
-              }
-              className="absolute right-1.5 top-1/2 h-8 w-8 -translate-y-1/2 rounded-md text-muted-foreground"
-            >
-              {showPassword ? (
-                <EyeOff className="h-4 w-4" />
-              ) : (
-                <Eye className="h-4 w-4" />
-              )}
-            </Button>
-          </div>
+          <PasswordInput
+            id="ba-signin-pass"
+            className="h-11 rounded-lg border-border/60 bg-surface-subtle focus-visible:bg-card"
+            {...form.register("password")}
+          />
           {form.formState.errors.password && (
             <p className="text-xs text-destructive">
               {form.formState.errors.password.message}

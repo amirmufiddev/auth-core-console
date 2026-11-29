@@ -15,7 +15,7 @@ describe("buildRegisterSchema", () => {
     expect(result.success).toBe(false);
   });
 
-  it("menerima password sesuai batas", () => {
+  it("menolak password lemah (tanpa huruf besar / simbol)", () => {
     const schema = buildRegisterSchema({
       minPasswordLength: 10,
       maxPasswordLength: 64,
@@ -24,6 +24,19 @@ describe("buildRegisterSchema", () => {
       name: "Amir",
       email: "amir@example.com",
       password: "validpass12",
+    });
+    expect(result.success).toBe(false);
+  });
+
+  it("menerima password kuat sesuai batas", () => {
+    const schema = buildRegisterSchema({
+      minPasswordLength: 10,
+      maxPasswordLength: 64,
+    });
+    const result = schema.safeParse({
+      name: "Amir",
+      email: "amir@example.com",
+      password: "Validpass12!",
     });
     expect(result.success).toBe(true);
   });
