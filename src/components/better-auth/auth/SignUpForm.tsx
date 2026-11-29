@@ -6,7 +6,7 @@ import {
   resolveEmailPasswordBounds,
   type RegisterFormValues,
 } from "@/features/auth/register/schema";
-import { toast } from "sonner";
+import { useAuthFormFeedback } from "@/components/better-auth/auth/auth-form-feedback";
 
 export function SignUpForm({
   redirectTo,
@@ -15,12 +15,14 @@ export function SignUpForm({
 }) {
   const { features, navigate } = useAuthUI();
   const signUp = useAuthStore((s) => s.signUp);
+  const { clearFeedback, setError } = useAuthFormFeedback();
 
   const usernameEnabled = Boolean(features.username?.enabled);
   const hibpEnabled = Boolean(features.haveIBeenPwned?.enabled);
   const schemaOptions = resolveEmailPasswordBounds(features);
 
   const onSubmit = async (vals: RegisterFormValues) => {
+    clearFeedback();
     try {
       await signUp({
         name: vals.name,
@@ -28,10 +30,9 @@ export function SignUpForm({
         username: vals.username,
         password: vals.password,
       });
-      toast.success("Akun berhasil dibuat!");
       navigate(await resolvePostAuthRedirect(redirectTo));
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Registrasi gagal.");
+      setError(err instanceof Error ? err.message : "Registrasi gagal.");
     }
   };
 

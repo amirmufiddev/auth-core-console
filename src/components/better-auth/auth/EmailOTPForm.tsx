@@ -16,7 +16,7 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 import { Label } from "@/components/ui/label";
-import { toast } from "sonner";
+import { useAuthFormFeedback } from "@/components/better-auth/auth/auth-form-feedback";
 import { AppLogo } from "@/components/layout/AppLogo";
 
 export interface EmailOTPFormProps {
@@ -29,6 +29,7 @@ export function EmailOTPForm({ redirectTo, onStepChange }: EmailOTPFormProps) {
   const { features, navigate } = useAuthUI();
   const signInWithOtp = useAuthStore((s) => s.signInWithOtp);
   const { setStage } = useAuthStage();
+  const { clearFeedback, setInfo } = useAuthFormFeedback();
 
   const [step, setStep] = useState<"request" | "verify" | "verified">(
     "request",
@@ -70,6 +71,7 @@ export function EmailOTPForm({ redirectTo, onStepChange }: EmailOTPFormProps) {
     }
     setErrorMsg(null);
     setOtp("");
+    clearFeedback();
 
     if (externalBackend) {
       const channel =
@@ -83,7 +85,7 @@ export function EmailOTPForm({ redirectTo, onStepChange }: EmailOTPFormProps) {
           setErrorMsg(res.error.message ?? "Gagal mengirim Email OTP.");
           return;
         }
-        toast.info("Kode OTP 6 digit telah dikirim. Periksa Mailpit.");
+        setInfo("Kode OTP 6 digit telah dikirim. Periksa Mailpit.");
       } else {
         const res = await authClient.phoneNumber.sendOtp({
           phoneNumber: target.trim(),
@@ -92,14 +94,14 @@ export function EmailOTPForm({ redirectTo, onStepChange }: EmailOTPFormProps) {
           setErrorMsg(res.error.message ?? "Gagal mengirim SMS OTP.");
           return;
         }
-        toast.info("Kode OTP telah dikirim ke nomor Anda.");
+        setInfo("Kode OTP telah dikirim ke nomor Anda.");
       }
       setStep("verify");
       return;
     }
 
     setStep("verify");
-    toast.info("Kode OTP demo telah dikirim. Gunakan kode 1234.");
+    setInfo("Kode OTP demo telah dikirim. Gunakan kode 1234.");
   };
 
   const handleVerifyOtp = async (e: React.FormEvent) => {
@@ -132,7 +134,6 @@ export function EmailOTPForm({ redirectTo, onStepChange }: EmailOTPFormProps) {
         });
         setStep("verified");
         setIsVerifying(false);
-        toast.success("Verifikasi OTP berhasil. Selamat datang!");
         window.setTimeout(async () => {
           navigate(await resolvePostAuthRedirect(redirectTo));
         }, 650);
@@ -150,7 +151,6 @@ export function EmailOTPForm({ redirectTo, onStepChange }: EmailOTPFormProps) {
             target: target.trim(),
             otp,
           });
-          toast.success("Verifikasi OTP berhasil. Selamat datang!");
           navigate(await resolvePostAuthRedirect(redirectTo));
         } catch (err) {
           setStep("verify");

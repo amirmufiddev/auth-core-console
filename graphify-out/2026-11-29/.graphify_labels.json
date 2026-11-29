@@ -78,14 +78,10 @@
   "76": "UserAvatar.tsx",
   "77": "useAuthConfigStore",
   "78": "utils.ts",
-  "79": "Header.tsx",
   "80": "pagination.tsx",
   "81": "input-group.tsx",
   "82": "kbd.tsx",
   "83": "schema.ts",
-  "84": "account.tsx",
   "85": "cleave.tsx",
-  "86": "console-session.ts",
-  "87": "AuthPages.tsx",
-  "88": "linked-account.ts"
+  "86": "console-session.ts"
 }

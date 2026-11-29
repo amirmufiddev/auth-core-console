@@ -3,7 +3,7 @@ import { resolvePostAuthRedirect } from "@/lib/console-home";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useAuthUI } from "@/components/better-auth/auth-ui-provider";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
+import { useAuthFormFeedback } from "@/components/better-auth/auth/auth-form-feedback";
 
 export function PasskeyButton({
   redirectTo,
@@ -12,6 +12,7 @@ export function PasskeyButton({
 }) {
   const { features, navigate } = useAuthUI();
   const signInWithPasskey = useAuthStore((s) => s.signInWithPasskey);
+  const { clearFeedback, setError } = useAuthFormFeedback();
 
   if (!features.passkey?.enabled) return null;
 
@@ -22,12 +23,12 @@ export function PasskeyButton({
       color="secondary"
       className="w-full"
       onClick={async () => {
+        clearFeedback();
         try {
           await signInWithPasskey();
-          toast.success("Login Passkey WebAuthn berhasil.");
           navigate(await resolvePostAuthRedirect(redirectTo));
         } catch (err) {
-          toast.error(err instanceof Error ? err.message : "Passkey gagal.");
+          setError(err instanceof Error ? err.message : "Passkey gagal.");
         }
       }}
     >

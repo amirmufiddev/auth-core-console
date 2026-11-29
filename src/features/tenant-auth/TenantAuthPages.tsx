@@ -50,6 +50,10 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TenantAuthLayout } from "./TenantAuthLayout";
+import {
+  AuthFormFeedbackAlert,
+  type AuthFormFeedbackState,
+} from "@/components/better-auth/auth/auth-form-feedback";
 
 interface BaseTenantPageProps {
   tenantSlug: string;
@@ -284,6 +288,8 @@ export function TenantLoginPage({
   const [otpSent, setOtpSent] = useState(false);
   const [magicEmail, setMagicEmail] = useState("");
   const [magicSent, setMagicSent] = useState(false);
+  const [formFeedback, setFormFeedback] =
+    useState<AuthFormFeedbackState | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [resumingOAuth, setResumingOAuth] = useState(false);
   const oauthResumeAttempted = useRef(false);
@@ -332,8 +338,15 @@ export function TenantLoginPage({
     };
   }, [loading, error, activeSession, isOAuthFlow, tenantClient]);
 
+  const clearFormFeedback = () => setFormFeedback(null);
+  const setFormError = (message: string) =>
+    setFormFeedback({ tone: "destructive", message });
+  const setFormSuccess = (message: string) =>
+    setFormFeedback({ tone: "success", message });
+
   async function handlePasswordSignIn(e: React.FormEvent) {
     e.preventDefault();
+    clearFormFeedback();
     setSubmitting(true);
     try {
       const res = await tenantClient.signIn.email({
@@ -341,7 +354,7 @@ export function TenantLoginPage({
         password,
       });
       if (res.error) {
-        toast.error(res.error.message || "Email atau kata sandi salah.");
+        setFormError(res.error.message || "Email atau kata sandi salah.");
         return;
       }
       const data = res.data as {
@@ -359,7 +372,6 @@ export function TenantLoginPage({
         });
         return;
       }
-      toast.success("Berhasil masuk.");
       if (data?.url) {
         navigateAfterAuth(redirectTo, data.url);
         return;
@@ -370,7 +382,7 @@ export function TenantLoginPage({
       }
       await refreshSession();
     } catch (err) {
-      toast.error(
+      setFormError(
         err instanceof Error ? err.message : "Gagal masuk ke akun aplikasi.",
       );
     } finally {
@@ -380,6 +392,7 @@ export function TenantLoginPage({
 
   async function handleSendOtp(e: React.FormEvent) {
     e.preventDefault();
+    clearFormFeedback();
     setSubmitting(true);
     try {
       const res = await tenantClient.emailOtp.sendVerificationOtp({
@@ -387,13 +400,13 @@ export function TenantLoginPage({
         type: "sign-in",
       });
       if (res.error) {
-        toast.error(res.error.message || "Gagal mengirim kode OTP.");
+        setFormError(res.error.message || "Gagal mengirim kode OTP.");
         return;
       }
       setOtpSent(true);
-      toast.success("Kode OTP telah dikirim ke email Anda.");
+      setFormSuccess("Kode OTP telah dikirim ke email Anda.");
     } catch (err) {
-      toast.error(
+      setFormError(
         err instanceof Error ? err.message : "Gagal mengirim kode OTP.",
       );
     } finally {
@@ -403,6 +416,7 @@ export function TenantLoginPage({
 
   async function handleVerifyOtp(e: React.FormEvent) {
     e.preventDefault();
+    clearFormFeedback();
     setSubmitting(true);
     try {
       const res = await tenantClient.signIn.emailOtp({
@@ -410,10 +424,9 @@ export function TenantLoginPage({
         otp: otpCode.trim(),
       });
       if (res.error) {
-        toast.error(res.error.message || "Kode OTP tidak valid.");
+        setFormError(res.error.message || "Kode OTP tidak valid.");
         return;
       }
-      toast.success("Berhasil masuk dengan OTP.");
       const data = res.data as { url?: string } | null;
       if (data?.url || (redirectTo && redirectTo.trim().length > 0)) {
         navigateAfterAuth(redirectTo, data?.url);
@@ -421,7 +434,7 @@ export function TenantLoginPage({
       }
       await refreshSession();
     } catch (err) {
-      toast.error(
+      setFormError(
         err instanceof Error ? err.message : "Gagal memverifikasi OTP.",
       );
     } finally {
@@ -431,6 +444,7 @@ export function TenantLoginPage({
 
   async function handleMagicLink(e: React.FormEvent) {
     e.preventDefault();
+    clearFormFeedback();
     setSubmitting(true);
     try {
       const safeRedirect =
@@ -445,13 +459,12 @@ export function TenantLoginPage({
         callbackURL,
       });
       if (res.error) {
-        toast.error(res.error.message || "Gagal mengirim Magic Link.");
+        setFormError(res.error.message || "Gagal mengirim Magic Link.");
         return;
       }
       setMagicSent(true);
-      toast.success("Tautan masuk telah dikirim ke email Anda.");
     } catch (err) {
-      toast.error(
+      setFormError(
         err instanceof Error ? err.message : "Gagal mengirim Magic Link.",
       );
     } finally {
@@ -460,14 +473,14 @@ export function TenantLoginPage({
   }
 
   async function handlePasskeySignIn() {
+    clearFormFeedback();
     setSubmitting(true);
     try {
       const res = await tenantClient.signIn.passkey();
       if (res?.error) {
-        toast.error(res.error.message || "Autentikasi Passkey gagal.");
+        setFormError(res.error.message || "Autentikasi Passkey gagal.");
         return;
       }
-      toast.success("Berhasil masuk dengan Passkey.");
       const data = (res as { data?: { url?: string } | null })?.data;
       if (data?.url || (redirectTo && redirectTo.trim().length > 0)) {
         navigateAfterAuth(redirectTo, data?.url);
@@ -475,7 +488,7 @@ export function TenantLoginPage({
       }
       await refreshSession();
     } catch (err) {
-      toast.error(
+      setFormError(
         err instanceof Error ? err.message : "Autentikasi Passkey gagal.",
       );
     } finally {
@@ -561,6 +574,10 @@ export function TenantLoginPage({
         </div>
       ) : (
         <>
+          <AuthFormFeedbackAlert
+            feedback={formFeedback}
+            onDismiss={clearFormFeedback}
+          />
           {hasPrimaryTabs && (
             <Tabs defaultValue={defaultTab} className="w-full">
               {(emailEnabled ? 1 : 0) +
@@ -869,6 +886,12 @@ export function TenantRegisterPage({
     useTenantAuthSetup(tenantSlug, mode);
 
   const [altSubmitting, setAltSubmitting] = useState(false);
+  const [formFeedback, setFormFeedback] =
+    useState<AuthFormFeedbackState | null>(null);
+
+  const clearFormFeedback = () => setFormFeedback(null);
+  const setFormError = (message: string) =>
+    setFormFeedback({ tone: "destructive", message });
 
   const emailEnabled = isTenantFeatureActive(config, "emailAndPassword");
   const passkeyEnabled = isTenantFeatureActive(config, "passkey");
@@ -888,6 +911,7 @@ export function TenantRegisterPage({
   const hasAlternatives = passkeyEnabled || activeSocials.length > 0;
 
   async function handleRegister(vals: RegisterFormValues) {
+    clearFormFeedback();
     const res = await tenantClient.signUp.email({
       name: vals.name.trim(),
       email: vals.email.trim(),
@@ -897,10 +921,9 @@ export function TenantRegisterPage({
         : {}),
     });
     if (res.error) {
-      toast.error(res.error.message || "Gagal mendaftarkan akun.");
+      setFormError(res.error.message || "Gagal mendaftarkan akun.");
       return;
     }
-    toast.success("Akun berhasil dibuat.");
     const data = res.data as { url?: string } | null;
     if (data?.url || (redirectTo && redirectTo.trim().length > 0)) {
       navigateAfterAuth(redirectTo, data?.url);
@@ -921,14 +944,14 @@ export function TenantRegisterPage({
   }
 
   async function handlePasskeyRegister() {
+    clearFormFeedback();
     setAltSubmitting(true);
     try {
       const res = await tenantClient.signIn.passkey();
       if (res?.error) {
-        toast.error(res.error.message || "Autentikasi Passkey gagal.");
+        setFormError(res.error.message || "Autentikasi Passkey gagal.");
         return;
       }
-      toast.success("Akun berhasil didaftarkan dengan Passkey.");
       const data = (res as { data?: { url?: string } | null })?.data;
       if (data?.url || (redirectTo && redirectTo.trim().length > 0)) {
         navigateAfterAuth(redirectTo, data?.url);
@@ -942,7 +965,7 @@ export function TenantRegisterPage({
       }
       void navigate({ to: buildTenantRoutePath(context, "login") as never });
     } catch (err) {
-      toast.error(
+      setFormError(
         err instanceof Error ? err.message : "Autentikasi Passkey gagal.",
       );
     } finally {
@@ -1002,6 +1025,10 @@ export function TenantRegisterPage({
           </div>
         ) : (
           <div className="space-y-4">
+            <AuthFormFeedbackAlert
+              feedback={formFeedback}
+              onDismiss={clearFormFeedback}
+            />
             {!emailEnabled && (
               <Alert color="warning" variant="soft">
                 <ShieldAlert className="h-4 w-4" />

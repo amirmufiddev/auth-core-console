@@ -6,7 +6,7 @@ import { resolvePostAuthRedirect } from "@/lib/console-home";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useAuthUI } from "@/components/better-auth/auth-ui-provider";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
+import { useAuthFormFeedback } from "@/components/better-auth/auth/auth-form-feedback";
 
 export const SOCIAL_PROVIDER_CATALOG: Array<{
   id: BetterAuthFeatureId;
@@ -93,6 +93,7 @@ export function ProviderButtons({ redirectTo }: { redirectTo?: string }) {
   const { features, navigate } = useAuthUI();
   const signInWithSocial = useAuthStore((s) => s.signInWithSocial);
   const signInAnonymous = useAuthStore((s) => s.signInAnonymous);
+  const { clearFeedback, setError } = useAuthFormFeedback();
 
   const activeSocials = SOCIAL_PROVIDER_CATALOG.filter(
     (s) => features[s.id]?.enabled,
@@ -111,16 +112,16 @@ export function ProviderButtons({ redirectTo }: { redirectTo?: string }) {
   }
 
   const handleSocial = async (provider: string, id: BetterAuthFeatureId) => {
+    clearFeedback();
     try {
       await signInWithSocial(provider, id, redirectTo);
       // OAuth browser redirect: session belum ada di tab ini — jangan panggil portal API.
       if (!useAuthStore.getState().user) {
         return;
       }
-      toast.success(`Berhasil masuk via ${provider}.`);
       navigate(await resolvePostAuthRedirect(redirectTo));
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "OAuth sign-in gagal.");
+      setError(err instanceof Error ? err.message : "OAuth sign-in gagal.");
     }
   };
 
@@ -190,9 +191,15 @@ export function ProviderButtons({ redirectTo }: { redirectTo?: string }) {
           variant="ghost"
           color="secondary"
           onClick={async () => {
-            await signInAnonymous();
-            toast.success("Masuk sebagai tamu (Anonymous).");
-            navigate(await resolvePostAuthRedirect(redirectTo));
+            clearFeedback();
+            try {
+              await signInAnonymous();
+              navigate(await resolvePostAuthRedirect(redirectTo));
+            } catch (err) {
+              setError(
+                err instanceof Error ? err.message : "Anonymous sign-in gagal.",
+              );
+            }
           }}
         >
           <UserCheck className="mr-2 h-4 w-4" />

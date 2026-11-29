@@ -9,11 +9,12 @@ import { useAuthUI } from "@/components/better-auth/auth-ui-provider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { toast } from "sonner";
+import { useAuthFormFeedback } from "@/components/better-auth/auth/auth-form-feedback";
 
 export function MagicLinkForm({ redirectTo }: { redirectTo?: string }) {
   const { features, navigate } = useAuthUI();
   const signInWithMagicLink = useAuthStore((s) => s.signInWithMagicLink);
+  const { clearFeedback, setError, setSuccess } = useAuthFormFeedback();
 
   const form = useForm<MagicLinkValues>({
     resolver: zodResolver(magicLinkSchema),
@@ -25,18 +26,18 @@ export function MagicLinkForm({ redirectTo }: { redirectTo?: string }) {
   return (
     <form
       onSubmit={form.handleSubmit(async (vals) => {
+        clearFeedback();
         try {
           await signInWithMagicLink(vals.email, redirectTo);
           if (isExternalBackendConfigured()) {
-            toast.success(
+            setSuccess(
               "Magic link dikirim ke email Anda. Periksa Mailpit (port 8025).",
             );
             return;
           }
-          toast.success("Magic link diverifikasi. Berhasil masuk.");
           navigate(await resolvePostAuthRedirect(redirectTo));
         } catch (err) {
-          toast.error(err instanceof Error ? err.message : "Magic link gagal.");
+          setError(err instanceof Error ? err.message : "Magic link gagal.");
         }
       })}
       className="space-y-4"

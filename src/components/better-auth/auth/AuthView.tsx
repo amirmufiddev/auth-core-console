@@ -20,6 +20,10 @@ import { TwoFactorForm } from "@/components/better-auth/auth/TwoFactorForm";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  AuthFormFeedbackProvider,
+  AuthFormFeedbackSlot,
+} from "@/components/better-auth/auth/auth-form-feedback";
 
 export type AuthViewType =
   | "SIGN_IN"
@@ -68,12 +72,13 @@ export function AuthView({
 
   if (view === "SIGN_UP") {
     return (
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25 }}
-        className={`w-full max-w-sm space-y-6 ${className ?? ""}`}
-      >
+      <AuthFormFeedbackProvider>
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
+          className={`w-full max-w-sm space-y-6 ${className ?? ""}`}
+        >
         <div className="flex flex-col items-center gap-3 text-center">
           <AppLogo showText size="lg" />
           <div className="space-y-1">
@@ -85,6 +90,8 @@ export function AuthView({
             </p>
           </div>
         </div>
+
+        <AuthFormFeedbackSlot />
 
         {emailEnabled ? (
           <SignUpForm redirectTo={safeRedirect} />
@@ -123,7 +130,8 @@ export function AuthView({
             Masuk
           </Link>
         </p>
-      </motion.div>
+        </motion.div>
+      </AuthFormFeedbackProvider>
     );
   }
 
@@ -214,12 +222,13 @@ export function AuthView({
             : "magic-link";
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.28 }}
-      className={`w-full max-w-sm space-y-6 ${className ?? ""}`}
-    >
+    <AuthFormFeedbackProvider>
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.28 }}
+        className={`w-full max-w-sm space-y-6 ${className ?? ""}`}
+      >
       {/* Hide standard header when OTP Verification or Verified stage takes over the center */}
       <AnimatePresence initial={false}>
         {!otpFocusedMode && (
@@ -258,6 +267,7 @@ export function AuthView({
       </AnimatePresence>
 
       <div className="space-y-5">
+        <AuthFormFeedbackSlot />
         {hasAnyTab && (
           <Tabs
             key={defaultTab}
@@ -357,6 +367,7 @@ export function AuthView({
           </Link>
         </p>
       )}
-    </motion.div>
+      </motion.div>
+    </AuthFormFeedbackProvider>
   );
 }

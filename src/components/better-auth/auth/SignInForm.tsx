@@ -17,7 +17,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
-import { toast } from "sonner";
+import { useAuthFormFeedback } from "@/components/better-auth/auth/auth-form-feedback";
 
 export interface SignInFormProps {
   redirectTo?: string;
@@ -30,6 +30,7 @@ export function SignInForm({
 }: SignInFormProps) {
   const { features, basePaths, navigate } = useAuthUI();
   const signInWithEmail = useAuthStore((s) => s.signInWithEmail);
+  const { clearFeedback, setError } = useAuthFormFeedback();
   const [rememberMe, setRememberMe] = useState(true);
 
   const emailEnabled = Boolean(features.emailAndPassword?.enabled);
@@ -57,12 +58,10 @@ export function SignInForm({
     : undefined;
 
   const handleSuccess = async () => {
-    toast.success("Berhasil masuk ke Ten Auth.");
     navigate(await resolvePostAuthRedirect(redirectTo));
   };
 
   const navigateToTwoFactor = () => {
-    toast.info("Masukkan kode verifikasi 2FA Anda.");
     if (safeRedirect) {
       navigate(
         `${basePaths.twoFactor}?redirect=${encodeURIComponent(safeRedirect)}`,
@@ -73,6 +72,7 @@ export function SignInForm({
   };
 
   const onSubmit = async (vals: LoginEmailValues) => {
+    clearFeedback();
     try {
       const mode =
         !vals.identifier.includes("@") && usernameEnabled
@@ -89,7 +89,7 @@ export function SignInForm({
       }
       await handleSuccess();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Login gagal.");
+      setError(err instanceof Error ? err.message : "Login gagal.");
     }
   };
 
@@ -189,6 +189,7 @@ export function SignInForm({
               color="tertiary"
               className="h-11 w-full rounded-lg text-sm font-semibold"
               onClick={async () => {
+                clearFeedback();
                 try {
                   const res = await signInWithEmail({
                     identifier: "admin@tenauth.io",
@@ -201,9 +202,7 @@ export function SignInForm({
                   }
                   await handleSuccess();
                 } catch (err) {
-                  toast.error(
-                    err instanceof Error ? err.message : "Login gagal.",
-                  );
+                  setError(err instanceof Error ? err.message : "Login gagal.");
                 }
               }}
             >
