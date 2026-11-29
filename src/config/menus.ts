@@ -130,26 +130,6 @@ export function tenantNav(tenantId: string): MenuItemProps[] {
       icon: LayoutDashboard,
     },
     {
-      title: "Pengaturan",
-      href: `/tenants/${tenantId}/settings`,
-      icon: Settings,
-    },
-    {
-      title: "Fitur IAM",
-      href: `/tenants/${tenantId}/features`,
-      icon: SlidersHorizontal,
-    },
-    {
-      title: "Aplikasi terhubung",
-      href: `/tenants/${tenantId}/oauth-clients`,
-      icon: AppWindow,
-    },
-    {
-      title: "API key",
-      href: `/tenants/${tenantId}/api-keys`,
-      icon: KeyRound,
-    },
-    {
       title: "Users",
       href: `/tenants/${tenantId}/users`,
       icon: Users,
@@ -173,6 +153,32 @@ export function tenantNav(tenantId: string): MenuItemProps[] {
       title: "Akun",
       href: `/tenants/${tenantId}/account`,
       icon: UserCog,
+    },
+    {
+      title: "Pengaturan",
+      icon: Settings,
+      child: [
+        {
+          title: "Konfigurasi",
+          href: `/tenants/${tenantId}/settings`,
+          icon: Settings,
+        },
+        {
+          title: "Fitur IAM",
+          href: `/tenants/${tenantId}/features`,
+          icon: SlidersHorizontal,
+        },
+        {
+          title: "Aplikasi terhubung",
+          href: `/tenants/${tenantId}/oauth-clients`,
+          icon: AppWindow,
+        },
+        {
+          title: "API key",
+          href: `/tenants/${tenantId}/api-keys`,
+          icon: KeyRound,
+        },
+      ],
     },
   ];
 }
