@@ -5,11 +5,7 @@ import {
   ACTOR_PERMISSIONS_STALE_MS,
   fetchActorPermissions,
 } from "@/api/actor-permissions";
-import {
-  ownerPortalNav,
-  tenantNav,
-  type MenuItemProps,
-} from "@/config/menus";
+import { ownerPortalNav, tenantNav, type MenuItemProps } from "@/config/menus";
 import type { ActorRoleGrant } from "@/lib/console-shell";
 import { AppSidebar } from "@/components/layout/AppSidebar";
 import { filterPlatformNavItems } from "@/lib/filter-platform-nav";
@@ -35,8 +31,7 @@ export function ConsoleSidebar() {
 
   const isPlatform = pathname.startsWith("/platform");
   const tenantId = tenantIdFromPath(pathname);
-  const isOwnerPortal =
-    pathname === "/tenants" || pathname === "/tenants/";
+  const isOwnerPortal = pathname === "/tenants" || pathname === "/tenants/";
 
   const rolesFromRoute = platformRolesFromMatches(matches);
   const permissionsQuery = useQuery({

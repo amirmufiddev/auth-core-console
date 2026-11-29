@@ -26,7 +26,7 @@ export interface OrganizationSwitcherProps {
 }
 
 export function OrganizationSwitcher({
-  hidePersonal = false,
+  hidePersonal = true,
   hideCreate = false,
   onSetActive,
 }: OrganizationSwitcherProps) {

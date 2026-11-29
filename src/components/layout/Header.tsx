@@ -171,10 +171,9 @@ export function Header() {
             </Button>
           )}
 
-          <Breadcrumbs size="sm">
-            <BreadcrumbItem href={homeCrumb}>Ten Auth</BreadcrumbItem>
-            <BreadcrumbItem isCurrent>{currentLabel}</BreadcrumbItem>
-          </Breadcrumbs>
+          <SignedIn>
+            <WorkspaceSwitcher />
+          </SignedIn>
         </div>
 
         <div className="relative hidden max-w-sm flex-1 md:block">
@@ -220,11 +219,6 @@ export function Header() {
             <Radio className="h-3 w-3" />
             {isExternalApi ? "Live Ten Auth API" : "Local Hybrid Mode"}
           </Badge>
-
-          <SignedIn>
-            <WorkspaceSwitcher />
-          </SignedIn>
-
           <Button
             type="button"
             variant="ghost"

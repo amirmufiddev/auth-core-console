@@ -1,6 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { PlatformOnboardingPage } from "@/features/onboarding/PlatformOnboardingPage";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_authenticated/platform/onboarding")({
-  component: PlatformOnboardingPage,
+  beforeLoad: () => {
+    throw redirect({ to: "/tenants" });
+  },
 });

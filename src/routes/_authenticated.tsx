@@ -28,10 +28,6 @@ function AuthenticatedLayout() {
     });
   }, [features, navigate, pathname, searchStr, user]);
 
-  if (pathname === "/platform/onboarding") {
-    return <Outlet />;
-  }
-
   return (
     <div className="flex min-h-screen bg-page-bg text-foreground">
       <ConsoleSidebar />

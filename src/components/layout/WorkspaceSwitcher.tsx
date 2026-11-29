@@ -56,79 +56,41 @@ export function WorkspaceSwitcher() {
     (t) => t.id === activeTenantId,
   );
 
-  let triggerLabel = "Personal Account";
-  if (isPlatform && pathname.startsWith("/platform")) {
-    triggerLabel = "Platform Console";
-  } else if (activeOwnerTenant) {
-    triggerLabel = activeOwnerTenant.name;
+  let activeTenant: string | null = null;
+  if (activeOwnerTenant) {
+    activeTenant = activeOwnerTenant.name;
   } else if (activeOperatorTenant) {
-    triggerLabel = activeOperatorTenant.name;
-  } else if (pathname.startsWith("/tenants")) {
-    triggerLabel = "Portal Aplikasi";
+    activeTenant = activeOperatorTenant.name;
   }
 
-  if (!user) return null;
+  if (!user || !activeTenant) return null;
 
   return (
     <DropdownMenu>
+      <span className="flex min-w-0 items-center gap-2">
+        {isPlatform && pathname.startsWith("/platform") ? (
+          <Layers className="h-4 w-4 shrink-0 text-muted-foreground" />
+        ) : activeTenantId ? (
+          <Building2 className="h-4 w-4 shrink-0 text-muted-foreground" />
+        ) : (
+          <User className="h-4 w-4 shrink-0 text-muted-foreground" />
+        )}
+        <span className="truncate text-xs font-medium">{activeTenant}</span>
+      </span>
       <DropdownMenuTrigger asChild>
         <Button
           type="button"
           color="secondary"
           size="sm"
-          className="hidden h-9 max-w-50 justify-between gap-2 bg-card sm:inline-flex"
+          className="hidden p-1 h-9 max-w-50 justify-between gap-2 bg-card sm:inline-flex"
         >
-          <span className="flex min-w-0 items-center gap-2">
-            {isPlatform && pathname.startsWith("/platform") ? (
-              <Layers className="h-4 w-4 shrink-0 text-muted-foreground" />
-            ) : activeTenantId ? (
-              <Building2 className="h-4 w-4 shrink-0 text-muted-foreground" />
-            ) : (
-              <User className="h-4 w-4 shrink-0 text-muted-foreground" />
-            )}
-            <span className="truncate text-xs font-medium">{triggerLabel}</span>
-          </span>
           <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 opacity-60" />
         </Button>
       </DropdownMenuTrigger>
-
       <DropdownMenuContent align="end" className="w-64">
         <DropdownMenuLabel className="text-xs text-muted-foreground">
           Switch Application
         </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-
-        {isPlatform && (
-          <DropdownMenuItem
-            onClick={() => void navigate({ to: "/platform" })}
-            className="flex items-center justify-between"
-          >
-            <span className="flex items-center gap-2">
-              <Layers className="h-4 w-4 text-muted-foreground" />
-              <span className="text-xs font-medium">Platform Console</span>
-            </span>
-            {pathname.startsWith("/platform") && (
-              <Check className="h-3.5 w-3.5 text-primary" />
-            )}
-          </DropdownMenuItem>
-        )}
-
-        {!isPlatform && (
-          <DropdownMenuItem
-            onClick={() => void navigate({ to: "/tenants" })}
-            className="flex items-center justify-between"
-          >
-            <span className="flex items-center gap-2">
-              <User className="h-4 w-4 text-muted-foreground" />
-              <span className="text-xs font-medium">Portal Aplikasi</span>
-            </span>
-            {!activeTenantId && pathname.startsWith("/tenants") && (
-              <Check className="h-3.5 w-3.5 text-primary" />
-            )}
-          </DropdownMenuItem>
-        )}
-
-        <DropdownMenuSeparator />
 
         {isPlatform
           ? operatorTenants.map((tenant) => (
@@ -183,17 +145,6 @@ export function WorkspaceSwitcher() {
               <Link to="/tenants" className="flex items-center gap-2">
                 <Plus className="h-4 w-4" />
                 <span className="text-xs font-medium">Buat Aplikasi Baru</span>
-              </Link>
-            </DropdownMenuItem>
-          </>
-        )}
-
-        {isPlatform && isExternalBackendConfigured() && (
-          <>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem asChild>
-              <Link to="/platform/tenants" className="text-xs font-medium">
-                Kelola semua aplikasi (operator)
               </Link>
             </DropdownMenuItem>
           </>
