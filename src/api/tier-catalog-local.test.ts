@@ -3,6 +3,7 @@ import {
   createLocalTier,
   deleteLocalTier,
   getLocalDefaultTierId,
+  getLocalTierMaxOAuthClients,
   listLocalTiers,
   resetLocalTiersForTests,
   updateLocalTier,
@@ -50,5 +51,9 @@ describe("local tier catalog", () => {
     expect(listLocalTiers().some((tier) => tier.id === "tier_enterprise")).toBe(
       false,
     );
+  });
+
+  it("returns null quota for an unknown tier id", () => {
+    expect(getLocalTierMaxOAuthClients("tier_missing")).toBeNull();
   });
 });

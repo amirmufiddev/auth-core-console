@@ -258,7 +258,7 @@ export function getLocalDefaultTierId(): string {
 export function getLocalTierMaxOAuthClients(tierId: string): number | null {
   const tier = localTiers.find((item) => item.id === tierId);
   if (!tier) {
-    throw new Error(`Tier '${tierId}' tidak ditemukan.`);
+    return null;
   }
   return tier.maxOAuthClients;
 }
