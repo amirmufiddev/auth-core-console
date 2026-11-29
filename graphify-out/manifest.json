@@ -70,8 +70,8 @@
     "semantic_hash": ""
   },
   "src/components/better-auth/account/SecurityCards.tsx": {
-    "mtime": 1795917653.3556645,
-    "ast_hash": "fc461c11f4214095a8cbcfe2d97d2481",
+    "mtime": 1795921583.713566,
+    "ast_hash": "2e9f5c32701e5ebaa91f17a74d11f17b",
     "semantic_hash": ""
   },
   "src/components/better-auth/account/SessionsAndKeysCards.tsx": {
@@ -895,8 +895,8 @@
     "semantic_hash": ""
   },
   "src/stores/useAuthStore.ts": {
-    "mtime": 1795917638.7155507,
-    "ast_hash": "b656f22abe78b8e66bff2e9828b2b81d",
+    "mtime": 1795921001.8682003,
+    "ast_hash": "8009ec074079f4ee9b83958e9b210225",
     "semantic_hash": ""
   },
   "src/stores/useLayoutStore.ts": {
@@ -1392,6 +1392,16 @@
   "src/api/organization-rbac.test.ts": {
     "mtime": 1795915463.5991929,
     "ast_hash": "cdae8442a586d33867bfea8197bc05c2",
+    "semantic_hash": ""
+  },
+  "src/lib/linked-account.test.ts": {
+    "mtime": 1795921575.5205047,
+    "ast_hash": "8413d04a136f7e418c85525a99a68326",
+    "semantic_hash": ""
+  },
+  "src/lib/linked-account.ts": {
+    "mtime": 1795921574.1854947,
+    "ast_hash": "d60244fe698792468a3becc2109184a6",
     "semantic_hash": ""
   }
 }

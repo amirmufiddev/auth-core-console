@@ -59,6 +59,7 @@
   "57": "main.tsx",
   "58": "accordion.tsx",
   "59": "tree.tsx",
+  "60": "account.tsx",
   "61": "affix.tsx",
   "62": "task-2-console-shell-brief.md",
   "63": "task-3-console-shell-brief.md",
@@ -77,12 +78,10 @@
   "76": "UserAvatar.tsx",
   "77": "useAuthConfigStore",
   "78": "utils.ts",
-  "79": "Header.tsx",
   "80": "pagination.tsx",
   "81": "input-group.tsx",
   "82": "kbd.tsx",
   "83": "schema.ts",
-  "84": "account.tsx",
   "85": "cleave.tsx",
   "86": "console-session.ts"
 }

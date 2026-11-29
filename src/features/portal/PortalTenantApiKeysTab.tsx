@@ -264,10 +264,10 @@ export function PortalTenantApiKeysTab({
         <CardHeader className="mb-0 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <CardTitle className="text-base font-semibold">
-              API Key Aplikasi (M2M / POS)
+              API Key Aplikasi (M2M)
             </CardTitle>
             <CardDescription>
-              Kunci untuk integrasi backend (mis. POS) via header{" "}
+              Kunci untuk integrasi backend via header{" "}
               <code className="text-xs">x-api-key</code> pada endpoint{" "}
               <code className="text-xs">/api/context/*</code>. Plain key hanya
               ditampilkan sekali saat dibuat.

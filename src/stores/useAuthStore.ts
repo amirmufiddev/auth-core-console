@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { type AuthUserRecord, appendAuditLog, readMockDb } from "@/api/mock-db";
 import { apiRequest, isExternalBackendConfigured } from "@/api/client";
 import { authClient } from "@/lib/auth-client";
+import { resolveUnlinkAccountId } from "@/lib/linked-account";
 import { sanitizeRelativeRedirect } from "@/lib/tenant-context";
 import {
   type BetterAuthFeatureId,
@@ -1193,14 +1194,24 @@ export const useAuthStore = create<AuthStoreState>((set, get) => {
 
       if (isExternalBackendConfigured()) {
         const accountsRes = await authClient.listAccounts();
-        const accounts = (accountsRes.data ?? []) as Array<{
-          accountId: string;
-          providerId: string;
-        }>;
-        const matched = accounts.find((a) => a.providerId === provider);
-        const res = await authClient.unlinkAccount({
-          accountId: matched?.accountId ?? provider,
-        });
+        if (accountsRes.error) {
+          throw extractAuthError(
+            accountsRes.error,
+            `Gagal memutus ${provider}.`,
+          );
+        }
+        const accountId = resolveUnlinkAccountId(
+          (accountsRes.data ?? []) as Array<{
+            id?: string;
+            accountId?: string;
+            providerId?: string;
+          }>,
+          provider,
+        );
+        if (!accountId) {
+          throw new Error(`Akun ${provider} tidak ditemukan.`);
+        }
+        const res = await authClient.unlinkAccount({ accountId });
         if (res?.error) {
           throw extractAuthError(res.error, `Gagal memutus ${provider}.`);
         }

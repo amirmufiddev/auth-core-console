@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { linkedSocialProviderIds } from "@/lib/linked-account";
 import { formatDate } from "@/lib/utils";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useAuthUI } from "@/components/better-auth/auth-ui-provider";
@@ -687,10 +688,32 @@ export function PasskeysCard() {
 }
 
 export function ProvidersCard() {
-  const { features } = useAuthUI();
+  const { features, authClient } = useAuthUI();
   const user = useAuthStore((s) => s.user);
   const linkProvider = useAuthStore((s) => s.linkProvider);
   const unlinkProvider = useAuthStore((s) => s.unlinkProvider);
+  const [linkedIds, setLinkedIds] = useState<ReadonlySet<string> | null>(null);
+  const [accountsVersion, setAccountsVersion] = useState(0);
+
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    void authClient.listAccounts().then((res) => {
+      if (cancelled) return;
+      if (res.error || !Array.isArray(res.data)) {
+        setLinkedIds(new Set(user.linkedProviders ?? []));
+        return;
+      }
+      setLinkedIds(
+        linkedSocialProviderIds(
+          res.data as Array<{ providerId?: string | null }>,
+        ),
+      );
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [authClient, user, accountsVersion]);
 
   if (!user) return null;
 
@@ -698,7 +721,7 @@ export function ProvidersCard() {
     (p) => features[p.id]?.enabled,
   );
   const linkingEnabled = Boolean(features.accountLinking?.enabled);
-  const linked = user.linkedProviders ?? [];
+  const statusReady = linkedIds !== null;
 
   return (
     <Card>
@@ -717,7 +740,7 @@ export function ProvidersCard() {
           </p>
         ) : (
           activeProviders.map((prov) => {
-            const isLinked = linked.includes(prov.provider);
+            const isLinked = linkedIds?.has(prov.provider) ?? false;
             return (
               <div
                 key={prov.id}
@@ -733,7 +756,11 @@ export function ProvidersCard() {
                     variant="soft"
                     className="text-[10px]"
                   >
-                    {isLinked ? "Connected" : "Not linked"}
+                    {statusReady
+                      ? isLinked
+                        ? "Connected"
+                        : "Not linked"
+                      : "Memeriksa"}
                   </Badge>
                 </div>
 
@@ -742,13 +769,16 @@ export function ProvidersCard() {
                     size="sm"
                     variant={isLinked ? "outline" : ""}
                     color={isLinked ? "destructive" : "primary"}
+                    disabled={!statusReady}
                     onClick={async () => {
                       try {
                         if (isLinked) {
                           await unlinkProvider(prov.provider);
+                          setAccountsVersion((version) => version + 1);
                           toast.info(`${prov.label} diputuskan.`);
                         } else {
                           await linkProvider(prov.provider, prov.id);
+                          setAccountsVersion((version) => version + 1);
                           toast.success(`${prov.label} terhubung.`);
                         }
                       } catch (err) {

@@ -26,7 +26,7 @@ export interface SignInFormProps {
 
 export function SignInForm({
   redirectTo,
-  showDemoButton = true,
+  showDemoButton = false,
 }: SignInFormProps) {
   const { features, basePaths, navigate } = useAuthUI();
   const signInWithEmail = useAuthStore((s) => s.signInWithEmail);
