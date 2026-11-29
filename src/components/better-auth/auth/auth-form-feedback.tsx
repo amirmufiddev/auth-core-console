@@ -1,15 +1,6 @@
 import * as React from "react";
-import {
-  AlertCircle,
-  CheckCircle2,
-  Info,
-  type LucideIcon,
-} from "lucide-react";
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@/components/ui/alert";
+import { AlertCircle, CheckCircle2, Info, type LucideIcon } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export type AuthFormFeedbackTone = "destructive" | "success" | "info";
 
@@ -79,9 +70,7 @@ export function useAuthFormFeedback(): AuthFormFeedbackContextValue {
   return ctx;
 }
 
-export function useOptionalAuthFormFeedback():
-  | AuthFormFeedbackContextValue
-  | null {
+export function useOptionalAuthFormFeedback(): AuthFormFeedbackContextValue | null {
   return React.useContext(AuthFormFeedbackContext);
 }
 
@@ -118,12 +107,7 @@ export function AuthFormFeedbackAlert({
       className={className}
     >
       <Icon className="h-4 w-4 shrink-0" />
-      <div>
-        <AlertTitle className="text-sm">
-          {feedback.title ?? meta.title}
-        </AlertTitle>
-        <AlertDescription className="text-xs">{feedback.message}</AlertDescription>
-      </div>
+      <AlertDescription>{feedback.message}</AlertDescription>
     </Alert>
   );
 }
