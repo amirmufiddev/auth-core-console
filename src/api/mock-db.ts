@@ -190,7 +190,7 @@ function buildInitialRoles(): RoleRecord[] {
       name: "Security Admin",
       slug: "security_admin",
       description:
-        "Mengelola sesi staf, pembekuan akun, plugin login platform, dan audit. API key serta aplikasi pelanggan diatur pemilik tenant.",
+        "Mengelola sesi staf, pembekuan akun, plugin login platform, dan audit. API key serta aplikasi pelanggan diatur pemilik aplikasi.",
       isSystem: true,
       userCount: 3,
       updatedAt: daysAgoIso(2),
@@ -211,7 +211,7 @@ function buildInitialRoles(): RoleRecord[] {
       name: "Org Manager",
       slug: "org_manager",
       description:
-        "Membuat tenant, mengubah status dan tier, serta membaca staf dan audit platform.",
+        "Membuat aplikasi, mengubah status dan tier, serta membaca staf dan audit platform.",
       isSystem: false,
       userCount: 4,
       updatedAt: daysAgoIso(4),
@@ -231,7 +231,7 @@ function buildInitialRoles(): RoleRecord[] {
       name: "Support Agent",
       slug: "support_agent",
       description:
-        "Mencari akun di direktori, masuk sebagai pengguna, dan mencabut sesi. Melihat tenant dalam mode dukungan.",
+        "Mencari akun di direktori, masuk sebagai pengguna, dan mencabut sesi. Melihat aplikasi dalam mode dukungan.",
       isSystem: false,
       userCount: 5,
       updatedAt: daysAgoIso(7),
@@ -247,7 +247,7 @@ function buildInitialRoles(): RoleRecord[] {
       name: "Compliance Auditor",
       slug: "auditor",
       description:
-        "Membaca direktori akun, role, sesi, tenant, dan plugin, lalu mengekspor audit platform.",
+        "Membaca direktori akun, role, sesi, aplikasi, dan plugin, lalu mengekspor audit platform.",
       isSystem: false,
       userCount: 2,
       updatedAt: daysAgoIso(10),
@@ -268,7 +268,7 @@ function buildInitialRoles(): RoleRecord[] {
       name: "Standard User",
       slug: "user",
       description:
-        "Akun pelanggan. Mengelola tenant yang ia miliki dari shell tenant.",
+        "Akun pelanggan. Mengelola aplikasi yang ia miliki dari shell aplikasi.",
       isSystem: true,
       userCount: 12,
       updatedAt: daysAgoIso(15),

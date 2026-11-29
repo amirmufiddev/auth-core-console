@@ -20,7 +20,7 @@ export const adminBillingSearchSchema = z.object({
 
 export const adminCreateBillingSchema = z
   .object({
-    tenantId: z.string().trim().min(1, "Tenant wajib dipilih"),
+    tenantId: z.string().trim().min(1, "Aplikasi wajib dipilih"),
     tierId: z.string().trim().min(1, "Tier wajib dipilih"),
     status: z.enum([
       "active",

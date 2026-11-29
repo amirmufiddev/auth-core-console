@@ -55,7 +55,11 @@ interface PortalTenantApiKeysTabProps {
   tierId: string;
 }
 
-const TIER_WITH_API_KEY = new Set(["tier_basic", "tier_business", "tier_enterprise"]);
+const TIER_WITH_API_KEY = new Set([
+  "tier_basic",
+  "tier_business",
+  "tier_enterprise",
+]);
 
 export function PortalTenantApiKeysTab({
   tenantId,
@@ -116,11 +120,11 @@ export function PortalTenantApiKeysTab({
       setCreateOpen(false);
       createForm.reset();
       setRevealKey(created);
-      toast.success("Tenant API Key berhasil dibuat.");
+      toast.success("API Key Aplikasi berhasil dibuat.");
     },
     onError: (err: unknown) => {
       toast.error(
-        err instanceof Error ? err.message : "Gagal membuat Tenant API Key.",
+        err instanceof Error ? err.message : "Gagal membuat API Key Aplikasi.",
       );
     },
   });
@@ -135,7 +139,7 @@ export function PortalTenantApiKeysTab({
         queryKey: ["portal-tenant-overview", tenantId],
       });
       setDeleteTarget(null);
-      toast.success("API Key tenant dicabut.");
+      toast.success("API Key aplikasi dicabut.");
     },
     onError: (err: unknown) => {
       toast.error(
@@ -234,11 +238,13 @@ export function PortalTenantApiKeysTab({
     <div className="space-y-4">
       {!tierAllowsApiKey && (
         <Alert color="warning" variant="soft">
-          <AlertTitle className="text-sm">Fitur API Key tidak tersedia</AlertTitle>
+          <AlertTitle className="text-sm">
+            Fitur API Key tidak tersedia
+          </AlertTitle>
           <AlertDescription className="text-xs">
-            Tier Free tidak menyertakan plugin API Key. Upgrade ke Basic/Business
-            melalui operator, lalu aktifkan fitur <strong>API Keys</strong> di tab
-            IAM Features jika diperlukan.
+            Tier Free tidak menyertakan plugin API Key. Upgrade ke
+            Basic/Business melalui operator, lalu aktifkan fitur{" "}
+            <strong>API Keys</strong> di tab IAM Features jika diperlukan.
           </AlertDescription>
         </Alert>
       )}
@@ -249,7 +255,7 @@ export function PortalTenantApiKeysTab({
           <AlertDescription className="text-xs">
             {apiKeysQuery.error instanceof Error
               ? apiKeysQuery.error.message
-              : "Pastikan fitur apiKey aktif pada tier tenant."}
+              : "Pastikan fitur apiKey aktif pada tier aplikasi."}
           </AlertDescription>
         </Alert>
       )}
@@ -258,7 +264,7 @@ export function PortalTenantApiKeysTab({
         <CardHeader className="mb-0 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <CardTitle className="text-base font-semibold">
-              Tenant API Keys (M2M / POS)
+              API Key Aplikasi (M2M / POS)
             </CardTitle>
             <CardDescription>
               Kunci untuk integrasi backend (mis. POS) via header{" "}
@@ -305,9 +311,9 @@ export function PortalTenantApiKeysTab({
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Buat Tenant API Key</DialogTitle>
+            <DialogTitle>Buat Aplikasi API Key</DialogTitle>
             <DialogDescription>
-              Key akan terikat ke tenant ini dan dapat digunakan untuk
+              Key akan terikat ke aplikasi ini dan dapat digunakan untuk
               memverifikasi sesi real-time di POS.
             </DialogDescription>
           </DialogHeader>
@@ -327,7 +333,9 @@ export function PortalTenantApiKeysTab({
               )}
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="api-key-scopes">Scopes (pisahkan spasi/koma)</Label>
+              <Label htmlFor="api-key-scopes">
+                Scopes (pisahkan spasi/koma)
+              </Label>
               <Textarea
                 id="api-key-scopes"
                 rows={2}
@@ -339,7 +347,9 @@ export function PortalTenantApiKeysTab({
               <Input
                 id="api-key-rate"
                 type="number"
-                {...createForm.register("rateLimitMax", { valueAsNumber: true })}
+                {...createForm.register("rateLimitMax", {
+                  valueAsNumber: true,
+                })}
               />
             </div>
             <DialogFooter>
@@ -369,7 +379,8 @@ export function PortalTenantApiKeysTab({
               Simpan API Key Sekarang
             </DialogTitle>
             <DialogDescription>
-              Salin dan simpan di vault aman. Key ini tidak akan ditampilkan lagi.
+              Salin dan simpan di vault aman. Key ini tidak akan ditampilkan
+              lagi.
             </DialogDescription>
           </DialogHeader>
           {revealKey?.plainApiKey && (

@@ -101,7 +101,7 @@ export function PortalTenantOrgsTab({
           <AlertDescription className="text-xs">
             {orgsQuery.error instanceof Error
               ? orgsQuery.error.message
-              : "Terjadi kesalahan saat mengambil daftar organisasi tenant."}
+              : "Terjadi kesalahan saat mengambil daftar organisasi aplikasi."}
           </AlertDescription>
         </Alert>
       )}
@@ -109,10 +109,10 @@ export function PortalTenantOrgsTab({
       <Card>
         <CardHeader className="mb-0">
           <CardTitle className="text-base font-semibold">
-            Daftar Organisasi Tenant
+            Daftar Organisasi Aplikasi
           </CardTitle>
           <CardDescription>
-            Workspace / organisasi yang terdaftar dan terisolasi pada tenant{" "}
+            Workspace / organisasi yang terdaftar dan terisolasi pada aplikasi{" "}
             <span className="font-mono font-medium">{tenantSlug}</span>.
           </CardDescription>
         </CardHeader>

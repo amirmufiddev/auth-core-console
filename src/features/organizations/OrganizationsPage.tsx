@@ -62,8 +62,8 @@ export function OrganizationsPage({
             Organisasi
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Workspace di dalam tenant ini. Anggota, tim, dan undangan hidup di
-            sini, terpisah dari batas tenant.
+            Workspace di dalam aplikasi ini. Anggota, tim, dan undangan hidup di
+            sini, terpisah dari batas aplikasi.
           </p>
         </div>
         <FeatureDisabledCard featureId="organization" />
@@ -152,7 +152,7 @@ export function OrganizationsPage({
             Organisasi
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Workspace milik pengguna tenant ini. Kelola anggota, tim, dan
+            Workspace milik pengguna aplikasi ini. Kelola anggota, tim, dan
             undangan email.
           </p>
         </div>

@@ -64,7 +64,7 @@ export function WorkspaceSwitcher() {
   } else if (activeOperatorTenant) {
     triggerLabel = activeOperatorTenant.name;
   } else if (pathname.startsWith("/tenants")) {
-    triggerLabel = "Portal Tenant";
+    triggerLabel = "Portal Aplikasi";
   }
 
   if (!user) return null;
@@ -94,7 +94,7 @@ export function WorkspaceSwitcher() {
 
       <DropdownMenuContent align="end" className="w-64">
         <DropdownMenuLabel className="text-xs text-muted-foreground">
-          Switch Tenant / Workspace
+          Switch Application
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
 
@@ -120,7 +120,7 @@ export function WorkspaceSwitcher() {
           >
             <span className="flex items-center gap-2">
               <User className="h-4 w-4 text-muted-foreground" />
-              <span className="text-xs font-medium">Portal Tenant</span>
+              <span className="text-xs font-medium">Portal Aplikasi</span>
             </span>
             {!activeTenantId && pathname.startsWith("/tenants") && (
               <Check className="h-3.5 w-3.5 text-primary" />
@@ -182,7 +182,7 @@ export function WorkspaceSwitcher() {
             <DropdownMenuItem asChild>
               <Link to="/tenants" className="flex items-center gap-2">
                 <Plus className="h-4 w-4" />
-                <span className="text-xs font-medium">Buat Tenant Baru</span>
+                <span className="text-xs font-medium">Buat Aplikasi Baru</span>
               </Link>
             </DropdownMenuItem>
           </>
@@ -193,7 +193,7 @@ export function WorkspaceSwitcher() {
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
               <Link to="/platform/tenants" className="text-xs font-medium">
-                Kelola semua tenant (operator)
+                Kelola semua aplikasi (operator)
               </Link>
             </DropdownMenuItem>
           </>

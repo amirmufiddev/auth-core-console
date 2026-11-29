@@ -30,7 +30,7 @@ export function PlatformOnboardingPage() {
   const createMutation = useMutation({
     mutationFn: createMyTenant,
     onSuccess: (created) => {
-      toast.success(`Tenant '${created.name}' berhasil dibuat.`);
+      toast.success(`Aplikasi '${created.name}' berhasil dibuat.`);
       void navigate({
         to: "/tenants/$tenantId",
         params: { tenantId: created.id },
@@ -38,7 +38,7 @@ export function PlatformOnboardingPage() {
     },
     onError: (err) => {
       toast.error(
-        err instanceof Error ? err.message : "Gagal membuat tenant baru.",
+        err instanceof Error ? err.message : "Gagal membuat aplikasi baru.",
       );
     },
   });
@@ -51,11 +51,11 @@ export function PlatformOnboardingPage() {
             <AppLogo size="lg" />
             <div className="space-y-1">
               <h1 className="text-2xl font-bold text-default-900">
-                Buat tenant pertama Anda
+                Buat Aplikasi pertama Anda
               </h1>
               <p className="text-sm text-muted-foreground">
-                Tenant adalah lingkungan IAM terpisah dengan URL hosted auth dan
-                konsol kelola tenant Anda sendiri.
+                Aplikasi adalah lingkungan IAM terpisah dengan URL hosted auth dan
+                konsol kelola aplikasi Anda sendiri.
               </p>
             </div>
           </div>
@@ -65,7 +65,7 @@ export function PlatformOnboardingPage() {
             className="space-y-4"
           >
             <div className="space-y-1.5">
-              <Label htmlFor="onboard-ten-name">Nama Tenant</Label>
+              <Label htmlFor="onboard-ten-name">Nama Aplikasi</Label>
               <Input
                 id="onboard-ten-name"
                 placeholder="Mis. PT Maju Bersama"
@@ -85,7 +85,7 @@ export function PlatformOnboardingPage() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="onboard-ten-slug">Slug Tenant (permanen)</Label>
+              <Label htmlFor="onboard-ten-slug">Slug Aplikasi (permanen)</Label>
               <Input
                 id="onboard-ten-slug"
                 placeholder="maju-bersama"
@@ -123,7 +123,7 @@ export function PlatformOnboardingPage() {
               ) : (
                 <Building2 className="mr-2 h-4 w-4" />
               )}
-              Buat Tenant &amp; Lanjutkan
+              Buat Aplikasi &amp; Lanjutkan
             </Button>
           </form>
         </CardContent>

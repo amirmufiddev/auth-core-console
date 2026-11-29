@@ -12,7 +12,7 @@ export const portalTenantsSearchSchema = z.object({
 });
 
 export const createPortalTenantSchema = z.object({
-  name: z.string().trim().min(1, "Nama tenant wajib diisi"),
+  name: z.string().trim().min(1, "Nama aplikasi wajib diisi"),
   slug: z
     .string()
     .trim()
@@ -24,7 +24,7 @@ export const createPortalTenantSchema = z.object({
 });
 
 export const updatePortalTenantSchema = z.object({
-  name: z.string().trim().min(1, "Nama tenant wajib diisi"),
+  name: z.string().trim().min(1, "Nama aplikasi wajib diisi"),
 });
 
 export function parseRedirectUris(raw: string): string[] {

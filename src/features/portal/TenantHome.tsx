@@ -15,7 +15,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 function TenantOverviewSkeleton() {
   return (
-    <div className="space-y-6" aria-busy="true" aria-label="Memuat ringkasan tenant">
+    <div className="space-y-6" aria-busy="true" aria-label="Memuat ringkasan aplikasi">
       <Card>
         <CardContent className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-2">
@@ -122,7 +122,7 @@ export function TenantHome({
               <AlertDescription className="text-xs">
                 {overviewQuery.error instanceof Error
                   ? overviewQuery.error.message
-                  : "Terjadi kesalahan saat mengambil data overview tenant."}
+                  : "Terjadi kesalahan saat mengambil data overview aplikasi."}
               </AlertDescription>
             </div>
             <Button

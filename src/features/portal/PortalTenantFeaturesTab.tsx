@@ -43,12 +43,7 @@ import { OwnerOnly } from "@/components/layout/Can";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -124,7 +119,7 @@ export function PortalTenantFeaturesTab({
       toast.error(
         err instanceof Error
           ? err.message
-          : "Gagal memperbarui konfigurasi fitur tenant.",
+          : "Gagal memperbarui konfigurasi fitur aplikasi.",
       );
     },
   });
@@ -140,7 +135,10 @@ export function PortalTenantFeaturesTab({
       ReturnType<typeof summarizeFeatureCardStatus>
     >();
     for (const feature of features) {
-      map.set(feature.featureCode, summarizeFeatureCardStatus(feature, features));
+      map.set(
+        feature.featureCode,
+        summarizeFeatureCardStatus(feature, features),
+      );
     }
     return map;
   }, [features]);
@@ -152,7 +150,8 @@ export function PortalTenantFeaturesTab({
     }
     const ordered = FEATURE_CATEGORY_ORDER.filter((cat) => counts.has(cat));
     const extras = Array.from(counts.keys()).filter(
-      (cat) => !FEATURE_CATEGORY_ORDER.includes(cat as BetterAuthFeatureCategory),
+      (cat) =>
+        !FEATURE_CATEGORY_ORDER.includes(cat as BetterAuthFeatureCategory),
     );
     return [...ordered, ...extras].map((category) => ({
       category,
@@ -278,7 +277,7 @@ export function PortalTenantFeaturesTab({
         <AlertDescription className="text-xs">
           {featuresQuery.error instanceof Error
             ? featuresQuery.error.message
-            : "Terjadi kesalahan saat mengambil daftar fitur tenant."}
+            : "Terjadi kesalahan saat mengambil daftar fitur aplikasi."}
         </AlertDescription>
       </Alert>
     );
@@ -293,9 +292,7 @@ export function PortalTenantFeaturesTab({
   ).length;
   const lockedCount = features.filter(
     (f) =>
-      !f.allowedInTier ||
-      f.status === "disabled" ||
-      f.status === "coming_soon",
+      !f.allowedInTier || f.status === "disabled" || f.status === "coming_soon",
   ).length;
 
   const pendingFeatureCode = updateMutation.isPending
@@ -325,18 +322,22 @@ export function PortalTenantFeaturesTab({
               <ShieldCheck className="h-4 w-4" />
             </div>
             <h2 className="text-xl font-semibold tracking-tight text-default-900">
-              Fitur IAM Tenant
+              Fitur IAM Aplikasi
             </h2>
             <TenantTierBadge tierId={tierId} />
           </div>
           <p className="text-sm text-muted-foreground">
             Aktifkan modul autentikasi, sesuaikan parameter runtime, dan simpan
-            secret terenkripsi AES-256-GCM per tenant.
+            secret terenkripsi AES-256-GCM per aplikasi.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Badge color="success" variant="soft" className="tabular-nums text-xs">
+          <Badge
+            color="success"
+            variant="soft"
+            className="tabular-nums text-xs"
+          >
             Aktif {enabledCount}/{allowedCount}
           </Badge>
 
@@ -390,7 +391,11 @@ export function PortalTenantFeaturesTab({
               [
                 { id: "all", label: "Semua", count: features.length },
                 { id: "active", label: "Aktif", count: enabledCount },
-                { id: "attention", label: "Perlu Setup", count: attentionCount },
+                {
+                  id: "attention",
+                  label: "Perlu Setup",
+                  count: attentionCount,
+                },
                 { id: "locked", label: "Terkunci", count: lockedCount },
               ] as const
             ).map((item) => (
@@ -480,7 +485,8 @@ export function PortalTenantFeaturesTab({
             const isUnavailable =
               feature.status === "disabled" || feature.status === "coming_soon";
             const isLocked = !feature.allowedInTier || isUnavailable;
-            const isPendingThisCard = pendingFeatureCode === feature.featureCode;
+            const isPendingThisCard =
+              pendingFeatureCode === feature.featureCode;
             const catLabel =
               FEATURE_CATEGORY_META[
                 feature.category as BetterAuthFeatureCategory
@@ -643,7 +649,10 @@ export function PortalTenantFeaturesTab({
                       color="secondary"
                       className="h-7 px-2.5 text-xs"
                     >
-                      <Link to="/tenants/$tenantId/billing" params={{ tenantId }}>
+                      <Link
+                        to="/tenants/$tenantId/billing"
+                        params={{ tenantId }}
+                      >
                         Upgrade
                       </Link>
                     </Button>
@@ -697,7 +706,11 @@ export function PortalTenantFeaturesTab({
                   <SheetTitle className="text-lg">
                     {configuringFeature.name}
                   </SheetTitle>
-                  <Badge color="secondary" variant="outline" className="text-[10px]">
+                  <Badge
+                    color="secondary"
+                    variant="outline"
+                    className="text-[10px]"
+                  >
                     {FEATURE_CATEGORY_META[
                       configuringFeature.category as BetterAuthFeatureCategory
                     ]?.label ?? configuringFeature.category}
@@ -722,7 +735,8 @@ export function PortalTenantFeaturesTab({
                       Status Fitur di Tenant
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      Aktifkan atau nonaktifkan fitur bersamaan dengan konfigurasi.
+                      Aktifkan atau nonaktifkan fitur bersamaan dengan
+                      konfigurasi.
                     </p>
                   </div>
                   <OwnerOnly>
@@ -737,8 +751,8 @@ export function PortalTenantFeaturesTab({
                 {/* Contextual Setup Warnings */}
                 {draftEnabled &&
                   (sheetMissingRequiredSecrets.length > 0 ||
-                    (activeConfiguringSummary?.missingDependencies.length ?? 0) >
-                      0) && (
+                    (activeConfiguringSummary?.missingDependencies.length ??
+                      0) > 0) && (
                     <Alert color="warning" variant="soft">
                       <AlertTriangle className="h-4 w-4" />
                       <AlertTitle className="text-xs font-semibold">
@@ -895,7 +909,8 @@ export function PortalTenantFeaturesTab({
 
                             <div className="flex items-center justify-between gap-2">
                               <p className="text-[11px] text-muted-foreground">
-                                Nilai kosong mempertahankan secret yang tersimpan.
+                                Nilai kosong mempertahankan secret yang
+                                tersimpan.
                               </p>
                               {markedForClear ? (
                                 <Button
@@ -994,7 +1009,9 @@ export function PortalTenantFeaturesTab({
                               <Label className="text-xs font-medium">
                                 {field.label}
                                 {field.required && (
-                                  <span className="ml-1 text-destructive">*</span>
+                                  <span className="ml-1 text-destructive">
+                                    *
+                                  </span>
                                 )}
                               </Label>
                               <Select
@@ -1041,7 +1058,9 @@ export function PortalTenantFeaturesTab({
                               >
                                 {field.label}
                                 {field.required && (
-                                  <span className="ml-1 text-destructive">*</span>
+                                  <span className="ml-1 text-destructive">
+                                    *
+                                  </span>
                                 )}
                               </Label>
                               {field.type === "number" &&

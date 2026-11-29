@@ -21,12 +21,12 @@ export function TenantShell({
           <Eye className="h-4 w-4" aria-hidden />
           <AlertTitle className="text-sm">Melihat sebagai operator</AlertTitle>
           <AlertDescription className="text-xs">
-            Mode dukungan hanya membaca konfigurasi tenant.{" "}
+            Mode dukungan hanya membaca konfigurasi aplikasi.{" "}
             <Link
               to="/platform/tenants"
               className="font-medium text-primary underline-offset-2 hover:underline"
             >
-              Kembali ke daftar tenant platform
+              Kembali ke daftar aplikasi platform
             </Link>
             .
           </AlertDescription>

@@ -153,7 +153,7 @@ export function PricingPlansMatrix({
       note?: string;
     }) => {
       if (!tenantId) {
-        throw new Error("Tenant aktif tidak ditemukan.");
+        throw new Error("Aplikasi aktif tidak ditemukan.");
       }
       return changeMyTenantPlan(tenantId, {
         tierId,
@@ -183,7 +183,7 @@ export function PricingPlansMatrix({
         );
       } else {
         toast.success(
-          res.billingRecord.note || "Paket langganan tenant berhasil diperbarui.",
+          res.billingRecord.note || "Paket langganan aplikasi berhasil diperbarui.",
         );
       }
       setConfirmTarget(null);
@@ -269,7 +269,7 @@ export function PricingPlansMatrix({
           </div>
           <p className="text-sm text-muted-foreground">
             {mode === "tenant"
-              ? "Bandingkan kuota, modul autentikasi, dan ubah paket tenant sesuai kebutuhan aplikasi Anda."
+              ? "Bandingkan kuota, modul autentikasi, dan ubah paket aplikasi sesuai kebutuhan aplikasi Anda."
               : "Mulai gratis dan tingkatkan kapasitas OAuth, keamanan enterprise, serta fitur IAM kapan saja."}
           </p>
         </div>
@@ -500,7 +500,7 @@ export function PricingPlansMatrix({
                       Kuota OAuth Client
                     </div>
                     <div className="text-xs text-muted-foreground">
-                      Jumlah aplikasi OIDC / OAuth yang terhubung ke tenant
+                      Jumlah aplikasi OIDC / OAuth yang terhubung ke aplikasi
                     </div>
                   </TableCell>
                   {sortedTiers.map((tier) => (
@@ -585,7 +585,7 @@ export function PricingPlansMatrix({
               <DialogDescription>
                 {confirmTarget?.isCustomPrice
                   ? "Tim sales kami akan menyiapkan penawaran khusus tanpa mengubah paket aktif Anda saat ini."
-                  : "Periksa ringkasan perubahan paket sebelum menerapkannya ke tenant Anda."}
+                  : "Periksa ringkasan perubahan paket sebelum menerapkannya ke aplikasi Anda."}
               </DialogDescription>
             </DialogHeader>
 
@@ -641,7 +641,7 @@ export function PricingPlansMatrix({
                     <AlertTriangle className="h-4 w-4" />
                     <AlertTitle>Kuota OAuth Client Melebihi Batas</AlertTitle>
                     <AlertDescription className="text-xs">
-                      Tenant Anda saat ini memiliki{" "}
+                      Aplikasi Anda saat ini memiliki{" "}
                       <span className="font-semibold tabular-nums">
                         {currentOAuthClientCount}
                       </span>{" "}

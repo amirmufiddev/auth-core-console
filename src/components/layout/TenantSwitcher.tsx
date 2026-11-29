@@ -37,7 +37,7 @@ export function TenantSwitcher({ currentName }: { currentName: string }) {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-64">
-        <DropdownMenuLabel>Tenant Saya</DropdownMenuLabel>
+        <DropdownMenuLabel>Aplikasi Saya</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {items.map((tenant) => (
           <DropdownMenuItem
@@ -56,7 +56,7 @@ export function TenantSwitcher({ currentName }: { currentName: string }) {
           </DropdownMenuItem>
         ))}
         {items.length === 0 && !tenantsQuery.isLoading && (
-          <DropdownMenuItem disabled>Tidak ada tenant</DropdownMenuItem>
+          <DropdownMenuItem disabled>Tidak ada aplikasi</DropdownMenuItem>
         )}
       </DropdownMenuContent>
     </DropdownMenu>

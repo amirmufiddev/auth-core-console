@@ -135,7 +135,7 @@ export function TenantIntegrationsPanel({
 
           {categories.length === 0 ? (
             <div className="rounded-lg border border-dashed border-border bg-surface-subtle/50 p-6 text-center text-xs text-muted-foreground">
-              Belum ada data kategori fitur IAM untuk tenant ini.
+              Belum ada data kategori fitur IAM untuk aplikasi ini.
             </div>
           ) : (
             <div className="space-y-2.5">
@@ -247,7 +247,7 @@ export function TenantIntegrationsPanel({
                     </p>
                     <p className="text-xs text-muted-foreground">
                       Daftarkan aplikasi web, mobile, atau MCP client agar
-                      pengguna dapat login ke tenant ini.
+                      pengguna dapat login ke aplikasi ini.
                     </p>
                   </div>
                   <Button size="sm" color="primary" asChild>
@@ -343,7 +343,7 @@ export function TenantIntegrationsPanel({
                       Fitur API Key sedang nonaktif
                     </AlertTitle>
                     <AlertDescription className="text-xs">
-                      Paket tenant sudah mendukung API Key, namun plugin API Key
+                      Paket aplikasi sudah mendukung API Key, namun plugin API Key
                       belum diaktifkan di konfigurasi Fitur IAM.
                     </AlertDescription>
                     <div>

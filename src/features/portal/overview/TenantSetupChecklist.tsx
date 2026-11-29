@@ -92,20 +92,20 @@ export function TenantSetupChecklist({
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <CardTitle className="text-base font-semibold">
-                Checklist Kesiapan Tenant
+                Checklist Kesiapan Aplikasi
               </CardTitle>
               <Badge
                 color={isAllDone ? "success" : "info"}
                 variant="soft"
                 className="tabular-nums"
               >
-                {checklist.completedCount}/{checklist.totalRequiredCount} selesai
-                ({checklist.percent}%)
+                {checklist.completedCount}/{checklist.totalRequiredCount}{" "}
+                selesai ({checklist.percent}%)
               </Badge>
             </div>
             <CardDescription>
               {isAllDone
-                ? "Seluruh langkah inti telah terpenuhi. Tenant siap melayani autentikasi produksi."
+                ? "Seluruh langkah inti telah terpenuhi. Aplikasi siap melayani autentikasi produksi."
                 : "Lengkapi langkah berikut agar aplikasi dan pengguna dapat terhubung dengan aman."}
             </CardDescription>
           </div>

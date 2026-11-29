@@ -89,7 +89,7 @@ export function PortalTenantsPage({
     mutationFn: createMyTenant,
     onSuccess: (created) => {
       void queryClient.invalidateQueries({ queryKey: ["portal-tenants"] });
-      toast.success(`Tenant '${created.name}' berhasil dibuat.`);
+      toast.success(`Aplikasi '${created.name}' berhasil dibuat.`);
       setCreateOpen(false);
       setSlugTouched(false);
       form.reset();
@@ -100,7 +100,7 @@ export function PortalTenantsPage({
     },
     onError: (err) => {
       toast.error(
-        err instanceof Error ? err.message : "Gagal membuat tenant baru.",
+        err instanceof Error ? err.message : "Gagal membuat aplikasi baru.",
       );
     },
   });
@@ -119,7 +119,7 @@ export function PortalTenantsPage({
   const columns: ColumnDef<TenantRecord>[] = [
     {
       accessorKey: "name",
-      header: "Tenant",
+      header: "Aplikasi",
       cell: ({ row }) => (
         <div>
           <div className="font-semibold text-default-900">
@@ -181,22 +181,24 @@ export function PortalTenantsPage({
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-default-900">
-            Tenant saya
+            Aplikasi saya
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Buat dan kelola tenant aplikasi, OAuth 2.1 / MCP client, dan
-            riwayat billing Anda.
+            Buat dan kelola aplikasi, OAuth 2.1 / MCP client, dan riwayat
+            billing Anda.
           </p>
         </div>
         <Button color="primary" onClick={openCreateDialog}>
           <Plus className="mr-2 h-4 w-4" />
-          Buat Tenant Baru
+          Buat Aplikasi Baru
         </Button>
       </div>
 
       {tenantsQuery.isError && (
         <Alert color="destructive" variant="soft">
-          <AlertTitle className="text-sm">Gagal Memuat Daftar Tenant</AlertTitle>
+          <AlertTitle className="text-sm">
+            Gagal Memuat Daftar Tenant
+          </AlertTitle>
           <AlertDescription className="text-xs">
             {tenantsQuery.error instanceof Error
               ? tenantsQuery.error.message
@@ -209,7 +211,7 @@ export function PortalTenantsPage({
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <span>Total Tenant Anda</span>
+              <span>Total Aplikasi Anda</span>
               <Building2 className="h-4 w-4 text-primary" />
             </div>
             <div className="mt-2 text-2xl font-bold text-default-900">
@@ -220,7 +222,7 @@ export function PortalTenantsPage({
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <span>Tenant Aktif (Halaman)</span>
+              <span>Aplikasi Aktif (Halaman)</span>
               <ShieldCheck className="h-4 w-4 text-success" />
             </div>
             <div className="mt-2 text-2xl font-bold text-default-900">
@@ -245,7 +247,7 @@ export function PortalTenantsPage({
         <CardHeader className="mb-0 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <CardTitle className="flex items-center gap-2 text-base font-semibold">
             <Globe className="h-4 w-4 text-primary" />
-            Daftar Tenant Milik Anda
+            Daftar Aplikasi Milik Anda
           </CardTitle>
           <Select
             value={searchParams.status}
@@ -278,20 +280,20 @@ export function PortalTenantsPage({
             }
             searchValue={searchParams.search}
             onSearchChange={(val) => onUpdateSearch({ search: val, page: 0 })}
-            searchPlaceholder="Cari nama atau slug tenant..."
+            searchPlaceholder="Cari nama atau slug aplikasi..."
             isLoading={tenantsQuery.isLoading}
           />
         </CardContent>
       </Card>
 
-      {/* Create Portal Tenant Dialog */}
+      {/* Create Portal Aplikasi Dialog */}
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent size="md">
           <DialogHeader>
-            <DialogTitle>Buat Tenant Baru</DialogTitle>
+            <DialogTitle>Buat Aplikasi Baru</DialogTitle>
             <DialogDescription>
-              Tenant baru otomatis dimulai pada tier Free. Slug bersifat permanen
-              dan tidak dapat diubah setelah dibuat.
+              Aplikasi baru otomatis dimulai pada tier Free. Slug bersifat
+              permanen dan tidak dapat diubah setelah dibuat.
             </DialogDescription>
           </DialogHeader>
           <form
@@ -299,7 +301,7 @@ export function PortalTenantsPage({
             className="space-y-4"
           >
             <div className="space-y-1.5">
-              <Label htmlFor="portal-ten-name">Nama Tenant</Label>
+              <Label htmlFor="portal-ten-name">Nama Aplikasi</Label>
               <Input
                 id="portal-ten-name"
                 placeholder="Mis. PT Maju Bersama"
@@ -319,7 +321,7 @@ export function PortalTenantsPage({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="portal-ten-slug">Slug Tenant (Immutable)</Label>
+              <Label htmlFor="portal-ten-slug">Slug Aplikasi (Immutable)</Label>
               <Input
                 id="portal-ten-slug"
                 placeholder="maju-bersama"
@@ -329,8 +331,8 @@ export function PortalTenantsPage({
                 })}
               />
               <p className="text-[11px] text-muted-foreground">
-                Digunakan sebagai namespace URL tenant Anda. Tidak dapat diubah
-                di kemudian hari.
+                Digunakan sebagai namespace URL aplikasi Anda. Tidak dapat
+                diubah di kemudian hari.
               </p>
               {form.formState.errors.slug && (
                 <p className="text-xs text-destructive">
@@ -353,7 +355,7 @@ export function PortalTenantsPage({
                 color="primary"
                 disabled={createMutation.isPending}
               >
-                {createMutation.isPending ? "Membuat..." : "Buat Tenant"}
+                {createMutation.isPending ? "Membuat..." : "Buat Aplikasi"}
               </Button>
             </DialogFooter>
           </form>

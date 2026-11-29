@@ -143,7 +143,7 @@ export function OrganizationSettingsCards({
             Hapus Organisasi
           </CardTitle>
           <CardDescription>
-            Menghapus tenant ini beserta seluruh anggota & undangannya.
+            Menghapus aplikasi ini beserta seluruh anggota & undangannya.
           </CardDescription>
         </CardHeader>
         <CardFooter className="justify-end pt-4">
@@ -167,7 +167,7 @@ export function OrganizationSettingsCards({
               Hapus Organisasi &ldquo;{organization.name}&rdquo;?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              Tindakan ini permanen dan akan memutus semua akses anggota tenant.
+              Tindakan ini permanen dan akan memutus semua akses anggota aplikasi.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

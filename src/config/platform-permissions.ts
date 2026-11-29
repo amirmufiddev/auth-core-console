@@ -36,24 +36,24 @@ export interface RbacResourceModule {
 export const RBAC_RESOURCE_MODULES: RbacResourceModule[] = [
   {
     resource: "tenant",
-    title: "Tenants",
-    description: "Daftar tenant, pembuatan, perubahan tier, dan status.",
+    title: "Aplikasi",
+    description: "Daftar aplikasi, pembuatan, perubahan tier, dan status.",
     shownInPlatformMatrix: true,
     permissions: [
       {
         action: "read",
-        label: "Lihat tenant",
-        description: "Melihat daftar dan detail tenant",
+        label: "Lihat aplikasi",
+        description: "Melihat daftar dan detail aplikasi",
       },
       {
         action: "create",
-        label: "Buat tenant",
-        description: "Membuat tenant baru",
+        label: "Buat aplikasi",
+        description: "Membuat aplikasi baru",
       },
       {
         action: "update",
-        label: "Ubah tenant",
-        description: "Mengubah data, tier, dan status tenant",
+        label: "Ubah aplikasi",
+        description: "Mengubah data, tier, dan status aplikasi",
       },
     ],
   },
@@ -78,7 +78,7 @@ export const RBAC_RESOURCE_MODULES: RbacResourceModule[] = [
   {
     resource: "billing",
     title: "Billing Ledger",
-    description: "Catatan tagihan tenant.",
+    description: "Catatan tagihan aplikasi.",
     shownInPlatformMatrix: true,
     permissions: [
       {
@@ -96,7 +96,7 @@ export const RBAC_RESOURCE_MODULES: RbacResourceModule[] = [
   {
     resource: "user",
     title: "Direktori akun",
-    description: "Pencarian seluruh akun operator dan pengguna tenant.",
+    description: "Pencarian seluruh akun operator dan pengguna aplikasi.",
     shownInPlatformMatrix: true,
     permissions: [
       {

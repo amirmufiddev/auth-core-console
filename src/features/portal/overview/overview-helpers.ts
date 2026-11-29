@@ -73,11 +73,11 @@ export function computeSetupChecklist(
   const items: SetupChecklistItem[] = [
     {
       id: "tenant_active",
-      label: "Status tenant aktif",
+      label: "Status aplikasi aktif",
       description:
         data.tenant.status === "active"
-          ? "Tenant aktif dan siap melayani autentikasi pengguna."
-          : "Tenant sedang disuspend. Hubungi operator untuk aktivasi ulang.",
+          ? "Aplikasi aktif dan siap melayani autentikasi pengguna."
+          : "Aplikasi sedang disuspend. Hubungi operator untuk aktivasi ulang.",
       status: data.tenant.status === "active" ? "complete" : "incomplete",
       href: `${basePath}/settings`,
     },

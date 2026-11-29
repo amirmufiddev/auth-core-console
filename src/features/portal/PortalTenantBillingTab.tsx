@@ -145,7 +145,9 @@ export function PortalTenantBillingTab({
             <div className="text-xs text-muted-foreground">Status Billing</div>
             <div className="mt-2">
               <TenantBillingStatusBadge
-                status={billingQuery.data?.billingStatus ?? tenant.billingStatus}
+                status={
+                  billingQuery.data?.billingStatus ?? tenant.billingStatus
+                }
               />
             </div>
           </CardContent>
@@ -172,7 +174,7 @@ export function PortalTenantBillingTab({
       <Card>
         <CardHeader className="mb-0 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <CardTitle className="text-base font-semibold">
-            Riwayat Billing Tenant
+            Riwayat Billing Aplikasi
           </CardTitle>
           <Select
             value={billingPaging.status}

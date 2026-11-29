@@ -198,13 +198,13 @@ export function AdminBillingPage({
     },
     {
       accessorKey: "tenantId",
-      header: "Tenant",
+      header: "Aplikasi",
       cell: ({ row }) => {
         const meta = tenantMap.get(row.original.tenantId);
         return (
           <div>
             <div className="font-semibold text-default-900">
-              {meta?.name ?? "Tenant"}
+              {meta?.name ?? "Aplikasi"}
             </div>
             <div className="font-mono text-xs text-muted-foreground">
               {meta?.slug ?? "—"}
@@ -265,8 +265,8 @@ export function AdminBillingPage({
             Operator Billing Ledger
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Catat transaksi langganan tenant, invoice manual, dan sinkronkan
-            status billing tenant.
+            Catat transaksi langganan aplikasi, invoice manual, dan sinkronkan
+            status billing aplikasi.
           </p>
         </div>
         <Can resource="billing" action="create">
@@ -349,7 +349,7 @@ export function AdminBillingPage({
               }
             >
               <SelectTrigger className="h-9 w-48" size="sm">
-                <SelectValue placeholder="Filter Tenant" />
+                <SelectValue placeholder="Filter Aplikasi" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Semua Tenant</SelectItem>
@@ -449,7 +449,7 @@ export function AdminBillingPage({
                       }}
                     >
                       <SelectTrigger>
-                        <SelectValue placeholder="Pilih tenant" />
+                        <SelectValue placeholder="Pilih aplikasi" />
                       </SelectTrigger>
                       <SelectContent>
                         {(tenantsLookupQuery.data?.items ?? []).map((t) => (
@@ -518,7 +518,7 @@ export function AdminBillingPage({
               </div>
 
               <div className="space-y-1.5">
-                <Label>Sinkronkan Tenant Billing Status</Label>
+                <Label>Sinkronkan Status Billing Aplikasi</Label>
                 <Controller
                   control={form.control}
                   name="tenantBillingStatus"

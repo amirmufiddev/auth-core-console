@@ -51,7 +51,7 @@ export function TenantActivityPanel({
                 Direktori Terbaru
               </CardTitle>
               <CardDescription>
-                Pengguna dan organisasi yang baru bergabung di tenant ini.
+                Pengguna dan organisasi yang baru bergabung di aplikasi ini.
               </CardDescription>
             </div>
             <TabsList className="h-9 self-start sm:self-auto">
@@ -95,7 +95,7 @@ export function TenantActivityPanel({
                   </p>
                   <p className="text-[11px] text-muted-foreground">
                     Pengguna akan muncul di sini setelah mendaftar melalui URL
-                    login tenant.
+                    login aplikasi.
                   </p>
                 </div>
               ) : (
@@ -276,7 +276,7 @@ export function TenantActivityPanel({
                 </div>
               ) : (
                 <p className="text-xs text-muted-foreground sm:text-right">
-                  Belum ada catatan tagihan untuk tenant ini.
+                  Belum ada catatan tagihan untuk aplikasi ini.
                 </p>
               )}
             </div>
@@ -291,7 +291,7 @@ export function TenantActivityPanel({
                 Aktivitas Keamanan Terbaru
               </CardTitle>
               <CardDescription>
-                6 kejadian autentikasi, konfigurasi, dan audit tenant terbaru.
+                6 kejadian autentikasi, konfigurasi, dan audit aplikasi terbaru.
               </CardDescription>
             </div>
             <Badge
@@ -306,7 +306,7 @@ export function TenantActivityPanel({
           <CardContent className="space-y-2.5 pt-5">
             {recentAuditLogs.length === 0 ? (
               <div className="rounded-lg border border-dashed border-border bg-surface-subtle/50 p-6 text-center text-xs text-muted-foreground">
-                Belum ada riwayat audit untuk tenant ini. Aktivitas login dan
+                Belum ada riwayat audit untuk aplikasi ini. Aktivitas login dan
                 perubahan konfigurasi akan tampil di sini.
               </div>
             ) : (

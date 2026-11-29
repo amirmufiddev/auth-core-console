@@ -114,11 +114,11 @@ export function PortalTenantSettingsTab({
       });
       void queryClient.invalidateQueries({ queryKey: ["portal-tenants"] });
       void router.invalidate();
-      toast.success(`Nama tenant '${updated.name}' berhasil disimpan.`);
+      toast.success(`Nama aplikasi '${updated.name}' berhasil disimpan.`);
     },
     onError: (err) => {
       toast.error(
-        err instanceof Error ? err.message : "Gagal memperbarui nama tenant.",
+        err instanceof Error ? err.message : "Gagal memperbarui nama aplikasi.",
       );
     },
   });
@@ -210,11 +210,11 @@ export function PortalTenantSettingsTab({
           <Card>
             <CardHeader>
               <CardTitle className="text-base font-semibold">
-                Profil & Identitas Tenant
+                Profil & Identitas Aplikasi
               </CardTitle>
               <CardDescription>
-                Perbarui nama tampilan tenant. Slug digunakan untuk URL autentikasi
-                dan tidak dapat diubah setelah dibuat.
+                Perbarui nama tampilan aplikasi. Slug digunakan untuk URL
+                autentikasi dan tidak dapat diubah setelah dibuat.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -225,7 +225,7 @@ export function PortalTenantSettingsTab({
                 className="space-y-4"
               >
                 <div className="space-y-1.5">
-                  <Label htmlFor="detail-ten-name">Nama Tenant</Label>
+                  <Label htmlFor="detail-ten-name">Nama Aplikasi</Label>
                   <Input
                     id="detail-ten-name"
                     placeholder="Contoh: PT Acme Indonesia"
@@ -244,7 +244,7 @@ export function PortalTenantSettingsTab({
                     className="flex items-center gap-1.5"
                   >
                     <Lock className="h-3.5 w-3.5 text-muted-foreground" />
-                    Slug Tenant (Immutable)
+                    Slug Aplikasi (Immutable)
                   </Label>
                   <div className="flex items-center gap-2">
                     <Input
@@ -258,9 +258,9 @@ export function PortalTenantSettingsTab({
                       size="icon"
                       variant="outline"
                       color="secondary"
-                      aria-label="Salin slug tenant"
+                      aria-label="Salin slug aplikasi"
                       onClick={() =>
-                        void copyValue("slug", tenant.slug, "Slug tenant")
+                        void copyValue("slug", tenant.slug, "Slug aplikasi")
                       }
                     >
                       {copiedKey === "slug" ? (
@@ -272,8 +272,8 @@ export function PortalTenantSettingsTab({
                   </div>
                   <p className="text-xs text-muted-foreground">
                     Digunakan pada URL login{" "}
-                    <span className="font-mono">/t/{tenant.slug}/login</span> dan
-                    konsistensi routing OIDC.
+                    <span className="font-mono">/t/{tenant.slug}/login</span>{" "}
+                    dan konsistensi routing OIDC.
                   </p>
                 </div>
 
@@ -303,13 +303,13 @@ export function PortalTenantSettingsTab({
               </CardTitle>
               <CardDescription>
                 Gunakan endpoint berikut saat menghubungkan aplikasi frontend,
-                backend, atau provider OIDC ke tenant ini.
+                backend, atau provider OIDC ke aplikasi ini.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-1.5">
                 <Label className="text-xs text-muted-foreground">
-                  Tenant Login URL
+                  URL Login Aplikasi
                 </Label>
                 <div className="flex items-center gap-2">
                   <Input
@@ -324,7 +324,7 @@ export function PortalTenantSettingsTab({
                     color="secondary"
                     aria-label="Salin Login URL"
                     onClick={() =>
-                      void copyValue("loginUrl", loginUrl, "Tenant Login URL")
+                      void copyValue("loginUrl", loginUrl, "URL Login Aplikasi")
                     }
                   >
                     {copiedKey === "loginUrl" ? (
@@ -398,7 +398,8 @@ export function PortalTenantSettingsTab({
                 Ringkasan Runtime & Kapasitas
               </CardTitle>
               <CardDescription>
-                Status konfigurasi langganan dan penggunaan kuota tenant saat ini.
+                Status konfigurasi langganan dan penggunaan kuota aplikasi saat
+                ini.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-5">
@@ -408,7 +409,7 @@ export function PortalTenantSettingsTab({
                   <TenantTierBadge tierId={tenant.tierId} />
                 </div>
                 <div className="flex items-center justify-between border-b border-border pb-2.5">
-                  <span className="text-muted-foreground">Status Tenant</span>
+                  <span className="text-muted-foreground">Status Aplikasi</span>
                   <TenantStatusBadge status={tenant.status} />
                 </div>
                 <div className="flex items-center justify-between border-b border-border pb-2.5">

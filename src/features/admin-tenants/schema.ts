@@ -10,7 +10,7 @@ export const adminTenantsSearchSchema = z.object({
 });
 
 export const adminCreateTenantSchema = z.object({
-  name: z.string().trim().min(1, "Nama tenant wajib diisi"),
+  name: z.string().trim().min(1, "Nama aplikasi wajib diisi"),
   slug: z
     .string()
     .trim()

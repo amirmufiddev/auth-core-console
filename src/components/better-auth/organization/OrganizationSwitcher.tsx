@@ -87,7 +87,7 @@ export function OrganizationSwitcher({
 
         <DropdownMenuContent align="end" className="w-64">
           <DropdownMenuLabel className="text-xs text-muted-foreground">
-            Switch Tenant / Workspace
+            Switch Application
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
 

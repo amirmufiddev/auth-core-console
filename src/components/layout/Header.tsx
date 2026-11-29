@@ -40,12 +40,12 @@ const ROUTE_TITLES: Record<string, string> = {
   "/audit-logs": "Audit Logs",
   "/auth-features": "Auth Features",
   "/account": "Account Settings",
-  "/admin-tenants": "Tenants (Operator)",
+  "/admin-tenants": "Aplikasi (Operator)",
   "/admin-tiers": "Feature & Tier Matrix",
   "/admin-billing": "Billing Ledger",
-  "/tenants": "Tenant Portal",
+  "/tenants": "Portal Aplikasi",
   "/platform": "Overview",
-  "/platform/tenants": "Tenants",
+  "/platform/tenants": "Aplikasi",
   "/platform/tiers": "Feature & Tier Matrix",
   "/platform/billing": "Billing Ledger",
   "/platform/staff": "Staf platform",
@@ -114,7 +114,7 @@ export function Header() {
       );
   const currentLabel =
     ROUTE_TITLES[pathname] ??
-    (pathname.startsWith("/tenants/") ? "Detail Tenant" : "Console");
+    (pathname.startsWith("/tenants/") ? "Detail Aplikasi" : "Console");
 
   if (navbarType === "hidden") {
     return null;

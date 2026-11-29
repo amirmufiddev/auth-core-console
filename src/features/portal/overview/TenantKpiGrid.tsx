@@ -12,11 +12,7 @@ import type { TenantOverviewData } from "@/api/tenant-service";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
-export function TenantKpiGrid({
-  overview,
-}: {
-  overview: TenantOverviewData;
-}) {
+export function TenantKpiGrid({ overview }: { overview: TenantOverviewData }) {
   const oauthQuotaLabel =
     overview.quotas.maxOAuthClients === null
       ? "Unlimited"
@@ -50,7 +46,7 @@ export function TenantKpiGrid({
             {overview.users.total.toLocaleString("id-ID")}
           </div>
           <p className="mt-1 text-xs font-medium text-foreground/85">
-            Total Pengguna Tenant
+            Total Pengguna Aplikasi
           </p>
           <p className="text-[11px] tabular-nums text-muted-foreground">
             {overview.users.twoFactorEnabled.toLocaleString("id-ID")} akun
@@ -68,7 +64,8 @@ export function TenantKpiGrid({
             </span>
             <Badge color="tertiary" variant="soft" className="tabular-nums">
               <TrendingUp className="mr-1 h-3 w-3" />
-              {overview.sessions.activeOAuthTokens.toLocaleString("id-ID")} token
+              {overview.sessions.activeOAuthTokens.toLocaleString("id-ID")}{" "}
+              token
             </Badge>
           </div>
           <div className="mt-3 text-2xl font-bold tracking-tight tabular-nums text-foreground">
@@ -156,16 +153,15 @@ export function TenantKpiGrid({
             Organisasi & Template RBAC
           </p>
           <p className="text-[11px] tabular-nums text-muted-foreground">
-            {overview.organizations.totalMembers.toLocaleString("id-ID")} anggota
-            · {overview.organizations.pendingInvitations} undangan tertunda
+            {overview.organizations.totalMembers.toLocaleString("id-ID")}{" "}
+            anggota · {overview.organizations.pendingInvitations} undangan
+            tertunda
           </p>
         </CardContent>
       </Card>
 
       {/* 6. IAM Features & API Keys */}
-      <Card
-        className="transition-all hover:shadow-md"
-      >
+      <Card className="transition-all hover:shadow-md">
         <CardContent className="p-5">
           <div className="flex items-center justify-between gap-2">
             <span

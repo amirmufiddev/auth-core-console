@@ -662,7 +662,7 @@ export async function getMyTenant(tenantId: string): Promise<TenantRecord> {
 
   const db = readMockTenantDb();
   const found = db.tenants.find((t) => t.id === tenantId);
-  if (!found) throw new Error("Tenant tidak ditemukan.");
+  if (!found) throw new Error("Aplikasi tidak ditemukan.");
   return found;
 }
 
@@ -788,7 +788,7 @@ export async function getTenantOverview(
   const db = readMockTenantDb();
   const initialDb = createInitialMockDb();
   const tenant = db.tenants.find((t) => t.id === tenantId);
-  if (!tenant) throw new Error("Tenant tidak ditemukan.");
+  if (!tenant) throw new Error("Aplikasi tidak ditemukan.");
 
   const { getPortalTenantFeatures } =
     await import("@/api/feature-tier-service");
@@ -970,11 +970,11 @@ export async function createMyTenant(input: {
   const slug = input.slug.trim().toLowerCase();
   if (!isValidTenantSlug(slug)) {
     throw new Error(
-      `Slug tenant '${slug}' tidak valid atau termasuk reserved slug.`,
+      `Slug aplikasi '${slug}' tidak valid atau termasuk reserved slug.`,
     );
   }
   if (db.tenants.some((t) => t.slug === slug)) {
-    throw new Error(`Slug tenant '${slug}' sudah digunakan.`);
+    throw new Error(`Slug aplikasi '${slug}' sudah digunakan.`);
   }
   const now = new Date().toISOString();
   const created: TenantRecord = {
@@ -1009,7 +1009,7 @@ export async function updateMyTenant(
 
   const db = readMockTenantDb();
   const idx = db.tenants.findIndex((t) => t.id === tenantId);
-  if (idx === -1) throw new Error("Tenant tidak ditemukan.");
+  if (idx === -1) throw new Error("Aplikasi tidak ditemukan.");
   const updated: TenantRecord = {
     ...db.tenants[idx],
     name: input.name.trim(),
@@ -1072,7 +1072,7 @@ export async function createTenantOAuthClient(
 
   const db = readMockTenantDb();
   const tenant = db.tenants.find((t) => t.id === tenantId);
-  if (!tenant) throw new Error("Tenant tidak ditemukan.");
+  if (!tenant) throw new Error("Aplikasi tidak ditemukan.");
   const existingCount = db.oauthClients.filter(
     (c) => c.tenantId === tenantId,
   ).length;
@@ -1081,7 +1081,7 @@ export async function createTenantOAuthClient(
     existingCount >= FREE_TIER_MAX_OAUTH_CLIENTS
   ) {
     throw new Error(
-      "Tier Free hanya mengizinkan maksimal 1 OAuth client per tenant.",
+      "Tier Free hanya mengizinkan maksimal 1 OAuth client per aplikasi.",
     );
   }
 
@@ -1133,7 +1133,7 @@ export async function listTenantApiKeys(
 
   const db = readMockTenantDb();
   const tenant = db.tenants.find((t) => t.id === tenantId);
-  if (!tenant) throw new Error("Tenant tidak ditemukan.");
+  if (!tenant) throw new Error("Aplikasi tidak ditemukan.");
   if (
     !["tier_basic", "tier_business", "tier_enterprise"].includes(tenant.tierId)
   ) {
@@ -1173,7 +1173,7 @@ export async function createTenantApiKey(
 
   const db = readMockTenantDb();
   const tenant = db.tenants.find((t) => t.id === tenantId);
-  if (!tenant) throw new Error("Tenant tidak ditemukan.");
+  if (!tenant) throw new Error("Aplikasi tidak ditemukan.");
   if (
     !["tier_basic", "tier_business", "tier_enterprise"].includes(tenant.tierId)
   ) {
@@ -1264,7 +1264,7 @@ export async function getMyTenantBilling(
 
   const db = readMockTenantDb();
   const tenant = db.tenants.find((t) => t.id === tenantId);
-  if (!tenant) throw new Error("Tenant tidak ditemukan.");
+  if (!tenant) throw new Error("Aplikasi tidak ditemukan.");
   let records = db.billingRecords.filter((r) => r.tenantId === tenantId);
   if (params.status) {
     records = records.filter((r) => r.status === params.status);
@@ -1340,7 +1340,7 @@ export async function changeMyTenantPlan(
   const db = readMockTenantDb();
   const tenant = db.tenants.find((t) => t.id === tenantId);
   if (!tenant)
-    throw new ApiRequestError("Tenant tidak ditemukan.", 404, "NOT_FOUND");
+    throw new ApiRequestError("Aplikasi tidak ditemukan.", 404, "NOT_FOUND");
   const targetTier = MOCK_TIER_PRICING[input.tierId];
   if (!targetTier) {
     throw new ApiRequestError(
@@ -1351,7 +1351,7 @@ export async function changeMyTenantPlan(
   }
   if (tenant.tierId === input.tierId) {
     throw new ApiRequestError(
-      "Tenant sudah berada pada paket ini.",
+      "Aplikasi sudah berada pada paket ini.",
       400,
       "SAME_TIER",
     );
@@ -1542,7 +1542,7 @@ export async function adminGetTenant(tenantId: string): Promise<TenantRecord> {
 
   const db = readMockTenantDb();
   const found = db.tenants.find((t) => t.id === tenantId);
-  if (!found) throw new Error("Tenant tidak ditemukan.");
+  if (!found) throw new Error("Aplikasi tidak ditemukan.");
   return found;
 }
 
@@ -1602,10 +1602,10 @@ export async function adminCreateTenant(input: {
   const db = readMockTenantDb();
   const slug = input.slug.trim().toLowerCase();
   if (!isValidTenantSlug(slug)) {
-    throw new Error(`Slug tenant '${slug}' tidak valid.`);
+    throw new Error(`Slug aplikasi '${slug}' tidak valid.`);
   }
   if (db.tenants.some((t) => t.slug === slug)) {
-    throw new Error(`Slug tenant '${slug}' sudah digunakan.`);
+    throw new Error(`Slug aplikasi '${slug}' sudah digunakan.`);
   }
   const now = new Date().toISOString();
   const created: TenantRecord = {
@@ -1638,7 +1638,7 @@ export async function adminUpdateTenantStatus(
 
   const db = readMockTenantDb();
   const idx = db.tenants.findIndex((t) => t.id === tenantId);
-  if (idx === -1) throw new Error("Tenant tidak ditemukan.");
+  if (idx === -1) throw new Error("Aplikasi tidak ditemukan.");
   const current = db.tenants[idx];
   const updated: TenantRecord = {
     ...current,
@@ -1671,7 +1671,7 @@ export async function adminUpdateTenantTier(
 
   const db = readMockTenantDb();
   const idx = db.tenants.findIndex((t) => t.id === tenantId);
-  if (idx === -1) throw new Error("Tenant tidak ditemukan.");
+  if (idx === -1) throw new Error("Aplikasi tidak ditemukan.");
   const current = db.tenants[idx];
   const updated: TenantRecord = {
     ...current,
@@ -1747,7 +1747,7 @@ export async function adminCreateBillingRecord(input: {
 
   const db = readMockTenantDb();
   const tenantIdx = db.tenants.findIndex((t) => t.id === input.tenantId);
-  if (tenantIdx === -1) throw new Error("Tenant tidak ditemukan.");
+  if (tenantIdx === -1) throw new Error("Aplikasi tidak ditemukan.");
 
   const created: BillingRecord = {
     id: `bil_${Date.now().toString(36)}`,

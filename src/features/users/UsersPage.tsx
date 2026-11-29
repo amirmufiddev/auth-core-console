@@ -324,7 +324,7 @@ export function UsersPage({
                 color={row.original.tenantId ? "info" : "secondary"}
                 variant="soft"
               >
-                {row.original.tenantId ? "Tenant" : "Platform"}
+                {row.original.tenantId ? "Aplikasi" : "Platform"}
               </Badge>
             ),
           } satisfies ColumnDef<AuthUserRecord>,

@@ -667,7 +667,7 @@ export function AdminFeatureTierMatrixPage() {
             </DialogTitle>
             <DialogDescription>
               Perubahan langsung tercermin pada halaman pricing publik dan portal
-              billing tenant.
+              billing aplikasi.
             </DialogDescription>
           </DialogHeader>
 

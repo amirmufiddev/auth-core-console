@@ -34,7 +34,7 @@ export const platformNav: MenuItemProps[] = [
     icon: LayoutDashboard,
   },
   {
-    title: "Tenants",
+    title: "Aplikasi",
     href: "/platform/tenants",
     icon: Building2,
     permission: { resource: "tenant", action: "read" },
@@ -116,7 +116,7 @@ export const menusConfig: {
 
 export const ownerPortalNav: MenuItemProps[] = [
   {
-    title: "Tenant Saya",
+    title: "Aplikasi Saya",
     href: "/tenants",
     icon: Globe,
   },

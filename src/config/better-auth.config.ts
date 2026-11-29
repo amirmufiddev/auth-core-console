@@ -39,7 +39,7 @@ export type BetterAuthFeatureId =
   | "socialNotion"
   | "socialLinear"
   | "socialVercel"
-  // Authorization & Multi-tenant
+  // Authorization & Multi-aplikasi
   | "admin"
   | "organization"
   | "apiKey"
@@ -115,7 +115,7 @@ export const FEATURE_CATEGORY_META: Record<
     description: "Provider OAuth sosial bawaan Ten Auth.",
   },
   authorization: {
-    label: "RBAC & Tenant",
+    label: "RBAC & Aplikasi",
     description: "Admin plugin, Organisasi/Tim, API Key, dan Agent Auth.",
   },
   enterprise: {
@@ -615,7 +615,7 @@ export const BETTER_AUTH_FEATURES: BetterAuthFeatureDefinition[] = [
     settingsSchema: [
       { key: "clientId", label: "Application (Client) ID", type: "text" },
       { key: "clientSecret", label: "Client Secret", type: "secret" },
-      { key: "tenantId", label: "Tenant ID", type: "text" },
+      { key: "tenantId", label: "ID Aplikasi", type: "text" },
     ],
     defaultSettings: { clientId: "", tenantId: "common" },
   },
@@ -809,7 +809,7 @@ export const BETTER_AUTH_FEATURES: BetterAuthFeatureDefinition[] = [
     packageName: "better-auth/plugins",
     pluginKey: "organization",
     clientPluginKey: "organizationClient",
-    description: "Workspace di dalam tenant: peran anggota, tim, dan undangan.",
+    description: "Workspace di dalam aplikasi: peran anggota, tim, dan undangan.",
     defaultEnabled: readEnvBool("VITE_FEATURE_ORGANIZATION", true),
     endpoints: [
       "/api/auth/organization/create",

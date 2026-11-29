@@ -156,7 +156,7 @@ export function AdminTenantsPage({
     mutationFn: adminCreateTenant,
     onSuccess: (created) => {
       void queryClient.invalidateQueries({ queryKey: ["admin-tenants"] });
-      toast.success(`Tenant '${created.name}' berhasil dibuat.`);
+      toast.success(`Aplikasi '${created.name}' berhasil dibuat.`);
       setCreateOpen(false);
       setSlugTouched(false);
       createForm.reset({
@@ -169,7 +169,7 @@ export function AdminTenantsPage({
     },
     onError: (err) => {
       toast.error(
-        err instanceof Error ? err.message : "Gagal membuat tenant baru.",
+        err instanceof Error ? err.message : "Gagal membuat aplikasi baru.",
       );
     },
   });
@@ -180,13 +180,13 @@ export function AdminTenantsPage({
     onSuccess: (updated) => {
       void queryClient.invalidateQueries({ queryKey: ["admin-tenants"] });
       toast.success(
-        `Tier tenant '${updated.name}' diperbarui (config v${updated.configVersion}).`,
+        `Tier aplikasi '${updated.name}' diperbarui (config v${updated.configVersion}).`,
       );
       setTierTarget(null);
     },
     onError: (err) => {
       toast.error(
-        err instanceof Error ? err.message : "Gagal mengubah tier tenant.",
+        err instanceof Error ? err.message : "Gagal mengubah tier aplikasi.",
       );
     },
   });
@@ -203,14 +203,14 @@ export function AdminTenantsPage({
       void queryClient.invalidateQueries({ queryKey: ["admin-tenants"] });
       toast.success(
         updated.status === "suspended"
-          ? `Tenant '${updated.name}' ditangguhkan.`
-          : `Tenant '${updated.name}' diaktifkan kembali.`,
+          ? `Aplikasi '${updated.name}' ditangguhkan.`
+          : `Aplikasi '${updated.name}' diaktifkan kembali.`,
       );
       setStatusTarget(null);
     },
     onError: (err) => {
       toast.error(
-        err instanceof Error ? err.message : "Gagal mengubah status tenant.",
+        err instanceof Error ? err.message : "Gagal mengubah status aplikasi.",
       );
     },
   });
@@ -241,7 +241,7 @@ export function AdminTenantsPage({
   const columns: ColumnDef<TenantRecord>[] = [
     {
       accessorKey: "name",
-      header: "Tenant",
+      header: "Aplikasi",
       cell: ({ row }) => (
         <div>
           <div className="font-semibold text-default-900">
@@ -262,7 +262,7 @@ export function AdminTenantsPage({
         return (
           <div>
             <div className="text-xs font-medium text-default-800">
-              {name || email || "Pemilik Tenant"}
+              {name || email || "Pemilik Aplikasi"}
             </div>
             {name && email && (
               <div className="text-[11px] text-muted-foreground">{email}</div>
@@ -318,7 +318,7 @@ export function AdminTenantsPage({
                   variant="ghost"
                   color="secondary"
                   className="h-8 w-8"
-                  aria-label="Aksi tenant"
+                  aria-label="Aksi aplikasi"
                 >
                   <MoreHorizontal className="h-4 w-4" />
                 </Button>
@@ -387,14 +387,14 @@ export function AdminTenantsPage({
             Direktori tenant
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Kelola tenant multi-tenant, upgrade/downgrade tier, dan kontrol
+            Kelola aplikasi multi-tenant, upgrade/downgrade tier, dan kontrol
             aktivasi/suspensi.
           </p>
         </div>
         <Can resource="tenant" action="create">
           <Button color="primary" onClick={openCreateDialog}>
             <Plus className="mr-2 h-4 w-4" />
-            Buat Tenant
+            Buat Aplikasi
           </Button>
         </Can>
       </div>
@@ -458,7 +458,7 @@ export function AdminTenantsPage({
       <Card>
         <CardHeader className="mb-0 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <CardTitle className="text-base font-semibold">
-            Daftar Tenant Platform
+            Daftar Aplikasi Platform
           </CardTitle>
           <div className="flex flex-wrap items-center gap-2">
             <Select
@@ -510,7 +510,7 @@ export function AdminTenantsPage({
             }
             searchValue={searchParams.search}
             onSearchChange={(val) => onUpdateSearch({ search: val, page: 0 })}
-            searchPlaceholder="Cari nama atau slug tenant..."
+            searchPlaceholder="Cari nama atau slug aplikasi..."
             isLoading={tenantsQuery.isLoading}
           />
         </CardContent>
@@ -520,9 +520,9 @@ export function AdminTenantsPage({
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent size="md">
           <DialogHeader>
-            <DialogTitle>Buat Tenant Baru (Operator)</DialogTitle>
+            <DialogTitle>Buat Aplikasi Baru (Operator)</DialogTitle>
             <DialogDescription>
-              Daftarkan tenant baru beserta pemilik, slug unik, dan tier awal.
+              Daftarkan aplikasi baru beserta pemilik, slug unik, dan tier awal.
             </DialogDescription>
           </DialogHeader>
           <form
@@ -532,7 +532,7 @@ export function AdminTenantsPage({
             className="space-y-4"
           >
             <div className="space-y-1.5">
-              <Label htmlFor="op-ten-name">Nama Tenant</Label>
+              <Label htmlFor="op-ten-name">Nama Aplikasi</Label>
               <Input
                 id="op-ten-name"
                 placeholder="Mis. Acme Corporation"
@@ -555,7 +555,7 @@ export function AdminTenantsPage({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="op-ten-slug">Slug Tenant (Immutable)</Label>
+              <Label htmlFor="op-ten-slug">Slug Aplikasi (Immutable)</Label>
               <Input
                 id="op-ten-slug"
                 placeholder="acme-corp"
@@ -572,14 +572,14 @@ export function AdminTenantsPage({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="op-ten-owner">Pemilik Tenant</Label>
+              <Label htmlFor="op-ten-owner">Pemilik Aplikasi</Label>
               <Controller
                 control={createForm.control}
                 name="ownerUserId"
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
                     <SelectTrigger id="op-ten-owner">
-                      <SelectValue placeholder="Pilih pemilik tenant" />
+                      <SelectValue placeholder="Pilih pemilik aplikasi" />
                     </SelectTrigger>
                     <SelectContent>
                       {ownerOptions.map((u) => (
@@ -660,7 +660,7 @@ export function AdminTenantsPage({
                 color="primary"
                 disabled={createMutation.isPending}
               >
-                {createMutation.isPending ? "Menyimpan..." : "Buat Tenant"}
+                {createMutation.isPending ? "Menyimpan..." : "Buat Aplikasi"}
               </Button>
             </DialogFooter>
           </form>
@@ -742,13 +742,13 @@ export function AdminTenantsPage({
           <AlertDialogHeader>
             <AlertDialogTitle>
               {statusTarget?.nextStatus === "suspended"
-                ? "Tangguhkan Tenant?"
-                : "Aktifkan Kembali Tenant?"}
+                ? "Tangguhkan Aplikasi?"
+                : "Aktifkan Kembali Aplikasi?"}
             </AlertDialogTitle>
             <AlertDialogDescription>
               {statusTarget?.nextStatus === "suspended"
-                ? `Tenant '${statusTarget.tenant.name}' (${statusTarget.tenant.slug}) akan dinonaktifkan dan slug cache akan di-invalidasi.`
-                : `Tenant '${statusTarget?.tenant.name}' akan diaktifkan kembali dan dapat melayani autentikasi.`}
+                ? `Aplikasi '${statusTarget.tenant.name}' (${statusTarget.tenant.slug}) akan dinonaktifkan dan slug cache akan di-invalidasi.`
+                : `Aplikasi '${statusTarget?.tenant.name}' akan diaktifkan kembali dan dapat melayani autentikasi.`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

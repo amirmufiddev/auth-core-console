@@ -365,7 +365,7 @@ export function PortalTenantOAuthClientsTab({
           </AlertTitle>
           <AlertDescription className="text-xs">
             Tier Free mengizinkan maksimal {FREE_TIER_MAX_OAUTH_CLIENTS} OAuth
-            client per tenant (saat ini:{" "}
+            client per aplikasi (saat ini:{" "}
             {quotaLoading ? "..." : unfilteredOAuthTotal}/
             {FREE_TIER_MAX_OAUTH_CLIENTS}). Hubungi operator untuk upgrade ke
             Basic/Business jika membutuhkan multi-client.
@@ -424,7 +424,7 @@ export function PortalTenantOAuthClientsTab({
           <DialogHeader>
             <DialogTitle>Register OAuth 2.1 / MCP Client</DialogTitle>
             <DialogDescription>
-              Daftarkan aplikasi klien terikat tenant{" "}
+              Daftarkan aplikasi klien terikat aplikasi{" "}
               <span className="font-mono font-medium">{tenant.slug}</span>.
             </DialogDescription>
           </DialogHeader>

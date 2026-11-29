@@ -71,7 +71,7 @@ export function PortalTenantUsersTab({
       header: "Peran",
       cell: ({ row }) => (
         <Badge color="secondary" variant="soft" className="text-xs">
-          {row.original.role || "Pengguna tenant"}
+          {row.original.role || "Pengguna aplikasi"}
         </Badge>
       ),
     },
@@ -136,7 +136,7 @@ export function PortalTenantUsersTab({
           <AlertDescription className="text-xs">
             {usersQuery.error instanceof Error
               ? usersQuery.error.message
-              : "Terjadi kesalahan saat mengambil daftar user tenant."}
+              : "Terjadi kesalahan saat mengambil daftar user aplikasi."}
           </AlertDescription>
         </Alert>
       )}
@@ -144,10 +144,10 @@ export function PortalTenantUsersTab({
       <Card>
         <CardHeader className="mb-0">
           <CardTitle className="text-base font-semibold">
-            Daftar User Tenant
+            Daftar User Aplikasi
           </CardTitle>
           <CardDescription>
-            Pengguna yang terdaftar dan terisolasi khusus pada tenant{" "}
+            Pengguna yang terdaftar dan terisolasi khusus pada aplikasi{" "}
             <span className="font-mono font-medium">{tenantSlug}</span>.
           </CardDescription>
         </CardHeader>

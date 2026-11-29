@@ -76,7 +76,7 @@ export function TenantAuthLayout({
 
         <div className="flex items-center justify-center gap-1.5 pt-2 text-[11px] text-muted-foreground">
           <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-          <span>Hosted Tenant Authentication · Ten Auth</span>
+          <span>Autentikasi Hosted Aplikasi · Ten Auth</span>
         </div>
       </div>
     </section>

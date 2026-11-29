@@ -74,13 +74,13 @@ export function PortalTenantSupportActions({
       void queryClient.invalidateQueries({ queryKey: ["admin-tenants"] });
       void router.invalidate();
       toast.success(
-        `Tier tenant '${updated.name}' diperbarui (config v${updated.configVersion}).`,
+        `Tier aplikasi '${updated.name}' diperbarui (config v${updated.configVersion}).`,
       );
       setTierOpen(false);
     },
     onError: (err) => {
       toast.error(
-        err instanceof Error ? err.message : "Gagal mengubah tier tenant.",
+        err instanceof Error ? err.message : "Gagal mengubah tier aplikasi.",
       );
     },
   });
@@ -99,14 +99,14 @@ export function PortalTenantSupportActions({
       void router.invalidate();
       toast.success(
         updated.status === "suspended"
-          ? `Tenant '${updated.name}' ditangguhkan.`
-          : `Tenant '${updated.name}' diaktifkan kembali.`,
+          ? `Aplikasi '${updated.name}' ditangguhkan.`
+          : `Aplikasi '${updated.name}' diaktifkan kembali.`,
       );
       setStatusTarget(null);
     },
     onError: (err) => {
       toast.error(
-        err instanceof Error ? err.message : "Gagal memperbarui status tenant.",
+        err instanceof Error ? err.message : "Gagal memperbarui status aplikasi.",
       );
     },
   });
@@ -216,13 +216,13 @@ export function PortalTenantSupportActions({
           <AlertDialogHeader>
             <AlertDialogTitle>
               {statusTarget?.nextStatus === "suspended"
-                ? "Tangguhkan Tenant?"
-                : "Aktifkan Kembali Tenant?"}
+                ? "Tangguhkan Aplikasi?"
+                : "Aktifkan Kembali Aplikasi?"}
             </AlertDialogTitle>
             <AlertDialogDescription>
               {statusTarget?.nextStatus === "suspended"
-                ? `Tenant '${tenant.name}' (${tenant.slug}) akan dinonaktifkan.`
-                : `Tenant '${tenant.name}' akan diaktifkan kembali.`}
+                ? `Aplikasi '${tenant.name}' (${tenant.slug}) akan dinonaktifkan.`
+                : `Aplikasi '${tenant.name}' akan diaktifkan kembali.`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

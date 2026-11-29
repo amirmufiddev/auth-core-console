@@ -32,7 +32,7 @@ function UsersRouteComponent() {
       onUpdateSearch={handleUpdateSearch}
       listScope="all"
       pageTitle="Direktori akun"
-      pageDescription="Semua akun operator dan pengguna tenant. Cari orang di sini, lalu masuk sebagai mereka bila peran Anda mengizinkan. Daftar yang hanya berisi staf ada di menu Staf platform."
+      pageDescription="Semua akun operator dan pengguna aplikasi. Cari orang di sini, lalu masuk sebagai mereka bila peran Anda mengizinkan. Daftar yang hanya berisi staf ada di menu Staf platform."
     />
   );
 }

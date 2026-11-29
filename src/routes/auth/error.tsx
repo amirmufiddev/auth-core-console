@@ -50,7 +50,7 @@ function OAuthErrorPage() {
               <Link to="/dashboard">Kembali ke Dashboard</Link>
             </Button>
             <Button variant="outline" asChild>
-              <Link to="/tenants">Tenant Portal</Link>
+              <Link to="/tenants">Portal Aplikasi</Link>
             </Button>
           </div>
         </CardContent>

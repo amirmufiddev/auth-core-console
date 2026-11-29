@@ -49,7 +49,7 @@ export function PlatformHomePage({ roles }: { roles: ActorRoleGrant[] }) {
             Meja operator
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Tenant pelanggan, status tagihan, dan staf platform. Plugin login
+            Aplikasi pelanggan, status tagihan, dan staf platform. Plugin login
             diatur di Auth Features.
           </p>
         </div>
@@ -118,7 +118,7 @@ export function PlatformHomePage({ roles }: { roles: ActorRoleGrant[] }) {
               <AlertDescription className="text-xs">
                 {recentQuery.error instanceof Error
                   ? recentQuery.error.message
-                  : "Direktori tenant tidak dapat dibaca."}
+                  : "Direktori aplikasi tidak dapat dibaca."}
               </AlertDescription>
             </Alert>
           )}
@@ -127,10 +127,10 @@ export function PlatformHomePage({ roles }: { roles: ActorRoleGrant[] }) {
             <CardHeader className="mb-0">
               <CardTitle className="flex items-center gap-2 text-base font-semibold">
                 <Building2 className="h-4 w-4" />
-                Tenant terbaru
+                Aplikasi terbaru
               </CardTitle>
               <CardDescription>
-                Membuka tenant masuk ke mode dukungan. Perubahan milik
+                Membuka aplikasi masuk ke mode dukungan. Perubahan milik
                 pelanggan tetap di shell mereka.
               </CardDescription>
             </CardHeader>
@@ -140,7 +140,7 @@ export function PlatformHomePage({ roles }: { roles: ActorRoleGrant[] }) {
               )}
               {!recentQuery.isLoading && recent.length === 0 && (
                 <p className="text-sm text-muted-foreground">
-                  Belum ada tenant. Buat tenant dari direktori.
+                  Belum ada aplikasi. Buat aplikasi dari direktori.
                 </p>
               )}
               {recent.map((tenant) => (
@@ -178,8 +178,8 @@ export function PlatformHomePage({ roles }: { roles: ActorRoleGrant[] }) {
         <Alert color="info" variant="soft">
           <AlertTitle className="text-sm">Menu mengikuti peran Anda</AlertTitle>
           <AlertDescription className="text-xs">
-            Ringkasan tenant dan ledger terbuka untuk peran yang memegang izin
-            direktori tenant.
+            Ringkasan aplikasi dan ledger terbuka untuk peran yang memegang izin
+            direktori aplikasi.
           </AlertDescription>
         </Alert>
       )}

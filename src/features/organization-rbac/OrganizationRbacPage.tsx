@@ -119,9 +119,9 @@ export function OrganizationRbacPage({
             Role & Permission Organisasi
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Katalog, template, dan role yang berlaku di organisasi tenant ini.
+            Katalog, template, dan role yang berlaku di organisasi aplikasi ini.
             {readOnly
-              ? " Mode dukungan hanya membaca. Perubahan dilakukan pemilik tenant."
+              ? " Mode dukungan hanya membaca. Perubahan dilakukan pemilik aplikasi."
               : null}
           </p>
         </div>
@@ -290,7 +290,7 @@ function TemplateWorkspace({
         items={templates.map((template) => ({
           id: template.roleName,
           title: template.roleName,
-          description: "Disalin ke organisasi baru di tenant ini.",
+          description: "Disalin ke organisasi baru di aplikasi ini.",
           meta: template.roleName,
           countLabel: `${countGrants(template.permission ?? {})}/${available} izin`,
           locked: template.roleName === "owner",
@@ -472,7 +472,7 @@ function OrganizationRoleWorkspace({
         empty={
           organizationId
             ? "Organisasi ini belum punya role."
-            : "Tenant ini belum punya organisasi."
+            : "Aplikasi ini belum punya organisasi."
         }
         listExtra={
           <Select

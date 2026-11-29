@@ -168,7 +168,7 @@ export function TenantAnalyticsSection({
         <CardContent className="space-y-4 pt-4">
           {authDistribution.length === 0 ? (
             <div className="flex h-44 items-center justify-center rounded-lg border border-dashed border-border bg-surface-subtle/50 px-4 text-center text-xs text-muted-foreground">
-              Belum ada data metode login untuk tenant ini.
+              Belum ada data metode login untuk aplikasi ini.
             </div>
           ) : (
             <div className="h-44 w-full">

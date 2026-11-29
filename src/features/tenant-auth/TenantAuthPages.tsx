@@ -83,7 +83,10 @@ interface TenantSessionSnapshot {
   } | null;
 }
 
-function useTenantAuthSetup(tenantSlug: string, mode: TenantAccessMode = "path") {
+function useTenantAuthSetup(
+  tenantSlug: string,
+  mode: TenantAccessMode = "path",
+) {
   const context = useMemo<TenantContextInfo>(
     () => ({ mode, tenantSlug }),
     [mode, tenantSlug],
@@ -123,7 +126,7 @@ function useTenantAuthSetup(tenantSlug: string, mode: TenantAccessMode = "path")
       setError(
         err instanceof Error
           ? err.message
-          : "Gagal memuat konfigurasi autentikasi tenant.",
+          : "Gagal memuat konfigurasi autentikasi aplikasi.",
       );
     } finally {
       setLoading(false);
@@ -161,7 +164,7 @@ function TenantConfigState({
       <div className="flex flex-col items-center justify-center gap-3 py-10 text-center">
         <Loader2 className="h-6 w-6 animate-spin text-primary" />
         <p className="text-xs text-muted-foreground">
-          Memuat konfigurasi autentikasi tenant...
+          Memuat konfigurasi autentikasi aplikasi...
         </p>
       </div>
     );
@@ -172,7 +175,7 @@ function TenantConfigState({
       <div className="space-y-3 py-4">
         <Alert color="destructive" variant="soft">
           <ShieldAlert className="h-4 w-4" />
-          <AlertTitle className="text-sm">Tenant Tidak Tersedia</AlertTitle>
+          <AlertTitle className="text-sm">Aplikasi Tidak Tersedia</AlertTitle>
           <AlertDescription className="text-xs">{error}</AlertDescription>
         </Alert>
         <Button
@@ -367,7 +370,7 @@ export function TenantLoginPage({
       await refreshSession();
     } catch (err) {
       toast.error(
-        err instanceof Error ? err.message : "Gagal masuk ke akun tenant.",
+        err instanceof Error ? err.message : "Gagal masuk ke akun aplikasi.",
       );
     } finally {
       setSubmitting(false);
@@ -493,10 +496,10 @@ export function TenantLoginPage({
     try {
       await tenantClient.signOut();
       setActiveSession(null);
-      toast.success("Berhasil keluar dari sesi tenant.");
+      toast.success("Berhasil keluar dari sesi aplikasi.");
     } catch (err) {
       toast.error(
-        err instanceof Error ? err.message : "Gagal keluar dari sesi tenant.",
+        err instanceof Error ? err.message : "Gagal keluar dari sesi aplikasi.",
       );
     } finally {
       setSubmitting(false);
@@ -523,7 +526,7 @@ export function TenantLoginPage({
               <span className="font-semibold">
                 {activeSession.user.name || activeSession.user.email}
               </span>{" "}
-              ({activeSession.user.email}) di tenant{" "}
+              ({activeSession.user.email}) di aplikasi{" "}
               <span className="font-mono font-semibold">{tenantSlug}</span>.
               Lanjutkan di aplikasi yang mengarahkan Anda ke halaman ini.
               Workspace dan undangan diatur dari aplikasi itu.
@@ -536,7 +539,7 @@ export function TenantLoginPage({
               {activeSession.user.email}
             </span>
             . Workspace dan undangan dikelola langsung melalui aplikasi yang
-            terhubung ke tenant ini.
+            terhubung ke aplikasi ini.
           </div>
 
           <Button
@@ -552,7 +555,7 @@ export function TenantLoginPage({
             ) : (
               <LogOut className="mr-1.5 h-4 w-4" />
             )}
-            Keluar dari Sesi Tenant
+            Keluar dari Sesi Aplikasi
           </Button>
         </div>
       ) : (
@@ -749,7 +752,7 @@ export function TenantLoginPage({
                 Tidak Ada Metode Login Aktif
               </AlertTitle>
               <AlertDescription className="text-xs">
-                Administrator tenant belum mengaktifkan metode autentikasi apa
+                Administrator aplikasi belum mengaktifkan metode autentikasi apa
                 pun.
               </AlertDescription>
             </Alert>
@@ -836,7 +839,7 @@ export function TenantLoginPage({
             Masuk ke {tenantSlug}
           </h1>
           <p className="text-xs text-muted-foreground">
-            Gunakan metode autentikasi yang tersedia untuk tenant ini.
+            Gunakan metode autentikasi yang tersedia untuk aplikasi ini.
           </p>
         </div>
         {content}
@@ -848,7 +851,7 @@ export function TenantLoginPage({
     <TenantAuthLayout
       tenantSlug={tenantSlug}
       title={`Masuk ke ${tenantSlug}`}
-      subtitle="Gunakan metode autentikasi yang tersedia untuk tenant ini."
+      subtitle="Gunakan metode autentikasi yang tersedia untuk aplikasi ini."
     >
       {content}
     </TenantAuthLayout>
@@ -960,91 +963,97 @@ export function TenantRegisterPage({
     embedded,
     tenantSlug,
     title: `Daftar di ${tenantSlug}`,
-    subtitle: "Buat akun baru untuk mengakses layanan tenant ini.",
+    subtitle: "Buat akun baru untuk mengakses layanan aplikasi ini.",
     children: (
       <>
-      {loading || error ? (
-        <TenantConfigState loading={loading} error={error} onRetry={reload} />
-      ) : !emailEnabled && !hasAlternatives ? (
-        <div className="space-y-4">
-          <Alert color="warning" variant="soft">
-            <ShieldAlert className="h-4 w-4" />
-            <AlertTitle className="text-sm">
-              Tidak Ada Metode Pendaftaran Aktif
-            </AlertTitle>
-            <AlertDescription className="text-xs">
-              Administrator tenant belum mengaktifkan metode pendaftaran apa pun.
-            </AlertDescription>
-          </Alert>
-          <Button variant="outline" color="secondary" asChild className="w-full">
-            <Link
-              to={buildTenantRoutePath(context, "login") as never}
-              search={
-                oauthAuthorizeSearchFromWindow(
-                  redirectTo
-                    ? { redirect: sanitizeRelativeRedirect(redirectTo) }
-                    : undefined,
-                ) as never
-              }
-            >
-              Kembali ke Halaman Masuk
-            </Link>
-          </Button>
-        </div>
-      ) : (
-        <div className="space-y-4">
-          {!emailEnabled && (
+        {loading || error ? (
+          <TenantConfigState loading={loading} error={error} onRetry={reload} />
+        ) : !emailEnabled && !hasAlternatives ? (
+          <div className="space-y-4">
             <Alert color="warning" variant="soft">
               <ShieldAlert className="h-4 w-4" />
               <AlertTitle className="text-sm">
-                Pendaftaran Email Dinonaktifkan
+                Tidak Ada Metode Pendaftaran Aktif
               </AlertTitle>
               <AlertDescription className="text-xs">
-                Gunakan Passkey atau Social OAuth untuk membuat akun.
+                Administrator aplikasi belum mengaktifkan metode pendaftaran apa
+                pun.
               </AlertDescription>
             </Alert>
-          )}
-
-          {emailEnabled && (
-            <RegisterEmailForm
-              idPrefix="tenant-reg"
-              schemaOptions={schemaOptions}
-              usernameEnabled={usernameEnabled}
-              submitLabel="Buat Akun"
-              submittingLabel="Mendaftarkan..."
-              onSubmit={handleRegister}
-            />
-          )}
-
-          <RegisterAlternativeMethods
-            variant="tenant"
-            emailEnabled={emailEnabled}
-            passkeyEnabled={passkeyEnabled}
-            activeSocials={activeSocials}
-            disabled={altSubmitting}
-            onPasskey={() => void handlePasskeyRegister()}
-            onSocial={handleSocialRegister}
-            passkeyLabel="Daftar dengan Passkey"
-          />
-
-          <p className="text-center text-xs text-muted-foreground">
-            Sudah memiliki akun?{" "}
-            <Link
-              to={buildTenantRoutePath(context, "login") as never}
-              search={
-                oauthAuthorizeSearchFromWindow(
-                  redirectTo
-                    ? { redirect: sanitizeRelativeRedirect(redirectTo) }
-                    : undefined,
-                ) as never
-              }
-              className="font-semibold text-primary hover:underline"
+            <Button
+              variant="outline"
+              color="secondary"
+              asChild
+              className="w-full"
             >
-              Masuk
-            </Link>
-          </p>
-        </div>
-      )}
+              <Link
+                to={buildTenantRoutePath(context, "login") as never}
+                search={
+                  oauthAuthorizeSearchFromWindow(
+                    redirectTo
+                      ? { redirect: sanitizeRelativeRedirect(redirectTo) }
+                      : undefined,
+                  ) as never
+                }
+              >
+                Kembali ke Halaman Masuk
+              </Link>
+            </Button>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {!emailEnabled && (
+              <Alert color="warning" variant="soft">
+                <ShieldAlert className="h-4 w-4" />
+                <AlertTitle className="text-sm">
+                  Pendaftaran Email Dinonaktifkan
+                </AlertTitle>
+                <AlertDescription className="text-xs">
+                  Gunakan Passkey atau Social OAuth untuk membuat akun.
+                </AlertDescription>
+              </Alert>
+            )}
+
+            {emailEnabled && (
+              <RegisterEmailForm
+                idPrefix="tenant-reg"
+                schemaOptions={schemaOptions}
+                usernameEnabled={usernameEnabled}
+                submitLabel="Buat Akun"
+                submittingLabel="Mendaftarkan..."
+                onSubmit={handleRegister}
+              />
+            )}
+
+            <RegisterAlternativeMethods
+              variant="tenant"
+              emailEnabled={emailEnabled}
+              passkeyEnabled={passkeyEnabled}
+              activeSocials={activeSocials}
+              disabled={altSubmitting}
+              onPasskey={() => void handlePasskeyRegister()}
+              onSocial={handleSocialRegister}
+              passkeyLabel="Daftar dengan Passkey"
+            />
+
+            <p className="text-center text-xs text-muted-foreground">
+              Sudah memiliki akun?{" "}
+              <Link
+                to={buildTenantRoutePath(context, "login") as never}
+                search={
+                  oauthAuthorizeSearchFromWindow(
+                    redirectTo
+                      ? { redirect: sanitizeRelativeRedirect(redirectTo) }
+                      : undefined,
+                  ) as never
+                }
+                className="font-semibold text-primary hover:underline"
+              >
+                Masuk
+              </Link>
+            </p>
+          </div>
+        )}
       </>
     ),
   });
@@ -1107,94 +1116,102 @@ export function TenantVerify2FAPage({
     subtitle: "Masukkan kode autentikator atau backup code untuk melanjutkan.",
     children: (
       <>
-      {loading || error ? (
-        <TenantConfigState loading={loading} error={error} onRetry={reload} />
-      ) : !twoFactorEnabled ? (
-        <div className="space-y-4">
-          <Alert color="warning" variant="soft">
-            <ShieldAlert className="h-4 w-4" />
-            <AlertTitle className="text-sm">2FA Tidak Aktif</AlertTitle>
-            <AlertDescription className="text-xs">
-              Fitur Two-Factor Authentication tidak diaktifkan pada tenant ini.
-            </AlertDescription>
-          </Alert>
-          <Button variant="outline" color="secondary" asChild className="w-full">
-            <Link
-              to={buildTenantRoutePath(context, "login") as never}
-              search={
-                oauthAuthorizeSearchFromWindow(
-                  redirectTo
-                    ? { redirect: sanitizeRelativeRedirect(redirectTo) }
-                    : undefined,
-                ) as never
-              }
+        {loading || error ? (
+          <TenantConfigState loading={loading} error={error} onRetry={reload} />
+        ) : !twoFactorEnabled ? (
+          <div className="space-y-4">
+            <Alert color="warning" variant="soft">
+              <ShieldAlert className="h-4 w-4" />
+              <AlertTitle className="text-sm">2FA Tidak Aktif</AlertTitle>
+              <AlertDescription className="text-xs">
+                Fitur Two-Factor Authentication tidak diaktifkan pada aplikasi
+                ini.
+              </AlertDescription>
+            </Alert>
+            <Button
+              variant="outline"
+              color="secondary"
+              asChild
+              className="w-full"
             >
-              Kembali ke Halaman Masuk
-            </Link>
-          </Button>
-        </div>
-      ) : (
-        <form onSubmit={(e) => void handleVerify(e)} className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="tenant-2fa-code">
-              {useBackup ? "Backup Code" : "Kode TOTP (6 digit)"}
-            </Label>
-            <Input
-              id="tenant-2fa-code"
-              type="text"
-              required
-              placeholder={useBackup ? "xxxx-xxxx" : "123456"}
-              value={code}
-              onChange={(e) => setCode(e.target.value)}
-            />
-          </div>
-
-          {!useBackup && (
-            <div className="flex items-center gap-2">
-              <Checkbox
-                id="tenant-2fa-trust"
-                checked={trustDevice}
-                onCheckedChange={(checked) => setTrustDevice(Boolean(checked))}
-              />
-              <Label
-                htmlFor="tenant-2fa-trust"
-                className="cursor-pointer text-xs text-muted-foreground"
+              <Link
+                to={buildTenantRoutePath(context, "login") as never}
+                search={
+                  oauthAuthorizeSearchFromWindow(
+                    redirectTo
+                      ? { redirect: sanitizeRelativeRedirect(redirectTo) }
+                      : undefined,
+                  ) as never
+                }
               >
-                Percayai perangkat ini selama 30 hari
+                Kembali ke Halaman Masuk
+              </Link>
+            </Button>
+          </div>
+        ) : (
+          <form onSubmit={(e) => void handleVerify(e)} className="space-y-4">
+            <div className="space-y-1.5">
+              <Label htmlFor="tenant-2fa-code">
+                {useBackup ? "Backup Code" : "Kode TOTP (6 digit)"}
               </Label>
+              <Input
+                id="tenant-2fa-code"
+                type="text"
+                required
+                placeholder={useBackup ? "xxxx-xxxx" : "123456"}
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+              />
             </div>
-          )}
 
-          <Button
-            type="submit"
-            color="primary"
-            className="w-full"
-            disabled={submitting}
-          >
-            {submitting ? (
-              <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
-            ) : (
-              <KeyRound className="mr-1.5 h-4 w-4" />
+            {!useBackup && (
+              <div className="flex items-center gap-2">
+                <Checkbox
+                  id="tenant-2fa-trust"
+                  checked={trustDevice}
+                  onCheckedChange={(checked) =>
+                    setTrustDevice(Boolean(checked))
+                  }
+                />
+                <Label
+                  htmlFor="tenant-2fa-trust"
+                  className="cursor-pointer text-xs text-muted-foreground"
+                >
+                  Percayai perangkat ini selama 30 hari
+                </Label>
+              </div>
             )}
-            Verifikasi
-          </Button>
 
-          <Button
-            type="button"
-            variant="ghost"
-            color="secondary"
-            className="w-full text-xs"
-            onClick={() => {
-              setUseBackup((prev) => !prev);
-              setCode("");
-            }}
-          >
-            {useBackup
-              ? "Gunakan kode aplikasi autentikator"
-              : "Gunakan backup code"}
-          </Button>
-        </form>
-      )}
+            <Button
+              type="submit"
+              color="primary"
+              className="w-full"
+              disabled={submitting}
+            >
+              {submitting ? (
+                <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
+              ) : (
+                <KeyRound className="mr-1.5 h-4 w-4" />
+              )}
+              Verifikasi
+            </Button>
+
+            <Button
+              type="button"
+              variant="ghost"
+              color="secondary"
+              className="w-full text-xs"
+              onClick={() => {
+                setUseBackup((prev) => !prev);
+                setCode("");
+              }}
+            >
+              {useBackup
+                ? "Gunakan kode aplikasi autentikator"
+                : "Gunakan backup code"}
+            </Button>
+          </form>
+        )}
       </>
     ),
   });
@@ -1333,110 +1350,110 @@ export function TenantConsentPage({
       : "Otorisasi aplikasi klien",
     children: (
       <>
-      {loading || error ? (
-        <TenantConfigState loading={loading} error={error} onRetry={reload} />
-      ) : checkingSession ? (
-        <div className="flex flex-col items-center justify-center gap-3 py-8 text-center">
-          <Loader2 className="h-6 w-6 animate-spin text-primary" />
-          <p className="text-xs text-muted-foreground">
-            Memeriksa sesi autentikasi Anda...
-          </p>
-        </div>
-      ) : (
-        <div className="space-y-4">
-          {!hasOAuthParams && (
-            <Alert color="warning" variant="soft">
-              <ShieldAlert className="h-4 w-4" />
-              <AlertTitle className="text-sm">
-                Parameter OAuth Tidak Lengkap
-              </AlertTitle>
-              <AlertDescription className="text-xs">
-                Halaman ini harus diakses melalui alur otorisasi OAuth 2.1 /
-                OIDC yang valid.
-              </AlertDescription>
-            </Alert>
-          )}
+        {loading || error ? (
+          <TenantConfigState loading={loading} error={error} onRetry={reload} />
+        ) : checkingSession ? (
+          <div className="flex flex-col items-center justify-center gap-3 py-8 text-center">
+            <Loader2 className="h-6 w-6 animate-spin text-primary" />
+            <p className="text-xs text-muted-foreground">
+              Memeriksa sesi autentikasi Anda...
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {!hasOAuthParams && (
+              <Alert color="warning" variant="soft">
+                <ShieldAlert className="h-4 w-4" />
+                <AlertTitle className="text-sm">
+                  Parameter OAuth Tidak Lengkap
+                </AlertTitle>
+                <AlertDescription className="text-xs">
+                  Halaman ini harus diakses melalui alur otorisasi OAuth 2.1 /
+                  OIDC yang valid.
+                </AlertDescription>
+              </Alert>
+            )}
 
-          {consentError && (
-            <Alert color="destructive" variant="soft">
-              <AlertTitle className="text-sm">
-                Gagal Memproses Consent
-              </AlertTitle>
-              <AlertDescription className="text-xs">
-                {consentError}
-              </AlertDescription>
-            </Alert>
-          )}
+            {consentError && (
+              <Alert color="destructive" variant="soft">
+                <AlertTitle className="text-sm">
+                  Gagal Memproses Consent
+                </AlertTitle>
+                <AlertDescription className="text-xs">
+                  {consentError}
+                </AlertDescription>
+              </Alert>
+            )}
 
-          {queryParams.clientId && (
-            <div className="rounded-lg border border-border bg-muted/40 p-3 text-xs">
-              <div className="text-muted-foreground">Aplikasi Pemohon</div>
-              <div className="mt-1 font-mono font-semibold text-foreground">
-                {queryParams.clientId}
+            {queryParams.clientId && (
+              <div className="rounded-lg border border-border bg-muted/40 p-3 text-xs">
+                <div className="text-muted-foreground">Aplikasi Pemohon</div>
+                <div className="mt-1 font-mono font-semibold text-foreground">
+                  {queryParams.clientId}
+                </div>
               </div>
-            </div>
-          )}
+            )}
 
-          <div className="space-y-2">
-            <div className="text-xs font-medium text-foreground">
-              Izin (Scopes) yang Diminta:
-            </div>
-            {scopes.length > 0 ? (
-              <div className="flex flex-wrap gap-1.5 rounded-lg border border-border p-3">
-                {scopes.map((scope) => (
-                  <Badge
-                    key={scope}
-                    color="secondary"
-                    variant="soft"
-                    className="font-mono text-[11px]"
-                  >
-                    <ShieldCheck className="mr-1 h-3 w-3 text-success" />
-                    {scope}
-                  </Badge>
-                ))}
+            <div className="space-y-2">
+              <div className="text-xs font-medium text-foreground">
+                Izin (Scopes) yang Diminta:
               </div>
-            ) : (
-              <p className="rounded-lg border border-border p-3 text-xs text-muted-foreground">
-                Akses identitas dasar sesuai konfigurasi klien.
-              </p>
+              {scopes.length > 0 ? (
+                <div className="flex flex-wrap gap-1.5 rounded-lg border border-border p-3">
+                  {scopes.map((scope) => (
+                    <Badge
+                      key={scope}
+                      color="secondary"
+                      variant="soft"
+                      className="font-mono text-[11px]"
+                    >
+                      <ShieldCheck className="mr-1 h-3 w-3 text-success" />
+                      {scope}
+                    </Badge>
+                  ))}
+                </div>
+              ) : (
+                <p className="rounded-lg border border-border p-3 text-xs text-muted-foreground">
+                  Akses identitas dasar sesuai konfigurasi klien.
+                </p>
+              )}
+            </div>
+
+            {hasOAuthParams && (
+              <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
+                <Button
+                  type="button"
+                  variant="outline"
+                  color="secondary"
+                  disabled={submitting !== null}
+                  onClick={() => void handleConsent(false)}
+                  className="w-full sm:w-auto"
+                >
+                  {submitting === "deny" ? (
+                    <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
+                  ) : (
+                    <XCircle className="mr-1.5 h-4 w-4" />
+                  )}
+                  Tolak
+                </Button>
+                <Button
+                  type="button"
+                  color="primary"
+                  disabled={submitting !== null}
+                  onClick={() => void handleConsent(true)}
+                  className="w-full sm:w-auto"
+                >
+                  {submitting === "approve" ? (
+                    <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
+                  ) : (
+                    <CheckCircle2 className="mr-1.5 h-4 w-4" />
+                  )}
+                  Izinkan Akses
+                </Button>
+              </div>
             )}
           </div>
-
-          {hasOAuthParams && (
-            <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
-              <Button
-                type="button"
-                variant="outline"
-                color="secondary"
-                disabled={submitting !== null}
-                onClick={() => void handleConsent(false)}
-                className="w-full sm:w-auto"
-              >
-                {submitting === "deny" ? (
-                  <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
-                ) : (
-                  <XCircle className="mr-1.5 h-4 w-4" />
-                )}
-                Tolak
-              </Button>
-              <Button
-                type="button"
-                color="primary"
-                disabled={submitting !== null}
-                onClick={() => void handleConsent(true)}
-                className="w-full sm:w-auto"
-              >
-                {submitting === "approve" ? (
-                  <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
-                ) : (
-                  <CheckCircle2 className="mr-1.5 h-4 w-4" />
-                )}
-                Izinkan Akses
-              </Button>
-            </div>
-          )}
-        </div>
-      )}
+        )}
       </>
     ),
   });
@@ -1524,8 +1541,7 @@ export function TenantAcceptInvitationPage({
         invitationId,
       });
       if (res.error) {
-        const msg =
-          res.error.message || "Gagal menerima undangan organisasi.";
+        const msg = res.error.message || "Gagal menerima undangan organisasi.";
         setInviteError(msg);
         toast.error(msg);
         return;
@@ -1553,79 +1569,79 @@ export function TenantAcceptInvitationPage({
       : "Konfirmasi keanggotaan organisasi",
     children: (
       <>
-      {loading || error ? (
-        <TenantConfigState loading={loading} error={error} onRetry={reload} />
-      ) : checkingSession ? (
-        <div className="flex flex-col items-center justify-center gap-3 py-8 text-center">
-          <Loader2 className="h-6 w-6 animate-spin text-primary" />
-          <p className="text-xs text-muted-foreground">
-            Memeriksa sesi autentikasi Anda...
-          </p>
-        </div>
-      ) : (
-        <div className="space-y-4">
-          {!invitationId && (
-            <Alert color="warning" variant="soft">
-              <ShieldAlert className="h-4 w-4" />
-              <AlertTitle className="text-sm">
-                Undangan Tidak Ditemukan
-              </AlertTitle>
-              <AlertDescription className="text-xs">
-                Tautan undangan tidak valid atau sudah tidak berlaku.
-              </AlertDescription>
-            </Alert>
-          )}
+        {loading || error ? (
+          <TenantConfigState loading={loading} error={error} onRetry={reload} />
+        ) : checkingSession ? (
+          <div className="flex flex-col items-center justify-center gap-3 py-8 text-center">
+            <Loader2 className="h-6 w-6 animate-spin text-primary" />
+            <p className="text-xs text-muted-foreground">
+              Memeriksa sesi autentikasi Anda...
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {!invitationId && (
+              <Alert color="warning" variant="soft">
+                <ShieldAlert className="h-4 w-4" />
+                <AlertTitle className="text-sm">
+                  Undangan Tidak Ditemukan
+                </AlertTitle>
+                <AlertDescription className="text-xs">
+                  Tautan undangan tidak valid atau sudah tidak berlaku.
+                </AlertDescription>
+              </Alert>
+            )}
 
-          {inviteError && (
-            <Alert color="destructive" variant="soft">
-              <AlertTitle className="text-sm">
-                Gagal Menerima Undangan
-              </AlertTitle>
-              <AlertDescription className="text-xs">
-                {inviteError}
-              </AlertDescription>
-            </Alert>
-          )}
+            {inviteError && (
+              <Alert color="destructive" variant="soft">
+                <AlertTitle className="text-sm">
+                  Gagal Menerima Undangan
+                </AlertTitle>
+                <AlertDescription className="text-xs">
+                  {inviteError}
+                </AlertDescription>
+              </Alert>
+            )}
 
-          {accepted ? (
-            <Alert color="success" variant="soft">
-              <CheckCircle2 className="h-4 w-4" />
-              <AlertTitle className="text-sm">Undangan Diterima</AlertTitle>
-              <AlertDescription className="text-xs">
-                Anda sekarang telah bergabung ke organisasi pada tenant{" "}
-                <span className="font-mono font-semibold">{tenantSlug}</span>.
-              </AlertDescription>
-            </Alert>
-          ) : (
-            invitationId && (
-              <div className="space-y-3">
-                <div className="rounded-lg border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
-                  Klik tombol di bawah untuk menerima undangan dan bergabung ke
-                  organisasi pada tenant{" "}
-                  <span className="font-mono font-semibold text-foreground">
-                    {tenantSlug}
-                  </span>
-                  .
+            {accepted ? (
+              <Alert color="success" variant="soft">
+                <CheckCircle2 className="h-4 w-4" />
+                <AlertTitle className="text-sm">Undangan Diterima</AlertTitle>
+                <AlertDescription className="text-xs">
+                  Anda sekarang telah bergabung ke organisasi pada aplikasi{" "}
+                  <span className="font-mono font-semibold">{tenantSlug}</span>.
+                </AlertDescription>
+              </Alert>
+            ) : (
+              invitationId && (
+                <div className="space-y-3">
+                  <div className="rounded-lg border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
+                    Klik tombol di bawah untuk menerima undangan dan bergabung
+                    ke organisasi pada aplikasi{" "}
+                    <span className="font-mono font-semibold text-foreground">
+                      {tenantSlug}
+                    </span>
+                    .
+                  </div>
+                  <Button
+                    type="button"
+                    color="primary"
+                    className="w-full"
+                    disabled={submitting}
+                    onClick={() => void handleAccept()}
+                  >
+                    {submitting ? (
+                      <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
+                    ) : (
+                      <CheckCircle2 className="mr-1.5 h-4 w-4" />
+                    )}
+                    Terima Undangan
+                  </Button>
                 </div>
-                <Button
-                  type="button"
-                  color="primary"
-                  className="w-full"
-                  disabled={submitting}
-                  onClick={() => void handleAccept()}
-                >
-                  {submitting ? (
-                    <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
-                  ) : (
-                    <CheckCircle2 className="mr-1.5 h-4 w-4" />
-                  )}
-                  Terima Undangan
-                </Button>
-              </div>
-            )
-          )}
-        </div>
-      )}
+              )
+            )}
+          </div>
+        )}
       </>
     ),
   });

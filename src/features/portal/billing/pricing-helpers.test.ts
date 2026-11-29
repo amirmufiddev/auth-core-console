@@ -107,7 +107,7 @@ describe("pricing-helpers", () => {
           tierId: "tier_business",
           billingCycle: "monthly",
         }),
-      ).rejects.toThrow("Tenant sudah berada pada paket ini.");
+      ).rejects.toThrow("Aplikasi sudah berada pada paket ini.");
     } finally {
       if (prevViteUrl === undefined) {
         delete env.VITE_API_URL;

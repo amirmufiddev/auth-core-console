@@ -362,7 +362,7 @@ export async function fetchTenantAuthConfig(
   });
 
   if (!response.ok) {
-    let message = `Gagal memuat konfigurasi tenant (${response.status})`;
+    let message = `Gagal memuat konfigurasi aplikasi (${response.status})`;
     try {
       const body = (await response.json()) as {
         message?: string;
