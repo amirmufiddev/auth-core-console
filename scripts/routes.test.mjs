@@ -258,9 +258,14 @@ test("file route platform shell terdaftar", () => {
 });
 
 test("Header memakai WorkspaceSwitcher tanpa OrganizationSwitcher", () => {
-  const headerSource = readUtf8("src/components/layout/Header.tsx");
-  assert.match(headerSource, /WorkspaceSwitcher/);
-  assert.doesNotMatch(headerSource, /<OrganizationSwitcher/);
+  for (const file of [
+    "src/components/layout/header/VerticalHeader.tsx",
+    "src/components/layout/header/HorizontalHeader.tsx",
+  ]) {
+    const headerSource = readUtf8(file);
+    assert.match(headerSource, /WorkspaceSwitcher/);
+    assert.doesNotMatch(headerSource, /<OrganizationSwitcher/);
+  }
 });
 
 const tenantChildRoutes = [

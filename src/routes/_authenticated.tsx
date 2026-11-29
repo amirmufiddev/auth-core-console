@@ -4,10 +4,7 @@ import { ensureConsoleSessionUser } from "@/lib/console-session";
 import { isEmailVerificationRequired } from "@/lib/email-verification";
 import { useAuthConfigStore } from "@/stores/useAuthConfigStore";
 import { useAuthStore } from "@/stores/useAuthStore";
-import { ConsoleSidebar } from "@/components/layout/ConsoleSidebar";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { ImpersonationBanner } from "@/components/layout/ImpersonationBanner";
+import { MainLayout } from "@/components/layout/MainLayout";
 
 function AuthenticatedLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -29,19 +26,9 @@ function AuthenticatedLayout() {
   }, [features, navigate, pathname, searchStr, user]);
 
   return (
-    <div className="flex min-h-screen bg-page-bg text-foreground">
-      <ConsoleSidebar />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <Header />
-        <main className="flex-1 p-4 sm:p-6">
-          <div className="mx-auto">
-            <ImpersonationBanner />
-            <Outlet />
-          </div>
-        </main>
-        <Footer />
-      </div>
-    </div>
+    <MainLayout>
+      <Outlet />
+    </MainLayout>
   );
 }
 

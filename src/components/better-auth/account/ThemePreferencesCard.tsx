@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
-  type NavStyle,
+  type LayoutMode,
   type SidebarType,
   useLayoutStore,
 } from "@/stores/useLayoutStore";
@@ -65,24 +65,24 @@ const COLOR_SCHEME_OPTIONS: Array<{
 ];
 
 const NAV_LAYOUT_OPTIONS: Array<{
-  id: NavStyle;
+  id: LayoutMode;
   label: string;
   description: string;
 }> = [
   {
-    id: "modern",
-    label: "Modern",
-    description: "Sidebar vertikal modern dengan grup",
-  },
-  {
-    id: "classic",
-    label: "Classic",
-    description: "Sidebar klasik dengan section header",
+    id: "vertical",
+    label: "Vertical",
+    description: "Sidebar vertikal penuh di sisi kiri",
   },
   {
     id: "horizontal",
     label: "Horizontal",
     description: "Top navigation bar di bawah header",
+  },
+  {
+    id: "semibox",
+    label: "Semi-box",
+    description: "Floating card sidebar & header",
   },
 ];
 
@@ -118,18 +118,18 @@ export function ThemePreferencesCard() {
   const setFooterType = useThemeStore((s) => s.setFooterType);
   const resetPreferences = useThemeStore((s) => s.resetPreferences);
 
-  const navStyle = useLayoutStore((s) => s.navStyle);
-  const setNavStyle = useLayoutStore((s) => s.setNavStyle);
+  const layout = useLayoutStore((s) => s.layout);
+  const setLayout = useLayoutStore((s) => s.setLayout);
   const sidebarType = useLayoutStore((s) => s.sidebarType);
   const setSidebarType = useLayoutStore((s) => s.setSidebarType);
-  const sidebarCollapsed = useLayoutStore((s) => s.sidebarCollapsed);
-  const setSidebarCollapsed = useLayoutStore((s) => s.setSidebarCollapsed);
+  const collapsed = useLayoutStore((s) => s.collapsed);
+  const setCollapsed = useLayoutStore((s) => s.setCollapsed);
 
   const handleReset = () => {
     resetPreferences();
-    setNavStyle("modern");
+    setLayout("vertical");
     setSidebarType("classic");
-    setSidebarCollapsed(false);
+    setCollapsed(false);
     toast.success("Preferensi tema dikembalikan ke pengaturan default.");
   };
 
@@ -277,14 +277,14 @@ export function ThemePreferencesCard() {
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             {NAV_LAYOUT_OPTIONS.map((layoutOpt) => {
-              const selected = navStyle === layoutOpt.id;
+              const selected = layout === layoutOpt.id;
               return (
                 <Button
                   key={layoutOpt.id}
                   type="button"
                   variant="outline"
                   color={selected ? "primary" : "secondary"}
-                  onClick={() => setNavStyle(layoutOpt.id)}
+                  onClick={() => setLayout(layoutOpt.id)}
                   className={cn(
                     "h-auto flex-col items-start gap-1.5 p-3.5 text-left",
                     selected
@@ -323,7 +323,7 @@ export function ThemePreferencesCard() {
               {SIDEBAR_TYPE_OPTIONS.map((sbOpt) => {
                 const selected = sidebarType === sbOpt.id;
                 const isDisabled =
-                  navStyle === "horizontal" &&
+                  layout === "horizontal" &&
                   (sbOpt.id === "module" || sbOpt.id === "classic");
                 return (
                   <Button
@@ -377,9 +377,9 @@ export function ThemePreferencesCard() {
             </div>
             <Switch
               id="pref-sidebar-collapsed"
-              checked={sidebarCollapsed}
-              disabled={navStyle === "horizontal"}
-              onCheckedChange={setSidebarCollapsed}
+              checked={collapsed}
+              disabled={layout === "horizontal"}
+              onCheckedChange={setCollapsed}
             />
           </div>
         </div>

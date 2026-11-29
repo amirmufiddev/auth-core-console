@@ -1,33 +1,40 @@
 import { create } from "zustand";
+import { useThemeStore } from "@/stores/useThemeStore";
 
-export type NavStyle = "modern" | "classic" | "horizontal";
+export type LayoutMode = "vertical" | "horizontal" | "semibox";
 export type SidebarType = "module" | "classic" | "popover";
 
 interface LayoutStoreState {
-  sidebarCollapsed: boolean;
-  mobileSidebarOpen: boolean;
-  navStyle: NavStyle;
+  layout: LayoutMode;
   sidebarType: SidebarType;
-  setSidebarCollapsed: (collapsed: boolean) => void;
-  toggleSidebarCollapsed: () => void;
-  setMobileSidebarOpen: (open: boolean) => void;
-  setNavStyle: (style: NavStyle) => void;
+  collapsed: boolean;
+  subMenu: boolean;
+  mobileMenu: boolean;
+  setLayout: (layout: LayoutMode) => void;
   setSidebarType: (type: SidebarType) => void;
+  setCollapsed: (collapsed: boolean) => void;
+  toggleCollapsed: () => void;
+  setSubmenu: (subMenu: boolean) => void;
+  setMobileMenu: (open: boolean) => void;
 }
 
-const NAV_STYLE_KEY = "tenauth-nav-style";
+const LAYOUT_KEY = "tenauth-layout-mode";
+const LEGACY_NAV_STYLE_KEY = "tenauth-nav-style";
 const SIDEBAR_TYPE_KEY = "tenauth-sidebar-type";
 
-function readInitialNavStyle(): NavStyle {
-  if (typeof window === "undefined") return "modern";
-  const saved = window.localStorage.getItem(NAV_STYLE_KEY);
-  if (saved === "modern" || saved === "classic" || saved === "horizontal") {
+function readInitialLayout(): LayoutMode {
+  if (typeof window === "undefined") return "vertical";
+  const saved = window.localStorage.getItem(LAYOUT_KEY);
+  if (saved === "vertical" || saved === "horizontal" || saved === "semibox") {
     return saved;
   }
-  return "modern";
+  const legacy = window.localStorage.getItem(LEGACY_NAV_STYLE_KEY);
+  if (legacy === "horizontal") return "horizontal";
+  return "vertical";
 }
 
-function readInitialSidebarType(): SidebarType {
+function readInitialSidebarType(initialLayout: LayoutMode): SidebarType {
+  if (initialLayout === "semibox") return "popover";
   if (typeof window === "undefined") return "classic";
   const saved = window.localStorage.getItem(SIDEBAR_TYPE_KEY);
   if (saved === "module" || saved === "classic" || saved === "popover") {
@@ -36,28 +43,43 @@ function readInitialSidebarType(): SidebarType {
   return "classic";
 }
 
+const initialLayout = readInitialLayout();
+
 export const useLayoutStore = create<LayoutStoreState>((set, get) => ({
-  sidebarCollapsed: false,
-  mobileSidebarOpen: false,
-  navStyle: readInitialNavStyle(),
-  sidebarType: readInitialSidebarType(),
-  setSidebarCollapsed: (collapsed) => set({ sidebarCollapsed: collapsed }),
-  toggleSidebarCollapsed: () =>
-    set({ sidebarCollapsed: !get().sidebarCollapsed }),
-  setMobileSidebarOpen: (open) => set({ mobileSidebarOpen: open }),
-  setNavStyle: (style) => {
+  layout: initialLayout,
+  sidebarType: readInitialSidebarType(initialLayout),
+  collapsed: false,
+  subMenu: false,
+  mobileMenu: false,
+  setLayout: (layout) => {
     if (typeof window !== "undefined") {
-      window.localStorage.setItem(NAV_STYLE_KEY, style);
+      window.localStorage.setItem(LAYOUT_KEY, layout);
     }
-    set({ navStyle: style });
+    if (layout === "semibox") {
+      if (typeof window !== "undefined") {
+        window.localStorage.setItem(SIDEBAR_TYPE_KEY, "popover");
+      }
+      set({ layout, sidebarType: "popover", collapsed: false });
+      return;
+    }
+    if (layout === "horizontal") {
+      if (typeof window !== "undefined") {
+        window.localStorage.setItem(SIDEBAR_TYPE_KEY, "classic");
+      }
+      useThemeStore.getState().setNavbarType("sticky");
+      set({ layout, sidebarType: "classic" });
+      return;
+    }
+    set({ layout });
   },
   setSidebarType: (type) => {
     if (typeof window !== "undefined") {
       window.localStorage.setItem(SIDEBAR_TYPE_KEY, type);
     }
-    set({
-      sidebarType: type,
-      sidebarCollapsed: type === "popover" ? true : false,
-    });
+    set({ sidebarType: type });
   },
+  setCollapsed: (collapsed) => set({ collapsed }),
+  toggleCollapsed: () => set({ collapsed: !get().collapsed }),
+  setSubmenu: (subMenu) => set({ subMenu }),
+  setMobileMenu: (open) => set({ mobileMenu: open }),
 }));
